@@ -48,3 +48,7 @@ results/evidence_store_*.json
 results_HDFS/*.jsonl
 results_HDFS/*.metrics.json
 results_HDFS/evidence_store_*.json
+
+# Manuscript under journal review - keep local only
+thesis/
+

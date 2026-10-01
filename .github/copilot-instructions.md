@@ -27,7 +27,7 @@
 
 ## Developer Workflows
 - **Reconstruct logs**: Use shell commands from README to decompress and merge log files.
-- **Run notebooks**: Use Jupyter for interactive pipeline execution. Key notebooks: `allinlog_BGL_inMem_GPT4BPE.ipynb`, `allinlog_HDFS_inMEM_GPT4BPE.ipynb`, and those in `/notebooks`.
+- **Run notebooks**: Use Jupyter for interactive pipeline execution. Key notebooks: `notebooks/03_pipeline_BGL.ipynb`, `notebooks/04_pipeline_HDFS.ipynb`; Screener training notebooks are in `screener_training/`.
 - **Model files**: Pretrained models are stored in `/best_model/` and `/best_model_HDFS/`.
 - **Config-driven**: Pipelines and scripts read from `configs/config.yaml`.
 
@@ -43,8 +43,9 @@
 - **Config YAML**: Central for parameter tuning and pipeline selection.
 
 ## Examples
-- To run BGL pipeline: Open `allinlog_BGL_inMem_GPT4BPE.ipynb` and follow cell instructions.
-- To run HDFS pipeline: Open `allinlog_HDFS_inMEM_GPT4BPE.ipynb`.
+- To run BGL pipeline: Open `notebooks/03_pipeline_BGL.ipynb` and follow cell instructions.
+- To run HDFS pipeline: Open `notebooks/04_pipeline_HDFS.ipynb`.
+- To retrain the Screener (not needed for the pipeline): `screener_training/allinlog_*_GPT4BPE.ipynb`.
 - To add a new dataset: Add log chunks to `/logs`, update config, and create a new pipeline script/notebook.
 
 ## References

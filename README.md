@@ -83,8 +83,9 @@ Raw Logs → DataLoader (Session objects)
 │   ├── 13_rq1_explanation_quality.ipynb  # RQ1: Explanation quality metrics
 │   ├── 14_BGL_screener.ipynb        # BGL screener inference testing
 │   └── 15_HDFS_screener.ipynb       # HDFS screener inference testing
-├── allinlog_BGL_inMem_GPT4BPE.ipynb # BGL model training notebook
-├── allinlog_HDFS_inMEM_GPT4BPE.ipynb # HDFS model training notebook
+├── screener_training/              # Screener (AllLinLog) training and ablation notebooks
+│   ├── allinlog_BGL_inMem_GPT4BPE.ipynb  # BGL model training notebook
+│   └── allinlog_HDFS_inMEM_GPT4BPE.ipynb # HDFS model training notebook
 ├── best_model/                      # Pretrained BGL model
 ├── best_model_HDFS/                 # Pretrained HDFS model
 ├── logs/                            # Log datasets (compressed; see below)
