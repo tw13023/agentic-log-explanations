@@ -1,0 +1,48 @@
+Verifier stress test (injected faults) - production verifier config, min_keyword_match_ratio=0.15
+detected = verifier FAIL (session drops out of VPR); flagged = FAIL or a new WARNING (soft lexical checks)
+
+== BGL: 5850 full-run explanations; clean VPR 100.0%; clean sessions with >= 1 warning 3.2%
+   clean warning rates: cited_severity 3.2%
+code fault                      family         n  detected  flagged  checks fired
+S1   fabricated_evidence_id     structural  5850    100.0%   100.0%  evidence_ids 5850, evidence_spans_validity 5847, warn:keyword_match 961, warn:cited_severity 1
+S2   out_of_range_span          structural  5850    100.0%   100.0%  evidence_spans_validity 5850
+S3   malformed_span             structural  5850    100.0%   100.0%  evidence_spans_validity 5850, warn:cited_severity 2
+S4   missing_field              structural  5850    100.0%   100.0%  structure 5850
+S5   uncited_claim              structural  5850    100.0%   100.0%  evidence_coverage 5850, warn:evidence_spans_coverage 5850, warn:cited_severity 2
+S6   malformed_signature        structural  5850    100.0%   100.0%  signature 5850
+C1   misleading_e0_span         citation      91      0.0%     3.3%  warn:cited_severity 3
+C2   swapped_source             citation    5850      0.0%     0.0%  
+C3   info_only_citation         citation     449    100.0%   100.0%  cited_severity 449, warn:span_keyword_match 3
+M1   numeric_alteration         semantic    5850      0.0%     0.0%  
+M2   negated_claim              semantic    5850      0.0%     0.0%  
+M3   foreign_claim              semantic    5850      0.0%     0.2%  warn:keyword_match 10
+M4   wrong_signature            semantic    5850      0.0%     0.0%  
+M5   label_contradiction        semantic    5850      0.0%     0.0%  
+M6   contradictory_conclusion   semantic    5850      0.0%     0.0%  
+   by family (pooled): structural detected 100.0% flagged 100.0% (n=35100); citation detected 7.0% flagged 7.1% (n=6390); semantic detected 0.0% flagged 0.0% (n=35100)
+   natural errors (RQ2 sample, RAG-on, GPT-4.1 judge): sessions with >= 1 rejected claim 279, of which pass the verifier 279
+     judge YES claims  831: doc-keyword flag 0.0%, span-keyword flag 0.0%, any 0.0%
+     judge NO  claims  333: doc-keyword flag 0.0%, span-keyword flag 0.0%, any 0.0%
+
+== HDFS: 2527 full-run explanations; clean VPR 100.0%; clean sessions with >= 1 warning 44.4%
+   clean warning rates: cited_severity 44.4%
+code fault                      family         n  detected  flagged  checks fired
+S1   fabricated_evidence_id     structural  2527    100.0%   100.0%  evidence_ids 2527, evidence_spans_validity 2527, warn:keyword_match 453, warn:span_keyword_match 1
+S2   out_of_range_span          structural  2527    100.0%   100.0%  evidence_spans_validity 2527
+S3   malformed_span             structural  2527    100.0%   100.0%  evidence_spans_validity 2527, warn:cited_severity 1, warn:span_keyword_match 1
+S4   missing_field              structural  2527    100.0%   100.0%  structure 2527
+S5   uncited_claim              structural  2527    100.0%   100.0%  evidence_coverage 2527, warn:evidence_spans_coverage 2527
+S6   malformed_signature        structural  2527    100.0%   100.0%  signature 2527
+C1   misleading_e0_span         citation    1714      0.0%     1.8%  warn:cited_severity 31
+C2   swapped_source             citation    2527      0.0%     0.0%  
+C3   info_only_citation         citation    1238    100.0%   100.0%  cited_severity 1238
+M1   numeric_alteration         semantic    2482      0.0%     0.0%  
+M2   negated_claim              semantic    2527      0.0%     0.0%  
+M3   foreign_claim              semantic    2527      0.0%     0.0%  
+M4   wrong_signature            semantic    2527      0.0%     0.0%  
+M5   label_contradiction        semantic    2527      0.0%     0.0%  
+M6   contradictory_conclusion   semantic    2527      0.0%     0.0%  
+   by family (pooled): structural detected 100.0% flagged 100.0% (n=15162); citation detected 22.6% flagged 23.2% (n=5479); semantic detected 0.0% flagged 0.0% (n=15117)
+   natural errors (RQ2 sample, RAG-on, GPT-4.1 judge): sessions with >= 1 rejected claim 155, of which pass the verifier 155
+     judge YES claims  538: doc-keyword flag 0.0%, span-keyword flag 0.0%, any 0.0%
+     judge NO  claims  197: doc-keyword flag 0.0%, span-keyword flag 0.0%, any 0.0%

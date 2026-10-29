@@ -1,0 +1,132 @@
+COUNT check: Verifier(check_counts=True); mention = '<count> ... <quoted message>'
+outcomes: ok | under_cited (true for whole evidence, not cited lines) | mismatch | unresolved
+
+== BGL: 5850 sessions, 17550 claims; claims with a checkable count 7395 (42.1%)
+   mention outcomes: mismatch 116, ok 7956, under_cited 14, unresolved 101
+   sessions flagged (>= 1 mismatch): 102 (1.7%)
+   GPT-4.1 judge on RQ2-sample RAG-on claims (claim status -> judge YES/NO, share NO):
+     mismatch     YES    7  NO   17  NO-rate 70.8%
+     under_cited  YES    0  NO    1  NO-rate 100.0%
+     ok           YES  317  NO  128  NO-rate 28.8%
+     not_checked  YES  507  NO  187  NO-rate 26.9%
+   human rating notes reporting a count error:
+     author  rated  50; notes with count error  2, of which flagged  2; flagged rated sessions  3, of which noted  2
+     raterB  rated  50; notes with count error  3, of which flagged  3; flagged rated sessions  3, of which noted  3
+     raterC  rated  50; notes with count error  1, of which flagged  1; flagged rated sessions  3, of which noted  1
+   injected M1 numeric alteration: detected 4925/5850 (84.2%); among claims with a checkable count 4925/5268 (93.5%)
+   flagged sample (manual precision check):
+      1. BGL_00512260 claim 0 E0: stated 5 'data address: 0x00000002' cited 6 doc 6 | spans ['E0-L1 to E0-L10']
+         E0 contains 10 KERNEL FATAL events, with 5 lines reporting "data address: 0x00000002" (E0-L1, E0-L2, E0-L4, E0-L6, E0-L8, E0-L10) and 4 lines reporting "data storage interrupt" (E0-L3, E0-L5, E0-L7, E0-L9) tightly clustered in time between 09.56.20.530231 and 09.56.20.639874 at lines E0-L1 to E0-L10
+      2. BGL_04297270 claim 0 E0: stated 4 'Received signal 15' cited 5 doc 5 | spans ['E0-L1', 'E0-L2', 'E0-L3', 'E0-L4', 'E0-L5', 'E0-L6', 'E0-L7', 'E0-L8', 'E0-L9', 'E0-L10']
+         E0 contains 6 APP FATAL ciod events with the message 'Error reading message prefix on CioStream socket ... Link has been severed' at lines E0-L2, E0-L3, and E0-L7 to E0-L9, interleaved with 4 KERNEL INFO 'Received signal 15' entries at E0-L1, E0-L4 to E0-L6, and E0-L10.
+      3. BGL_04299820 claim 0 E0: stated 6 'Received signal 15' cited 7 doc 7 | spans ['E0-L1', 'E0-L2', 'E0-L3 to E0-L8', 'E0-L9', 'E0-L10']
+         E0 contains 3 APP FATAL ciod errors stating "Error reading message prefix on CioStream socket" and "Link has been severed" at lines E0-L2 and E0-L9 to E0-L10, along with 6 preceding KERNEL INFO "Received signal 15" messages at E0-L1 and E0-L3 to E0-L8.
+      4. BGL_00500160 claim 0 E0: stated 5 'instruction address: 0x00004ed8' cited 6 doc 6 | spans ['E0-L1 to E0-L10']
+         E0 contains 10 RAS KERNEL FATAL records, with 5 lines reporting 'instruction address: 0x00004ed8' (E0-L1, E0-L3, E0-L5, E0-L6, E0-L8, E0-L10) and 4 lines reporting 'data storage interrupt' (E0-L2, E0-L4, E0-L7, E0-L9), all tightly clustered in time between 2005-06-14-09.53.23.566277 and 2005-06-14-0
+      5. BGL_00505170 claim 0 E0: stated 5 'instruction address: 0x00004ed8' cited 6 doc 6 | spans ['E0-L1 to E0-L10']
+         E0 contains 10 KERNEL FATAL records, with 5 lines reporting 'instruction address: 0x00004ed8' (E0-L1, E0-L3, E0-L4, E0-L6, E0-L8, E0-L10) and 4 lines reporting 'data storage interrupt' (E0-L2, E0-L5, E0-L7, E0-L9), all tightly clustered in time between 2005-06-14-09.54.36.418897 and 2005-06-14-09.54
+      6. BGL_03068560 claim 0 E0: stated 7 'LOGIN chdir(/home/auselton/testing) failed: No such file or ' cited 6 doc 6 | spans ['E0-L1 to E0-L10']
+         E0 contains 10 APP FATAL ciod errors, including 7 repeated 'LOGIN chdir(/home/auselton/testing) failed: No such file or directory' messages (E0-L1, E0-L2, E0-L5, E0-L7 to E0-L9) and 3 'Error reading message prefix after LOGIN_MESSAGE on CioStream socket ... Link has been severed' messages (E0-L3, E0
+      7. BGL_00512170 claim 0 E0: stated 5 'data address: 0x00000002' cited 6 doc 6 | spans ['E0-L1 to E0-L10']
+         E0 contains 10 KERNEL FATAL errors, with 5 lines reporting 'data address: 0x00000002' (E0-L1, E0-L2, E0-L4, E0-L6, E0-L8, E0-L10) and 4 lines reporting 'data storage interrupt' (E0-L3, E0-L5, E0-L7, E0-L9) tightly clustered in time at 2005-06-14-09.56.19.xxx.
+      8. BGL_03515170 claim 0 E0: stated 8 'CE sym 29, at 0x1b719940, mask 0x02' cited 9 doc 9 | spans ['E0-L2', 'E0-L1 to E0-L1', 'E0-L3 to E0-L10']
+         E0 contains 1 KERNEL FATAL 'rts panic! - stopping execution' at E0-L2 and 8 repeated KERNEL INFO 'CE sym 29, at 0x1b719940, mask 0x02' messages at E0-L1 and E0-L3 to E0-L10.
+      9. BGL_03315460 claim 0 E0: stated 7 'ddr error(s)' cited 1 doc 1 | spans ['E0-L3', 'E0-L4', 'E0-L5', 'E0-L6', 'E0-L7', 'E0-L8', 'E0-L9', 'E0-L10']
+         E0 contains 1 LINKCARD FATAL "MidplaneSwitchController::receiveTrain() iap failed" event on R63-M0-L2-U21-A at E0-L10, preceded by 7 KERNEL INFO lines reporting "ddr error(s)" and various "torus" "retransmission" / "input pipe" / "non-crc" error(s) that were "detected and corrected" at E0-L3 to E0-L
+     10. BGL_00508100 claim 0 E0: stated 5 'data address: 0x00000002' cited 6 doc 6 | spans ['E0-L1 to E0-L10']
+         E0 contains 10 KERNEL FATAL errors, with 5 lines reporting "data address: 0x00000002" (E0-L1, E0-L3, E0-L5, E0-L6, E0-L8, E0-L10) and 4 lines reporting "data storage interrupt" (E0-L2, E0-L4, E0-L7, E0-L9) tightly clustered in time between 09.55.20.337088 and 09.55.20.449357.
+     11. BGL_04312020 claim 0 E0: stated 3 'Received signal 15' cited 4 doc 4 | spans ['E0-L1', 'E0-L2', 'E0-L3', 'E0-L4 to E0-L7', 'E0-L8 to E0-L10']
+         E0 contains 7 APP FATAL ciod events reporting 'Error reading message prefix on CioStream socket ... Link has been severed' at lines E0-L2, E0-L4 to E0-L7, and E0-L9, interleaved with 3 KERNEL INFO 'Received signal 15' messages at E0-L1, E0-L3, E0-L8, and E0-L10.
+     12. BGL_03393630 claim 0 E0: stated 4 'ddr error(s) detected and corrected' cited 3 doc 3 | spans ['E0-L1 to E0-L6', 'E0-L7 to E0-L8']
+         E0 contains 1 KERNEL FATAL "machine check interrupt" event with associated "instruction address" and "machine check status register" context at lines E0-L6 to E0-L8, preceded by 4 "ddr error(s) detected and corrected" and 1 "instruction cache parity error corrected" INFO messages at lines E0-L1 to E
+     13. BGL_00511510 claim 0 E0: stated 4 'data address: 0x00000002' cited 5 doc 5 | spans ['E0-L1 to E0-L10']
+         E0 contains 10 KERNEL FATAL records, with 6 lines reporting "data storage interrupt" (E0-L1, E0-L3, E0-L5, E0-L7, E0-L10) and 4 lines reporting "data address: 0x00000002" (E0-L2, E0-L4, E0-L6, E0-L8, E0-L9) tightly clustered in time at 2005-06-14-09.56.09.x.
+     14. BGL_00509380 claim 0 E0: stated 5 'data address: 0x00000002' cited 6 doc 6 | spans ['E0-L1 to E0-L10']
+         E0 contains 10 KERNEL FATAL events, with 5 lines reporting 'data address: 0x00000002' (E0-L1, E0-L3, E0-L4, E0-L6, E0-L8, E0-L10) and 4 lines reporting 'data storage interrupt' (E0-L2, E0-L5, E0-L7, E0-L9), all tightly clustered between timestamps 2005-06-14-09.55.38.828999 and 2005-06-14-09.55.38.9
+     15. BGL_03049830 claim 0 E0: stated 4 'Error creating node map from file /home/auselton/bgl/mapfile' cited 5 doc 5 | spans ['E0-L1', 'E0-L2', 'E0-L3', 'E0-L6 to E0-L7', 'E0-L4 to E0-L5', 'E0-L8 to E0-L10']
+         E0 contains 4 APP FATAL ciod events with text "Error creating node map from file /home/auselton/bgl/mapfiles/bgl.128mps.f64.map: Resource temporarily unavailable" at E0-L1, E0-L2, E0-L3, and E0-L6 to E0-L7, along with 6 KERNEL INFO ciod messages "Missing or invalid fields on line 1 of node map file 
+     16. BGL_03068660 claim 0 E0: stated 2 'Error reading message prefix after LOGIN_MESSAGE on CioStrea' cited 3 doc 3 | spans ['E0-L1 to E0-L10']
+         E0 contains 10 APP FATAL ciod errors, including 8 repeated "LOGIN chdir(/home/auselton/testing) failed: No such file or directory" messages and 2 "Error reading message prefix after LOGIN_MESSAGE on CioStream socket ... Link has been severed" messages, at lines E0-L1 to E0-L10.
+     17. BGL_00504180 claim 0 E0: stated 5 'instruction address: 0x00004ed8' cited 6 doc 6 | spans ['E0-L1 to E0-L10']
+         E0 contains 10 KERNEL FATAL records between E0-L1 and E0-L10, with 5 lines reporting 'instruction address: 0x00004ed8' (E0-L1, E0-L3, E0-L4, E0-L6, E0-L8, E0-L10) and 4 lines reporting 'data storage interrupt' (E0-L2, E0-L5, E0-L7, E0-L9), all tightly clustered in time and split between R21-M0-NB-C 
+     18. BGL_01238000 claim 0 E0: stated 6 'rts panic! - stopping execution' cited 7 doc 7 | spans ['E0-L1 to E0-L10']
+         E0 contains 10 KERNEL FATAL events, including 6 occurrences of 'rts panic! - stopping execution' (E0-L1, E0-L2, E0-L5 to E0-L8, E0-L10) and 3 occurrences of 'external input interrupt (unit=0x02 bit=0x09): torus sender x+ retransmission error was corrected' (E0-L3, E0-L4, E0-L9), all within a single 
+     19. BGL_03083570 claim 0 E0: stated 6 'LOGIN chdir(/home/germann2/SPaSM_static) failed: No such fil' cited 5 doc 5 | spans ['E0-L1', 'E0-L2', 'E0-L3 to E0-L10']
+         E0 contains 10 RAS APP FATAL ciod errors, including 4 occurrences of "Error reading message prefix after LOGIN_MESSAGE on CioStream socket ... Link has been severed" (E0-L1, E0-L3 to E0-L5, E0-L8) and 6 occurrences of "LOGIN chdir(/home/germann2/SPaSM_static) failed: No such file or directory" (E0-L
+     20. BGL_04217980 claim 0 E0: stated 7 'Error reading message prefix on CioStream socket ... Link ha' cited 6 doc 6 | spans ['E0-L1', 'E0-L2', 'E0-L3', 'E0-L4', 'E0-L5', 'E0-L6', 'E0-L7', 'E0-L8', 'E0-L9', 'E0-L10']
+         E0 contains 7 APP FATAL ciod events reporting 'Error reading message prefix on CioStream socket ... Link has been severed' at lines E0-L2, E0-L4, and E0-L6 to E0-L10, interleaved with 4 KERNEL INFO 'Received signal 15' messages at E0-L1, E0-L3, E0-L5, and E0-L7.
+     21. BGL_00514210 claim 0 E0: stated 5 'data address: 0x00000002' cited 6 doc 6 | spans ['E0-L1 to E0-L10']
+         E0 contains 10 KERNEL FATAL errors, with 5 lines reporting 'data address: 0x00000002' (E0-L1, E0-L3, E0-L5, E0-L7, E0-L8, E0-L10) and 4 lines reporting 'data storage interrupt' (E0-L2, E0-L4, E0-L6, E0-L9), all within a single timestamp window 2005-06-14-09.56.48.xxx.
+     22. BGL_03081890 claim 0 E0: stated 4 'Error reading message prefix after LOGIN_MESSAGE on CioStrea' cited 3 doc 3 | spans ['E0-L1', 'E0-L2', 'E0-L3', 'E0-L4', 'E0-L5', 'E0-L6', 'E0-L7', 'E0-L8', 'E0-L9', 'E0-L10']
+         E0 contains 10 APP FATAL ciod errors, with 6 "LOGIN chdir(/home/germann2/SPaSM_static) failed: No such file or directory" events (E0-L2, E0-L4 to E0-L5, E0-L7 to E0-L10) and 4 "Error reading message prefix after LOGIN_MESSAGE on CioStream socket ... Link has been severed" events (E0-L1, E0-L3, E0-L6
+     23. BGL_01240060 claim 0 E0: stated 6 'ddr errors(s) detected and corrected' cited 4 doc 4 | spans ['E0-L1', 'E0-L2', 'E0-L3', 'E0-L4', 'E0-L5 to E0-L10']
+         E0 contains 1 KERNEL 'external input interrupt' torus sender z- retransmission error and 1 subsequent 'rts panic! - stopping execution' on node R07-M0-NE-C:J17-U01 at E0-L3 to E0-L4, along with 6 distinct 'ddr errors(s) detected and corrected' reports and 1 'CE sym 16, at 0x1f8ffe60, mask 0x10' repo
+     24. BGL_03038460 claim 0 E0: stated 3 'Error loading ... invalid or missing program image, Exec for' cited 4 doc 4 | spans ['E0-L1', 'E0-L2', 'E0-L6 to E0-L7', 'E0-L3 to E0-L5', 'E0-L8 to E0-L10']
+         E0 contains 3 APP FATAL 'Error loading ... invalid or missing program image, Exec format error' events (E0-L1, E0-L2, E0-L6, E0-L7) and 6 APP FATAL 'Error reading message prefix after VERSION_MESSAGE ... Link has been severed' CioStream socket failures (E0-L3 to E0-L5, E0-L8 to E0-L10) within a sing
+     25. BGL_04220390 claim 0 E0: stated 8 'RAS KERNEL FATAL' cited 9 doc 9 | spans ['E0-L1 to E0-L5', 'E0-L6', 'E0-L7', 'E0-L8', 'E0-L9', 'E0-L10']
+         E0 contains 8 consecutive 'RAS KERNEL FATAL' entries on node R62-M0-N4-C:J13-U01, including 'special purpose registers', 'lr:0000fc5c cr:44404848 xer:00000002 ctr:00000000', 'rts internal error', and 'rts panic! - stopping execution' at lines E0-L1 to E0-L9, followed by a KERNEL INFO DDR steering fa
+
+== HDFS: 2527 sessions, 7581 claims; claims with a checkable count 4566 (60.2%)
+   mention outcomes: mismatch 143, ok 8082, under_cited 124, unresolved 47
+   sessions flagged (>= 1 mismatch): 128 (5.1%)
+   GPT-4.1 judge on RQ2-sample RAG-on claims (claim status -> judge YES/NO, share NO):
+     mismatch     YES    6  NO   12  NO-rate 66.7%
+     under_cited  YES    7  NO    6  NO-rate 46.2%
+     ok           YES  292  NO  114  NO-rate 28.1%
+     not_checked  YES  233  NO   65  NO-rate 21.8%
+   human rating notes reporting a count error:
+     author  rated  50; notes with count error  3, of which flagged  2; flagged rated sessions  7, of which noted  2
+     raterB  rated  50; notes with count error  5, of which flagged  2; flagged rated sessions  7, of which noted  2
+     raterC  rated  50; notes with count error  7, of which flagged  4; flagged rated sessions  7, of which noted  4
+   injected M1 numeric alteration: detected 1924/2482 (77.5%); among claims with a checkable count 1924/2170 (88.7%)
+   flagged sample (manual precision check):
+      1. HDFS_blk_4291318145656161490 claim 2 E5: stated 1 'FSDataset: Deleting block' cited 4 doc 4 | spans ['E0-L35 to E0-L40', 'E5-L1 to E5-L46']
+         E0 has repeated "NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>" and clustered "FSDataset: Deleting block <BLOCK> file" entries for the same block (E0-L35 to E0-L40) following the EXCESS_REPLICATION structural summary, whereas the normal session E5, while also tagged EXCESS_REPLICAT
+      2. HDFS_blk_-865054261050798428 claim 2 E5: stated 4 'NameSystem.addStoredBlock' cited 5 doc 5 | spans ['E0-L11 to E0-L13', 'E0-L19 to E0-L20', 'E0-L21 to E0-L27', 'E5-L9', 'E5-L12', 'E5-L18 to E5-L20', 'E5-L21 to E5-L28']
+         E0 includes a full EXCESS_REPLICATION lifecycle with 5 "NameSystem.addStoredBlock" updates (E0-L11 to E0-L13 and E0-L19 to E0-L20) and 3 "NameSystem.delete: <BLOCK> is added to invalidSet" entries plus 4 "FSDataset: Deleting block" operations (E0-L21 to E0-L27), whereas the normal session E5, althou
+      3. HDFS_blk_7323480904497635335 claim 0 E0: stated 1 'Deleting block' cited 3 doc 3 | spans ['E0-L18 to E0-L21']
+         E0 contains 1 WARN from dfs.FSDataset reporting 'Unexpected error trying to delete block' and 'BlockInfo not found in volumeMap' during block deletion, following 1 earlier 'Deleting block' attempt, at lines E0-L18 to E0-L21.
+      4. HDFS_blk_-1552272238828007233 claim 0 E0: stated 3 'Deleting block <BLOCK> file <PATH><BLOCK>' cited 4 doc 4 | spans ['E0-L7 to E0-L9', 'E0-L16', 'E0-L20', 'E0-L24 to E0-L26', 'E0-L27 to E0-L29']
+         E0 contains 4 FSNamesystem "NameSystem.addStoredBlock: blockMap updated: <DATANODE> is added to <BLOCK>" entries (E0-L7 to E0-L9, E0-L16) followed by 3 FSNamesystem "NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>" entries (E0-L24 to E0-L26) and 3 FSDataset "Deleting block <BLOCK> fi
+      5. HDFS_blk_-1927614034709630615 claim 0 E0: stated 4 'Deleting block' cited 3 doc 3 | spans ['E0-L14 to E0-L20']
+         E0 contains 1 WARN from dfs.FSDataset reporting an "Unexpected error trying to delete block" with "BlockInfo not found in volumeMap" at E0-L19, preceded and followed by 4 INFO "Deleting block" operations at E0-L17, E0-L18, and E0-L20 and 3 NameSystem.delete "added to invalidSet" entries at E0-L14 to
+      6. HDFS_blk_8674413826212569730 claim 0 E0: stated 16 'Got exception while serving <BLOCK> to /<IPV4>' cited 15 doc 15 | spans ['E0-L14 to E0-L20', 'E0-L22 to E0-L29', 'E0-L37']
+         E0 contains 16 WARN dfs.DataNode$DataXceiver lines with "Got exception while serving <BLOCK> to /<IPV4>" from E0-L14 to E0-L20 and E0-L22 to E0-L29, followed by an FSDataset WARN "Unexpected error trying to delete block <BLOCK>. BlockInfo not found in volumeMap." at E0-L37.
+      7. HDFS_blk_-6574233193110846283 claim 0 E0: stated 5 'NameSystem.addStoredBlock' cited 4 doc 4 | spans ['E0-L11 to E0-L20']
+         E0 contains 5 "NameSystem.addStoredBlock" updates (4 INFO plus 1 WARN) including a "Redundant addStoredBlock request" for the same <BLOCK>, followed by 3 "NameSystem.delete" invalidSet entries and 3 "FSDataset: Deleting block" operations at lines E0-L11 to E0-L20.
+      8. HDFS_blk_8682640889642129205 claim 0 E0: stated 7 'FSDataset: Deleting block' cited 5 doc 5 | spans ['E0-L2', 'E0-L9 to E0-L10', 'E0-L13', 'E0-L21 to E0-L22', 'E0-L29 to E0-L30', 'E0-L34 to E0-L36', 'E0-L23', 'E0-L31', 'E0-L37 to E0-L39']
+         In E0 a single NameSystem.allocateBlock event is followed by 7 "NameSystem.addStoredBlock" updates (E0-L9, E0-L10, E0-L13, E0-L21, E0-L22, E0-L29, E0-L30) and then 3 "NameSystem.delete: <BLOCK> is added to invalidSet" entries (E0-L34 to E0-L36) plus 7 "FSDataset: Deleting block" operations (E0-L23, 
+      9. HDFS_blk_5305171541731538029 claim 0 E0: stated 3 'Deleting block' cited 4 doc 4 | spans ['E0-L21 to E0-L29']
+         E0 contains 1 WARN from dfs.FSDataset reporting 'Unexpected error trying to delete block' and 'BlockInfo not found in volumeMap' following 3 prior 'Deleting block' operations for the same block at lines E0-L21 to E0-L29.
+     10. HDFS_blk_8209378702790988089 claim 2 E0: stated 2 'Deleting block' cited 3 doc 3 | spans ['E0-L17 to E0-L20', 'E5-L1 to E5-L35']
+         E0 has a single dfs.FSDataset WARN 'Unexpected error trying to delete block <BLOCK>. BlockInfo not found in volumeMap.' at E0-L19 after 2 preceding 'Deleting block' lines, whereas E5 (normal) shows this WARN interleaved with more extensive replication and deletion activity, including additional 'ask
+     11. HDFS_blk_7031579332935472564 claim 0 E0: stated 4 'NameSystem.delete: <BLOCK> is added to invalidSet' cited 3 doc 3 | spans ['E0-L21', 'E0-L22 to E0-L24', 'E0-L25 to E0-L28']
+         E0 contains 1 WARN from dfs.FSDataset reporting "Unexpected error trying to delete block <BLOCK>. BlockInfo not found in volumeMap" at E0-L28, after 4 "NameSystem.delete: <BLOCK> is added to invalidSet" entries (E0-L22 to E0-L24) and 4 "Deleting block <BLOCK> file" operations (E0-L21, E0-L25 to E0-L
+     12. HDFS_blk_8682640889642129205 claim 2 E0: stated 7 'FSDataset: Deleting block' cited 5 doc 5 | spans ['E0-L34 to E0-L36', 'E0-L23', 'E0-L31', 'E0-L37 to E0-L39', 'E5-L1 to E5-L46']
+         E0 shows 3 consecutive "NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>" entries (E0-L34 to E0-L36) and 7 "FSDataset: Deleting block" lines (E0-L23, E0-L31, E0-L37 to E0-L39) for a single allocation, whereas the normal session E5, while also labeled EXCESS_REPLICATION, has no "NameSy
+     13. HDFS_blk_3212469179042702177 claim 0 E0: stated 4 'Deleting block <BLOCK> file' cited 5 doc 5 | spans ['E0-L1', 'E0-L9 to E0-L11', 'E0-L16', 'E0-L21 to E0-L22', 'E0-L23', 'E0-L24', 'E0-L29 to E0-L31', 'E0-L34 to E0-L39']
+         E0 shows a full excess-replication lifecycle for one block: 1 allocateBlock (E0-L1), 7 NameSystem.addStoredBlock updates (E0-L9 to E0-L11, E0-L21 to E0-L22, E0-L29 to E0-L30), 2 explicit replicate requests via "ask <DATANODE> to replicate <BLOCK>" (E0-L16, E0-L24), 3 NameSystem.delete entries adding
+     14. HDFS_blk_-6537525837504929153 claim 0 E0: stated 4 'NameSystem.addStoredBlock: blockMap updated' cited 3 doc 3 | spans ['E0-L9 to E0-L14']
+         E0 contains 4 INFO "NameSystem.addStoredBlock: blockMap updated" entries followed by 1 WARN "Redundant addStoredBlock request received" for the same <BLOCK> on <DATANODE> at lines E0-L9 to E0-L14.
+     15. HDFS_blk_2143227147167165685 claim 0 E0: stated 3 'Deleting block <BLOCK> file' cited 4 doc 4 | spans ['E0-L20', 'E0-L21 to E0-L25', 'E0-L26', 'E0-L27 to E0-L28']
+         E0 contains 1 FSDataset WARN "Unexpected error trying to delete block ... BlockInfo not found in volumeMap" at E0-L26, preceded by 4 FSNamesystem "NameSystem.delete: <BLOCK> is added to invalidSet" entries (E0-L21 to E0-L24) and 3 FSDataset "Deleting block <BLOCK> file" operations (E0-L20, E0-L25, E
+     16. HDFS_blk_8075805088203879400 claim 0 E0: stated 16 'Got exception while serving <BLOCK> to /<IPV4>' cited 15 doc 15 | spans ['E0-L14 to E0-L29', 'E0-L36']
+         E0 contains 16 WARN dfs.DataNode$DataXceiver lines with "Got exception while serving <BLOCK> to /<IPV4>" from E0-L14 to E0-L29, followed by a WARN dfs.FSDataset line "Unexpected error trying to delete block <BLOCK>. BlockInfo not found in volumeMap." at E0-L36.
+     17. HDFS_blk_441496823636025462 claim 0 E0: stated 6 'dfs.FSDataset: Deleting block <BLOCK> file <PATH><BLOCK>' cited 5 doc 5 | spans ['E0-L11', 'E0-L13', 'E0-L14', 'E0-L21', 'E0-L22', 'E0-L23 to E0-L24', 'E0-L25 to E0-L27', 'E0-L28 to E0-L30']
+         E0 shows EXCESS_REPLICATION behavior where dfs.FSNamesystem performs 5 "NameSystem.addStoredBlock" updates (blockMap updated: <DATANODE> is added to <BLOCK>) at E0-L11, E0-L13, E0-L14, E0-L21, and E0-L22, followed by 3 "NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>" at E0-L25 to E0
+     18. HDFS_blk_-8022986629629150834 claim 2 E0: stated 4 'FSDataset: Deleting block' cited 3 doc 5 | spans ['E0-L30 to E0-L35', 'E5-L1 to E5-L46']
+         E0 has 3 consecutive "NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>" entries and 4 "FSDataset: Deleting block" lines for the same <BLOCK> at E0-L30 to E0-L35, while E5 (normal) shows only 0 invalidSet entries and 4 "FSDataset: Deleting block" lines spread across the session without
+     19. HDFS_blk_4966276028193818154 claim 0 E0: stated 6 'addStoredBlock request received ... But it does not belong t' cited 1 doc 1 | spans ['E0-L7 to E0-L8', 'E0-L10 to E0-L13', 'E0-L14 to E0-L15', 'E0-L18 to E0-L25']
+         E0 contains 2 WARN-level "Got exception while serving <BLOCK>" events from dfs.DataNode$DataXceiver at E0-L14 to E0-L15, followed by 6 FSNamesystem addStoredBlock-related operations (including an "addStoredBlock request received ... But it does not belong to any file.") and FSDataset "Deleting block
+     20. HDFS_blk_-3576995731382663830 claim 2 E0: stated 4 'Deleting block <BLOCK> file <PATH><BLOCK>' cited 3 doc 5 | spans ['E0-L29 to E0-L34', 'E5-L1 to E5-L46']
+         E0 has 3 FSNamesystem "NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>" entries and 4 trailing FSDataset "Deleting block <BLOCK> file <PATH><BLOCK>" entries at E0-L29 to E0-L34, whereas E5 (normal) shows no FSNamesystem NameSystem.delete invalidSet lines at all and only 4 FSDataset D
+     21. HDFS_blk_-969587976016494497 claim 0 E0: stated 5 'NameSystem.addStoredBlock' cited 3 doc 4 | spans ['E0-L9 to E0-L10', 'E0-L13 to E0-L14', 'E0-L16 to E0-L21']
+         E0 contains 5 "NameSystem.addStoredBlock" updates for the same <BLOCK> (E0-L9, E0-L10, E0-L13 plus the redundant request at E0-L14) and 1 explicit WARN "Redundant addStoredBlock request received" at E0-L14, followed by 3 "NameSystem.delete" invalidSet entries and 3 "FSDataset: Deleting block" operat
+     22. HDFS_blk_4565119633233737252 claim 0 E0: stated 6 'Deleting block' cited 5 doc 5 | spans ['E0-L23 to E0-L24', 'E0-L29 to E0-L32', 'E0-L30']
+         E0 contains 1 FSDataset WARN "Unexpected error trying to delete block ... BlockInfo not found in volumeMap" at E0-L30, occurring amid 6 INFO "Deleting block" operations at E0-L23 to E0-L24 and E0-L29 to E0-L32.
+     23. HDFS_blk_8594083790371130325 claim 0 E0: stated 4 'Got exception while serving <BLOCK>' cited 3 doc 3 | spans ['E0-L16', 'E0-L19 to E0-L20', 'E0-L27']
+         E0 contains 4 WARN entries with 'Got exception while serving <BLOCK>' at E0-L16, E0-L19, and E0-L20, followed by a WARN 'Unexpected error trying to delete block <BLOCK>. BlockInfo not found in volumeMap.' at E0-L27, indicating repeated serve exceptions and a block deletion inconsistency for the same
+     24. HDFS_blk_6854434248176981134 claim 2 E5: stated 5 'Got exception while serving' cited 4 doc 4 | spans ['E0-L16 to E0-L18', 'E0-L24', 'E5-L16 to E5-L21', 'E5-L24', 'E5-L32']
+         E0 has a dfs.FSDataset WARN "Unexpected error trying to delete block <BLOCK>. BlockInfo not found in volumeMap." at E0-L24 tightly coupled with only 3 total exceptions (2 serve exceptions plus this delete error), whereas the normal session E5 shows a longer sequence with 5 DataXceiver "Got exception
+     25. HDFS_blk_-4935430527780010356 claim 0 E0: stated 5 '<BLOCK> is added to invalidSet of <DATANODE>' cited 4 doc 4 | spans ['E0-L21 to E0-L29']
+         E0 contains 1 FSDataset WARN "Unexpected error trying to delete block <BLOCK>. BlockInfo not found in volumeMap." at E0-L26, following 5 NameSystem.delete "<BLOCK> is added to invalidSet of <DATANODE>" entries and 4 FSDataset "Deleting block <BLOCK> file <PATH><BLOCK>" operations at E0-L21 to E0-L25
