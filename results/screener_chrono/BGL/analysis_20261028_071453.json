@@ -1,0 +1,330 @@
+{
+  "periods": {
+    "train": "2005.06.03 .. 2005.09.02",
+    "val": "2005.09.02 .. 2005.11.04",
+    "test": "2005.11.04 .. 2006.01.04"
+  },
+  "test_macro": {
+    "P": 0.9325465849771979,
+    "R": 0.9296818440529755,
+    "F1": 0.9311083974676839
+  },
+  "anomaly_rate": {
+    "train": 0.08737893289444784,
+    "val": 0.060672011682275796,
+    "test": 0.07947205841055884
+  },
+  "recall_by_group": {
+    "seen_categories_only": {
+      "n": 4830,
+      "recall": 0.970807453416149
+    },
+    "contains_unseen_category": {
+      "n": 830,
+      "recall": 0.28313253012048195
+    }
+  },
+  "per_category": [
+    {
+      "category": "APPSEV",
+      "n_test": 3618,
+      "recall": 0.986180210060807,
+      "n_train": 1434,
+      "n_val": 1407
+    },
+    {
+      "category": "KERNREC",
+      "n_test": 522,
+      "recall": 0.022988505747126436,
+      "n_train": 0,
+      "n_val": 103
+    },
+    {
+      "category": "KERNTERM",
+      "n_test": 521,
+      "recall": 0.9961612284069098,
+      "n_train": 1712,
+      "n_val": 261
+    },
+    {
+      "category": "APPRES",
+      "n_test": 339,
+      "recall": 1.0,
+      "n_train": 57,
+      "n_val": 5
+    },
+    {
+      "category": "KERNMNTF",
+      "n_test": 251,
+      "recall": 1.0,
+      "n_train": 724,
+      "n_val": 2260
+    },
+    {
+      "category": "APPTO",
+      "n_test": 203,
+      "recall": 1.0,
+      "n_train": 0,
+      "n_val": 0
+    },
+    {
+      "category": "KERNRTSP",
+      "n_test": 87,
+      "recall": 0.7701149425287356,
+      "n_train": 701,
+      "n_val": 162
+    },
+    {
+      "category": "APPOUT",
+      "n_test": 87,
+      "recall": 0.06896551724137931,
+      "n_train": 0,
+      "n_val": 0
+    },
+    {
+      "category": "KERNMC",
+      "n_test": 84,
+      "recall": 0.5595238095238095,
+      "n_train": 124,
+      "n_val": 124
+    },
+    {
+      "category": "KERNSOCK",
+      "n_test": 28,
+      "recall": 0.5714285714285714,
+      "n_train": 19,
+      "n_val": 8
+    },
+    {
+      "category": "MASABNORM",
+      "n_test": 19,
+      "recall": 0.8947368421052632,
+      "n_train": 14,
+      "n_val": 0
+    },
+    {
+      "category": "KERNSERV",
+      "n_test": 13,
+      "recall": 0.9230769230769231,
+      "n_train": 0,
+      "n_val": 0
+    },
+    {
+      "category": "KERNDTLB",
+      "n_test": 11,
+      "recall": 0.45454545454545453,
+      "n_train": 15745,
+      "n_val": 0
+    },
+    {
+      "category": "MONPOW",
+      "n_test": 7,
+      "recall": 0.2857142857142857,
+      "n_train": 1,
+      "n_val": 2
+    },
+    {
+      "category": "APPTORUS",
+      "n_test": 4,
+      "recall": 0.5,
+      "n_train": 2,
+      "n_val": 0
+    },
+    {
+      "category": "APPCHILD",
+      "n_test": 4,
+      "recall": 0.75,
+      "n_train": 31,
+      "n_val": 0
+    },
+    {
+      "category": "KERNSTOR",
+      "n_test": 3,
+      "recall": 0.0,
+      "n_train": 7374,
+      "n_val": 0
+    },
+    {
+      "category": "KERNPAN",
+      "n_test": 2,
+      "recall": 0.0,
+      "n_train": 4,
+      "n_val": 6
+    },
+    {
+      "category": "KERNCON",
+      "n_test": 2,
+      "recall": 0.0,
+      "n_train": 6,
+      "n_val": 8
+    },
+    {
+      "category": "LINKIAP",
+      "n_test": 2,
+      "recall": 1.0,
+      "n_train": 24,
+      "n_val": 17
+    },
+    {
+      "category": "KERNFLOAT",
+      "n_test": 1,
+      "recall": 0.0,
+      "n_train": 0,
+      "n_val": 2
+    },
+    {
+      "category": "MONILL",
+      "n_test": 1,
+      "recall": 0.0,
+      "n_train": 0,
+      "n_val": 0
+    },
+    {
+      "category": "KERNNOETH",
+      "n_test": 1,
+      "recall": 0.0,
+      "n_train": 2,
+      "n_val": 6
+    },
+    {
+      "category": "LINKBLL",
+      "n_test": 1,
+      "recall": 1.0,
+      "n_train": 0,
+      "n_val": 0
+    },
+    {
+      "category": "KERNTLBE",
+      "n_test": 1,
+      "recall": 0.0,
+      "n_train": 0,
+      "n_val": 0
+    },
+    {
+      "category": "MMCS",
+      "n_test": 1,
+      "recall": 0.0,
+      "n_train": 0,
+      "n_val": 1
+    },
+    {
+      "category": "KERNRTSA",
+      "n_test": 1,
+      "recall": 1.0,
+      "n_train": 0,
+      "n_val": 1
+    }
+  ],
+  "errors": {
+    "FP": 695,
+    "FN": 736,
+    "FP_within_1_session_of_anomaly": 39,
+    "FP_within_10_sessions_of_anomaly": 112
+  },
+  "over_time": [
+    {
+      "chunk": 1,
+      "from": "2005.11.04",
+      "to": "2005.11.08",
+      "n_anom": 199,
+      "FP": 6,
+      "FN": 92,
+      "macro_f1": 0.8394316349742706
+    },
+    {
+      "chunk": 2,
+      "from": "2005.11.08",
+      "to": "2005.11.10",
+      "n_anom": 230,
+      "FP": 2,
+      "FN": 125,
+      "macro_f1": 0.8070066544205584
+    },
+    {
+      "chunk": 3,
+      "from": "2005.11.10",
+      "to": "2005.11.21",
+      "n_anom": 1105,
+      "FP": 62,
+      "FN": 342,
+      "macro_f1": 0.8789326946623792
+    },
+    {
+      "chunk": 4,
+      "from": "2005.11.21",
+      "to": "2005.11.30",
+      "n_anom": 2106,
+      "FP": 13,
+      "FN": 51,
+      "macro_f1": 0.9891557373421982
+    },
+    {
+      "chunk": 5,
+      "from": "2005.11.30",
+      "to": "2005.12.01",
+      "n_anom": 1,
+      "FP": 135,
+      "FN": 1,
+      "macro_f1": 0.49518003969379076
+    },
+    {
+      "chunk": 6,
+      "from": "2005.12.01",
+      "to": "2005.12.01",
+      "n_anom": 2,
+      "FP": 104,
+      "FN": 0,
+      "macro_f1": 0.514839967301767
+    },
+    {
+      "chunk": 7,
+      "from": "2005.12.01",
+      "to": "2005.12.01",
+      "n_anom": 0,
+      "FP": 165,
+      "FN": 0,
+      "macro_f1": 0.4941402088216493
+    },
+    {
+      "chunk": 8,
+      "from": "2005.12.01",
+      "to": "2005.12.03",
+      "n_anom": 356,
+      "FP": 130,
+      "FN": 6,
+      "macro_f1": 0.9135886880359937
+    },
+    {
+      "chunk": 9,
+      "from": "2005.12.03",
+      "to": "2005.12.12",
+      "n_anom": 548,
+      "FP": 64,
+      "FN": 104,
+      "macro_f1": 0.9140851187029531
+    },
+    {
+      "chunk": 10,
+      "from": "2005.12.12",
+      "to": "2006.01.04",
+      "n_anom": 1113,
+      "FP": 14,
+      "FN": 15,
+      "macro_f1": 0.992276722904091
+    }
+  ],
+  "threshold_sensitivity": {
+    "0.05": 0.925364934428602,
+    "0.10": 0.9268008607965994,
+    "0.30": 0.9295415353742594,
+    "0.50": 0.9311083974676839,
+    "0.70": 0.9323760520136486,
+    "0.90": 0.935389991747371,
+    "0.95": 0.9375440997821578
+  },
+  "calibration": {
+    "brier": 0.01935654310095552,
+    "ece_10bins": 0.019732009641634893,
+    "share_p_below_0.01_or_above_0.99": 0.9923055321538894
+  }
+}

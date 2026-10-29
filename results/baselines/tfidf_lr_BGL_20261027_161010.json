@@ -1,0 +1,55 @@
+{
+  "model": "TF-IDF (word 1-2 gram) + LogisticRegression",
+  "dataset": "BGL",
+  "n_sessions": 474796,
+  "n_anomalous": 39022,
+  "seed": 42,
+  "results": [
+    {
+      "split": "random",
+      "best_C": 10.0,
+      "n_features": 200000,
+      "n_train": 332357,
+      "n_val": 71219,
+      "n_test": 71220,
+      "test_anomalies": 5854,
+      "vectorize_seconds": 59.4,
+      "test_inference_seconds": 0.01,
+      "test": {
+        "anomaly_precision": 0.9981209429449949,
+        "anomaly_recall": 0.9981209429449949,
+        "anomaly_f1": 0.9981209429449949,
+        "macro_precision": 0.9989763298698293,
+        "macro_recall": 0.9989763298698293,
+        "macro_f1": 0.9989763298698293,
+        "tp": 5843,
+        "fp": 11,
+        "fn": 11,
+        "tn": 65355
+      }
+    },
+    {
+      "split": "chrono",
+      "best_C": 10.0,
+      "n_features": 200000,
+      "n_train": 332357,
+      "n_val": 71219,
+      "n_test": 71220,
+      "test_anomalies": 5660,
+      "vectorize_seconds": 53.5,
+      "test_inference_seconds": 0.01,
+      "test": {
+        "anomaly_precision": 0.9486166007905138,
+        "anomaly_recall": 0.8904593639575972,
+        "anomaly_f1": 0.9186184270482093,
+        "macro_precision": 0.9696047029018191,
+        "macro_recall": 0.9431476197457296,
+        "macro_f1": 0.9559129239609443,
+        "tp": 5040,
+        "fp": 273,
+        "fn": 620,
+        "tn": 65287
+      }
+    }
+  ]
+}

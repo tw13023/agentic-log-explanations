@@ -1,0 +1,8 @@
+Unbiased Test Set Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.98878  0.98940  0.98909  65560.0
+Anomalous      0.87631  0.86996  0.87313   5660.0
+accuracy       0.97991  0.97991  0.97991      NaN
+macro avg      0.93255  0.92968  0.93111  71220.0
+weighted avg   0.97984  0.97991  0.97987  71220.0
