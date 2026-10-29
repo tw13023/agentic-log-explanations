@@ -1,0 +1,25 @@
+Computational overhead (R6.5). Reasoner price: gpt-5.1 list price $1.25/1M input, $10.0/1M output (uncached; checked 2026-10-29; model listed as deprecated).
+
+Screener inference (paper Table 5, BGL): 0.8143 ms/session at batch 1 (1228 sessions/s), 4033 sessions/s at batch 16; peak memory 709-912 MB
+
+== BGL
+Screener training (chronological-split run): 50 epochs x 8.5 min = 7.1 h; peak GPU memory 412 MB
+Reasoner per session: 5933 prompt + 563 completion tokens; latency mean 7.6 s, median 6.9 s, p95 13.2 s; $0.0130 per session ($13.04 per 1,000)
+Reasoner full run: 5850 sessions, $76.30, 12.4 h if run sequentially
+Reasoner / Screener latency ratio (batch 1): 9,335x
+Budget | sessions | USD | seq. h | signature cov. random / uncertainty | category cov. random / uncertainty
+0.1 |   585 |   7.63 |   1.2 | 27.2% / 49.8% | 59.2% / 53.1%
+0.2 |  1170 |  15.26 |   2.5 | 40.8% / 66.2% | 68.8% / 68.8%
+0.5 |  2925 |  38.15 |   6.2 | 68.3% / 73.0% | 84.0% / 71.9%
+1.0 |  5850 |  76.30 |  12.4 | 100.0% / 100.0% | 100.0% / 100.0%
+
+== HDFS
+Screener training (chronological-split run): 33 epochs x 13.2 min = 7.3 h; peak GPU memory 1567 MB
+Reasoner per session: 7485 prompt + 635 completion tokens; latency mean 8.1 s, median 7.3 s, p95 14.4 s; $0.0157 per session ($15.71 per 1,000)
+Reasoner full run: 2527 sessions, $39.70, 5.7 h if run sequentially
+Reasoner / Screener latency ratio (batch 1): 10,006x
+Budget | sessions | USD | seq. h | signature cov. random / uncertainty | category cov. random / uncertainty
+0.1 |   252 |   3.96 |   0.6 | 39.6% / 55.1% | -
+0.2 |   505 |   7.93 |   1.1 | 53.6% / 73.5% | -
+0.5 |  1263 |  19.84 |   2.9 | 77.0% / 93.9% | -
+1.0 |  2527 |  39.70 |   5.7 | 100.0% / 100.0% | -
