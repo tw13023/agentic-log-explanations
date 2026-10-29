@@ -1,0 +1,931 @@
+===== overnight start 2026-10-28 22:02:18 max_cost=100 =====
+----- [2026-10-28 22:02:18] step: run   --dataset BGL (attempt 1)
+22:02:20 [BGL] sample: 388 sessions
+===== overnight STOPPED manually 2026-10-28 22:35:57 (to switch the judge format before judging) =====
+===== restart with the ORIGINAL judge format 2026-10-28 23:13:21 =====
+===== overnight start 2026-10-28 23:13:21 max_cost=100 =====
+----- [2026-10-28 23:13:21] step: run   --dataset BGL (attempt 1)
+23:13:22 [BGL] sample: 388 sessions
+23:13:35 [BGL] reproduced-hits cache: 12 cached, 376 to compute
+23:16:04 [BGL] reproduced 25/376
+23:18:40 [BGL] reproduced 50/376
+23:21:18 [BGL] reproduced 75/376
+23:23:35 [BGL] reproduced 100/376
+23:26:18 [BGL] reproduced 125/376
+23:28:37 [BGL] reproduced 150/376
+23:30:59 [BGL] reproduced 175/376
+23:33:31 [BGL] reproduced 200/376
+23:36:02 [BGL] reproduced 225/376
+23:38:42 [BGL] reproduced 250/376
+23:41:16 [BGL] reproduced 275/376
+23:43:49 [BGL] reproduced 300/376
+23:46:24 [BGL] reproduced 325/376
+23:48:54 [BGL] reproduced 350/376
+23:51:25 [BGL] reproduced 375/376
+23:51:33 [BGL] reproduced 376/376
+23:51:33 [BGL] reproduced full-run E1-E5 for 387/388 sessions
+23:51:33 [WARN] 1 sessions retrieve different evidence than the full run
+23:51:33 [BGL/c1_norag_e0only] 378 to run (10 already done)
+23:52:48 [BGL/c1_norag_e0only] 50/378 done | cost so far $0.52 | tokens 151,823 | 75s
+23:53:53 [BGL/c1_norag_e0only] 100/378 done | cost so far $1.04 | tokens 301,118 | 140s
+23:54:56 [BGL/c1_norag_e0only] 150/378 done | cost so far $1.55 | tokens 451,070 | 203s
+23:56:09 [BGL/c1_norag_e0only] 200/378 done | cost so far $2.07 | tokens 601,040 | 276s
+23:57:22 [BGL/c1_norag_e0only] 250/378 done | cost so far $2.58 | tokens 751,346 | 349s
+23:58:42 [BGL/c1_norag_e0only] 300/378 done | cost so far $3.11 | tokens 902,926 | 429s
+23:59:53 [BGL/c1_norag_e0only] 350/378 done | cost so far $3.62 | tokens 1,052,936 | 500s
+00:00:37 [BGL/c1_norag_e0only] 378/378 done | cost so far $3.90 | tokens 1,136,890 | 544s
+00:00:37 [OK] BGL/c1_norag_e0only: 378 new results, 0 errors, $3.90, 1,136,890 tokens | ledger total $7.79 / $100
+00:00:37 [BGL/c2_norag_omit] 378 to run (10 already done)
+00:01:30 [BGL/c2_norag_omit] 50/378 done | cost so far $0.38 | tokens 136,386 | 53s
+00:02:17 [BGL/c2_norag_omit] 100/378 done | cost so far $0.75 | tokens 270,654 | 100s
+00:03:07 [BGL/c2_norag_omit] 150/378 done | cost so far $1.13 | tokens 405,123 | 150s
+00:03:57 [BGL/c2_norag_omit] 200/378 done | cost so far $1.50 | tokens 539,752 | 200s
+00:04:45 [BGL/c2_norag_omit] 250/378 done | cost so far $1.87 | tokens 674,973 | 248s
+00:05:34 [BGL/c2_norag_omit] 300/378 done | cost so far $2.26 | tokens 811,009 | 297s
+00:06:23 [BGL/c2_norag_omit] 350/378 done | cost so far $2.63 | tokens 946,544 | 346s
+00:06:49 [BGL/c2_norag_omit] 378/378 done | cost so far $2.84 | tokens 1,022,295 | 372s
+00:06:49 [OK] BGL/c2_norag_omit: 378 new results, 0 errors, $2.84, 1,022,295 tokens | ledger total $10.63 / $100
+00:06:49 [BGL/c3_random] 374 to run (14 already done)
+00:08:27 [BGL/c3_random] 50/374 done | cost so far $0.86 | tokens 321,354 | 98s
+00:09:55 [BGL/c3_random] 100/374 done | cost so far $1.74 | tokens 646,433 | 186s
+00:11:37 [BGL/c3_random] 150/374 done | cost so far $2.60 | tokens 965,970 | 288s
+00:13:10 [BGL/c3_random] 200/374 done | cost so far $3.46 | tokens 1,288,210 | 381s
+00:14:45 [BGL/c3_random] 250/374 done | cost so far $4.33 | tokens 1,612,884 | 476s
+00:16:13 [BGL/c3_random] 300/374 done | cost so far $5.20 | tokens 1,937,696 | 564s
+00:17:42 [BGL/c3_random] 350/374 done | cost so far $6.06 | tokens 2,256,054 | 653s
+00:18:22 [BGL/c3_random] 374/374 done | cost so far $6.48 | tokens 2,414,416 | 693s
+00:18:22 [OK] BGL/c3_random: 374 new results, 0 errors, $6.48, 2,414,416 tokens | ledger total $17.11 / $100
+00:18:22 [BGL/c4_anomaly_only] 376 to run (12 already done)
+00:19:53 [BGL/c4_anomaly_only] 50/376 done | cost so far $0.83 | tokens 295,085 | 90s
+00:21:31 [BGL/c4_anomaly_only] 100/376 done | cost so far $1.66 | tokens 588,643 | 189s
+00:23:08 [BGL/c4_anomaly_only] 150/376 done | cost so far $2.49 | tokens 880,247 | 285s
+00:24:43 [BGL/c4_anomaly_only] 200/376 done | cost so far $3.32 | tokens 1,173,192 | 381s
+00:26:18 [BGL/c4_anomaly_only] 250/376 done | cost so far $4.17 | tokens 1,471,294 | 475s
+00:27:50 [BGL/c4_anomaly_only] 300/376 done | cost so far $5.00 | tokens 1,767,579 | 568s
+00:29:11 [BGL/c4_anomaly_only] 350/376 done | cost so far $5.84 | tokens 2,063,893 | 649s
+00:29:50 [BGL/c4_anomaly_only] 376/376 done | cost so far $6.27 | tokens 2,218,957 | 688s
+00:29:50 [OK] BGL/c4_anomaly_only: 376 new results, 0 errors, $6.27, 2,218,957 tokens | ledger total $23.38 / $100
+00:29:50 [BGL/c5_normal_only] 378 to run (10 already done)
+00:30:50 [BGL/c5_normal_only] 50/378 done | cost so far $0.56 | tokens 185,385 | 59s
+00:32:01 [BGL/c5_normal_only] 100/378 done | cost so far $1.11 | tokens 365,155 | 131s
+00:33:15 [BGL/c5_normal_only] 150/378 done | cost so far $1.68 | tokens 548,843 | 205s
+00:34:22 [BGL/c5_normal_only] 200/378 done | cost so far $2.23 | tokens 731,293 | 271s
+00:35:27 [BGL/c5_normal_only] 250/378 done | cost so far $2.79 | tokens 914,993 | 337s
+00:36:38 [BGL/c5_normal_only] 300/378 done | cost so far $3.35 | tokens 1,099,418 | 408s
+00:37:36 [BGL/c5_normal_only] 350/378 done | cost so far $3.90 | tokens 1,281,731 | 465s
+00:38:15 [BGL/c5_normal_only] 378/378 done | cost so far $4.21 | tokens 1,384,522 | 504s
+00:38:15 [OK] BGL/c5_normal_only: 378 new results, 0 errors, $4.21, 1,384,522 tokens | ledger total $27.60 / $100
+00:38:15 [BGL/c7_rule_retrieval] 378 to run (10 already done)
+00:40:59 [BGL/c7_rule_retrieval] 50/378 done | cost so far $0.88 | tokens 326,322 | 164s
+00:42:25 [BGL/c7_rule_retrieval] 100/378 done | cost so far $1.76 | tokens 646,576 | 250s
+00:43:48 [BGL/c7_rule_retrieval] 150/378 done | cost so far $2.63 | tokens 966,160 | 333s
+00:45:12 [BGL/c7_rule_retrieval] 200/378 done | cost so far $3.49 | tokens 1,283,959 | 417s
+00:46:42 [BGL/c7_rule_retrieval] 250/378 done | cost so far $4.37 | tokens 1,609,657 | 507s
+00:48:06 [BGL/c7_rule_retrieval] 300/378 done | cost so far $5.27 | tokens 1,937,571 | 591s
+00:49:24 [BGL/c7_rule_retrieval] 350/378 done | cost so far $6.15 | tokens 2,263,862 | 670s
+00:50:08 [BGL/c7_rule_retrieval] 378/378 done | cost so far $6.64 | tokens 2,444,602 | 713s
+00:50:08 [OK] BGL/c7_rule_retrieval: 378 new results, 0 errors, $6.64, 2,444,602 tokens | ledger total $34.23 / $100
+[OK] step finished
+----- [2026-10-29 00:50:14] step: run   --dataset HDFS (attempt 1)
+00:50:16 [HDFS] sample: 245 sessions
+00:50:45 [HDFS] reproduced-hits cache: 0 cached, 245 to compute
+00:57:23 [HDFS] reproduced 25/245
+01:04:40 [HDFS] reproduced 50/245
+01:11:43 [HDFS] reproduced 75/245
+01:17:54 [HDFS] reproduced 100/245
+01:25:24 [HDFS] reproduced 125/245
+01:32:21 [HDFS] reproduced 150/245
+01:41:17 [HDFS] reproduced 175/245
+01:48:23 [HDFS] reproduced 200/245
+01:54:09 [HDFS] reproduced 225/245
+02:00:10 [HDFS] reproduced 245/245
+02:00:10 [HDFS] reproduced full-run E1-E5 for 208/245 sessions
+02:00:10 [WARN] 37 sessions retrieve different evidence than the full run
+02:00:10 [HDFS/c1_norag_e0only] 235 to run (10 already done)
+02:01:49 [HDFS/c1_norag_e0only] 50/235 done | cost so far $0.63 | tokens 189,502 | 99s
+02:03:12 [HDFS/c1_norag_e0only] 100/235 done | cost so far $1.22 | tokens 370,085 | 182s
+02:04:43 [HDFS/c1_norag_e0only] 150/235 done | cost so far $1.85 | tokens 558,721 | 273s
+02:06:22 [HDFS/c1_norag_e0only] 200/235 done | cost so far $2.49 | tokens 750,487 | 372s
+02:07:28 [HDFS/c1_norag_e0only] 235/235 done | cost so far $2.92 | tokens 878,638 | 438s
+02:07:28 [OK] HDFS/c1_norag_e0only: 235 new results, 0 errors, $2.92, 878,638 tokens | ledger total $37.15 / $100
+02:07:28 [HDFS/c2_norag_omit] 235 to run (10 already done)
+02:08:20 [HDFS/c2_norag_omit] 50/235 done | cost so far $0.46 | tokens 170,069 | 52s
+02:09:04 [HDFS/c2_norag_omit] 100/235 done | cost so far $0.90 | tokens 335,736 | 96s
+02:09:48 [HDFS/c2_norag_omit] 150/235 done | cost so far $1.36 | tokens 506,187 | 140s
+02:10:29 [HDFS/c2_norag_omit] 200/235 done | cost so far $1.81 | tokens 678,642 | 181s
+02:11:01 [HDFS/c2_norag_omit] 235/235 done | cost so far $2.12 | tokens 794,301 | 213s
+02:11:01 [OK] HDFS/c2_norag_omit: 235 new results, 0 errors, $2.12, 794,301 tokens | ledger total $39.27 / $100
+02:11:01 [HDFS/c3_random] 235 to run (10 already done)
+02:12:27 [HDFS/c3_random] 50/235 done | cost so far $1.02 | tokens 383,812 | 87s
+02:14:00 [HDFS/c3_random] 100/235 done | cost so far $2.01 | tokens 755,542 | 180s
+02:15:25 [HDFS/c3_random] 150/235 done | cost so far $2.99 | tokens 1,123,340 | 264s
+02:17:13 [HDFS/c3_random] 200/235 done | cost so far $4.00 | tokens 1,497,819 | 373s
+02:18:25 [HDFS/c3_random] 235/235 done | cost so far $4.70 | tokens 1,762,691 | 444s
+02:18:25 [OK] HDFS/c3_random: 235 new results, 0 errors, $4.70, 1,762,691 tokens | ledger total $43.98 / $100
+02:18:25 [HDFS/c4_anomaly_only] 235 to run (10 already done)
+02:20:23 [HDFS/c4_anomaly_only] 50/235 done | cost so far $1.02 | tokens 370,202 | 118s
+02:22:16 [HDFS/c4_anomaly_only] 100/235 done | cost so far $1.94 | tokens 698,663 | 231s
+02:23:57 [HDFS/c4_anomaly_only] 150/235 done | cost so far $2.96 | tokens 1,072,575 | 333s
+02:25:38 [WARN] c4_anomaly_only HDFS_blk_-8651022183233211370: Expecting ',' delimiter: line 48 column 6 (char 2267)
+02:26:03 [HDFS/c4_anomaly_only] 200/235 done | cost so far $3.95 | tokens 1,436,415 | 459s
+02:27:23 [HDFS/c4_anomaly_only] 235/235 done | cost so far $4.61 | tokens 1,675,122 | 538s
+02:27:23 [OK] HDFS/c4_anomaly_only: 234 new results, 1 errors, $4.61, 1,675,122 tokens | ledger total $48.59 / $100
+02:27:23 [HDFS/c5_normal_only] 235 to run (10 already done)
+02:28:49 [HDFS/c5_normal_only] 50/235 done | cost so far $0.70 | tokens 247,267 | 86s
+02:30:15 [HDFS/c5_normal_only] 100/235 done | cost so far $1.39 | tokens 488,641 | 172s
+02:32:02 [HDFS/c5_normal_only] 150/235 done | cost so far $2.10 | tokens 733,900 | 279s
+02:33:57 [HDFS/c5_normal_only] 200/235 done | cost so far $2.80 | tokens 983,893 | 394s
+02:35:12 [HDFS/c5_normal_only] 235/235 done | cost so far $3.27 | tokens 1,147,416 | 469s
+02:35:12 [OK] HDFS/c5_normal_only: 235 new results, 0 errors, $3.27, 1,147,416 tokens | ledger total $51.86 / $100
+02:35:12 [HDFS/c7_rule_retrieval] 235 to run (10 already done)
+02:40:04 [HDFS/c7_rule_retrieval] 50/235 done | cost so far $1.16 | tokens 450,514 | 292s
+02:42:20 [HDFS/c7_rule_retrieval] 100/235 done | cost so far $2.16 | tokens 822,844 | 428s
+02:44:50 [HDFS/c7_rule_retrieval] 150/235 done | cost so far $3.25 | tokens 1,230,840 | 578s
+02:46:29 [WARN] c7_rule_retrieval HDFS_blk_6499042008651917693: Expecting ',' delimiter: line 53 column 6 (char 2416)
+02:47:24 [HDFS/c7_rule_retrieval] 200/235 done | cost so far $4.32 | tokens 1,634,492 | 732s
+02:48:56 [HDFS/c7_rule_retrieval] 235/235 done | cost so far $5.04 | tokens 1,899,506 | 825s
+02:48:56 [OK] HDFS/c7_rule_retrieval: 234 new results, 1 errors, $5.04, 1,899,506 tokens | ledger total $56.90 / $100
+[WARN] 2 items failed; re-run the same command to fill them in
+[WARN] step exited with code 3
+----- [2026-10-29 02:50:09] step: run   --dataset HDFS (attempt 2)
+02:50:11 [HDFS] sample: 245 sessions
+02:50:38 [HDFS] reproduced-hits cache: 245 cached, 0 to compute
+02:50:38 [HDFS] reproduced full-run E1-E5 for 208/245 sessions
+02:50:38 [WARN] 37 sessions retrieve different evidence than the full run
+02:50:38 [HDFS/c1_norag_e0only] 0 to run (245 already done)
+02:50:38 [OK] HDFS/c1_norag_e0only: 0 new results, 0 errors, $0.00, 0 tokens | ledger total $56.90 / $100
+02:50:38 [HDFS/c2_norag_omit] 0 to run (245 already done)
+02:50:38 [OK] HDFS/c2_norag_omit: 0 new results, 0 errors, $0.00, 0 tokens | ledger total $56.90 / $100
+02:50:38 [HDFS/c3_random] 0 to run (245 already done)
+02:50:38 [OK] HDFS/c3_random: 0 new results, 0 errors, $0.00, 0 tokens | ledger total $56.90 / $100
+02:50:38 [HDFS/c4_anomaly_only] 1 to run (244 already done)
+02:50:48 [HDFS/c4_anomaly_only] 1/1 done | cost so far $0.03 | tokens 10,344 | 9s
+02:50:48 [OK] HDFS/c4_anomaly_only: 1 new results, 0 errors, $0.03, 10,344 tokens | ledger total $56.93 / $100
+02:50:48 [HDFS/c5_normal_only] 0 to run (245 already done)
+02:50:48 [OK] HDFS/c5_normal_only: 0 new results, 0 errors, $0.00, 0 tokens | ledger total $56.93 / $100
+02:50:48 [HDFS/c7_rule_retrieval] 1 to run (244 already done)
+02:51:04 [HDFS/c7_rule_retrieval] 1/1 done | cost so far $0.02 | tokens 8,874 | 16s
+02:51:04 [OK] HDFS/c7_rule_retrieval: 1 new results, 0 errors, $0.02, 8,874 tokens | ledger total $56.95 / $100
+[OK] step finished
+----- [2026-10-29 02:51:07] step: run   --dataset HDFS --conditions c6_no_structural (attempt 1)
+02:51:08 [HDFS] sample: 245 sessions
+02:51:35 [HDFS/c6_no_structural] 235 to run (10 already done)
+03:06:24 [HDFS/c6_no_structural] 50/235 done | cost so far $1.14 | tokens 447,858 | 889s
+03:18:58 [HDFS/c6_no_structural] 100/235 done | cost so far $2.24 | tokens 882,779 | 1643s
+03:33:09 [HDFS/c6_no_structural] 150/235 done | cost so far $3.41 | tokens 1,346,382 | 2495s
+03:47:32 [HDFS/c6_no_structural] 200/235 done | cost so far $4.57 | tokens 1,804,682 | 3357s
+03:56:16 [HDFS/c6_no_structural] 235/235 done | cost so far $5.37 | tokens 2,118,265 | 3881s
+03:56:16 [OK] HDFS/c6_no_structural: 235 new results, 0 errors, $5.37, 2,118,265 tokens | ledger total $62.32 / $100
+[OK] step finished
+----- [2026-10-29 03:56:26] step: judge --dataset BGL  --conditions c1_norag_e0only c2_norag_omit c3_random c4_anomaly_only c5_normal_only c7_rule_retrieval (attempt 1)
+03:56:31 [BGL/c1_norag_e0only] judge: 1134 claims to judge (30 cached)
+03:56:37 [BGL/c1_norag_e0only] judge 25/1134 | $0.05
+03:56:42 [BGL/c1_norag_e0only] judge 50/1134 | $0.08
+03:56:47 [BGL/c1_norag_e0only] judge 75/1134 | $0.13
+03:56:53 [BGL/c1_norag_e0only] judge 100/1134 | $0.18
+03:56:58 [BGL/c1_norag_e0only] judge 125/1134 | $0.22
+03:57:08 [BGL/c1_norag_e0only] judge 150/1134 | $0.26
+03:57:12 [BGL/c1_norag_e0only] judge 175/1134 | $0.30
+03:57:18 [BGL/c1_norag_e0only] judge 200/1134 | $0.34
+03:57:23 [BGL/c1_norag_e0only] judge 225/1134 | $0.38
+03:57:28 [BGL/c1_norag_e0only] judge 250/1134 | $0.42
+03:57:33 [BGL/c1_norag_e0only] judge 275/1134 | $0.46
+03:57:38 [BGL/c1_norag_e0only] judge 300/1134 | $0.50
+03:57:43 [BGL/c1_norag_e0only] judge 325/1134 | $0.54
+03:57:48 [BGL/c1_norag_e0only] judge 350/1134 | $0.58
+03:57:54 [BGL/c1_norag_e0only] judge 375/1134 | $0.63
+03:57:59 [BGL/c1_norag_e0only] judge 400/1134 | $0.67
+03:58:04 [BGL/c1_norag_e0only] judge 425/1134 | $0.70
+03:58:09 [BGL/c1_norag_e0only] judge 450/1134 | $0.74
+03:58:14 [BGL/c1_norag_e0only] judge 475/1134 | $0.79
+03:58:20 [BGL/c1_norag_e0only] judge 500/1134 | $0.83
+03:58:25 [BGL/c1_norag_e0only] judge 525/1134 | $0.87
+03:58:30 [BGL/c1_norag_e0only] judge 550/1134 | $0.91
+03:58:35 [BGL/c1_norag_e0only] judge 575/1134 | $0.95
+03:58:40 [BGL/c1_norag_e0only] judge 600/1134 | $0.99
+03:58:45 [BGL/c1_norag_e0only] judge 625/1134 | $1.03
+03:58:50 [BGL/c1_norag_e0only] judge 650/1134 | $1.07
+03:58:55 [BGL/c1_norag_e0only] judge 675/1134 | $1.11
+03:59:00 [BGL/c1_norag_e0only] judge 700/1134 | $1.16
+03:59:05 [BGL/c1_norag_e0only] judge 725/1134 | $1.19
+03:59:10 [BGL/c1_norag_e0only] judge 750/1134 | $1.24
+03:59:15 [BGL/c1_norag_e0only] judge 775/1134 | $1.28
+03:59:20 [BGL/c1_norag_e0only] judge 800/1134 | $1.32
+03:59:25 [BGL/c1_norag_e0only] judge 825/1134 | $1.36
+03:59:31 [BGL/c1_norag_e0only] judge 850/1134 | $1.40
+03:59:36 [BGL/c1_norag_e0only] judge 875/1134 | $1.44
+03:59:41 [BGL/c1_norag_e0only] judge 900/1134 | $1.48
+03:59:46 [BGL/c1_norag_e0only] judge 925/1134 | $1.52
+03:59:51 [BGL/c1_norag_e0only] judge 950/1134 | $1.56
+03:59:56 [BGL/c1_norag_e0only] judge 975/1134 | $1.61
+04:00:01 [BGL/c1_norag_e0only] judge 1000/1134 | $1.65
+04:00:07 [BGL/c1_norag_e0only] judge 1025/1134 | $1.69
+04:00:12 [BGL/c1_norag_e0only] judge 1050/1134 | $1.73
+04:00:17 [BGL/c1_norag_e0only] judge 1075/1134 | $1.77
+04:00:22 [BGL/c1_norag_e0only] judge 1100/1134 | $1.81
+04:00:28 [BGL/c1_norag_e0only] judge 1125/1134 | $1.86
+04:00:30 [BGL/c1_norag_e0only] judge 1134/1134 | $1.87
+04:00:30 [OK] BGL/c1_norag_e0only judge done, $1.87 | ledger total $64.19
+04:00:30 [BGL/c2_norag_omit] judge: 378 claims to judge (10 cached)
+04:00:35 [BGL/c2_norag_omit] judge 25/378 | $0.04
+04:00:40 [BGL/c2_norag_omit] judge 50/378 | $0.09
+04:00:45 [BGL/c2_norag_omit] judge 75/378 | $0.13
+04:00:50 [BGL/c2_norag_omit] judge 100/378 | $0.17
+04:00:55 [BGL/c2_norag_omit] judge 125/378 | $0.22
+04:01:00 [BGL/c2_norag_omit] judge 150/378 | $0.26
+04:01:05 [BGL/c2_norag_omit] judge 175/378 | $0.30
+04:01:11 [BGL/c2_norag_omit] judge 200/378 | $0.34
+04:01:16 [BGL/c2_norag_omit] judge 225/378 | $0.39
+04:01:21 [BGL/c2_norag_omit] judge 250/378 | $0.43
+04:01:27 [BGL/c2_norag_omit] judge 275/378 | $0.47
+04:01:32 [BGL/c2_norag_omit] judge 300/378 | $0.51
+04:01:38 [BGL/c2_norag_omit] judge 325/378 | $0.56
+04:01:43 [BGL/c2_norag_omit] judge 350/378 | $0.60
+04:01:49 [BGL/c2_norag_omit] judge 375/378 | $0.64
+04:01:50 [BGL/c2_norag_omit] judge 378/378 | $0.65
+04:01:50 [OK] BGL/c2_norag_omit judge done, $0.65 | ledger total $64.84
+04:01:50 [BGL/c3_random] judge: 1134 claims to judge (30 cached)
+04:01:56 [BGL/c3_random] judge 25/1134 | $0.06
+04:02:01 [BGL/c3_random] judge 50/1134 | $0.12
+04:02:06 [BGL/c3_random] judge 75/1134 | $0.18
+04:02:11 [BGL/c3_random] judge 100/1134 | $0.24
+04:02:16 [BGL/c3_random] judge 125/1134 | $0.30
+04:02:22 [BGL/c3_random] judge 150/1134 | $0.36
+04:02:27 [BGL/c3_random] judge 175/1134 | $0.43
+04:02:32 [BGL/c3_random] judge 200/1134 | $0.49
+04:02:37 [BGL/c3_random] judge 225/1134 | $0.55
+04:02:42 [BGL/c3_random] judge 250/1134 | $0.62
+04:02:47 [BGL/c3_random] judge 275/1134 | $0.68
+04:02:52 [BGL/c3_random] judge 300/1134 | $0.75
+04:02:58 [BGL/c3_random] judge 325/1134 | $0.81
+04:03:03 [BGL/c3_random] judge 350/1134 | $0.88
+04:03:08 [BGL/c3_random] judge 375/1134 | $0.94
+04:03:13 [BGL/c3_random] judge 400/1134 | $1.00
+04:03:18 [BGL/c3_random] judge 425/1134 | $1.05
+04:03:23 [BGL/c3_random] judge 450/1134 | $1.12
+04:03:29 [BGL/c3_random] judge 475/1134 | $1.19
+04:03:34 [BGL/c3_random] judge 500/1134 | $1.25
+04:03:39 [BGL/c3_random] judge 525/1134 | $1.30
+04:03:45 [BGL/c3_random] judge 550/1134 | $1.37
+04:03:50 [BGL/c3_random] judge 575/1134 | $1.43
+04:03:54 [BGL/c3_random] judge 600/1134 | $1.49
+04:04:00 [BGL/c3_random] judge 625/1134 | $1.55
+04:04:05 [BGL/c3_random] judge 650/1134 | $1.60
+04:04:10 [BGL/c3_random] judge 675/1134 | $1.66
+04:04:15 [BGL/c3_random] judge 700/1134 | $1.72
+04:04:20 [BGL/c3_random] judge 725/1134 | $1.78
+04:04:26 [BGL/c3_random] judge 750/1134 | $1.84
+04:04:31 [BGL/c3_random] judge 775/1134 | $1.90
+04:04:37 [BGL/c3_random] judge 800/1134 | $1.96
+04:04:43 [BGL/c3_random] judge 825/1134 | $2.01
+04:04:48 [BGL/c3_random] judge 850/1134 | $2.08
+04:04:53 [BGL/c3_random] judge 875/1134 | $2.14
+04:04:59 [BGL/c3_random] judge 900/1134 | $2.20
+04:05:05 [BGL/c3_random] judge 925/1134 | $2.25
+04:05:10 [BGL/c3_random] judge 950/1134 | $2.31
+04:05:16 [BGL/c3_random] judge 975/1134 | $2.38
+04:05:22 [BGL/c3_random] judge 1000/1134 | $2.44
+04:05:28 [BGL/c3_random] judge 1025/1134 | $2.49
+04:05:34 [BGL/c3_random] judge 1050/1134 | $2.55
+04:05:39 [BGL/c3_random] judge 1075/1134 | $2.61
+04:05:45 [BGL/c3_random] judge 1100/1134 | $2.68
+04:05:51 [BGL/c3_random] judge 1125/1134 | $2.74
+04:05:53 [BGL/c3_random] judge 1134/1134 | $2.77
+04:05:53 [OK] BGL/c3_random judge done, $2.77 | ledger total $67.60
+04:05:53 [BGL/c4_anomaly_only] judge: 1128 claims to judge (36 cached)
+04:05:59 [BGL/c4_anomaly_only] judge 25/1128 | $0.06
+04:06:05 [BGL/c4_anomaly_only] judge 50/1128 | $0.14
+04:06:12 [BGL/c4_anomaly_only] judge 75/1128 | $0.21
+04:06:18 [BGL/c4_anomaly_only] judge 100/1128 | $0.29
+04:06:24 [BGL/c4_anomaly_only] judge 125/1128 | $0.37
+04:06:29 [BGL/c4_anomaly_only] judge 150/1128 | $0.45
+04:06:35 [BGL/c4_anomaly_only] judge 175/1128 | $0.53
+04:06:40 [BGL/c4_anomaly_only] judge 200/1128 | $0.59
+04:06:45 [BGL/c4_anomaly_only] judge 225/1128 | $0.68
+04:06:51 [BGL/c4_anomaly_only] judge 250/1128 | $0.76
+04:06:57 [BGL/c4_anomaly_only] judge 275/1128 | $0.83
+04:07:03 [BGL/c4_anomaly_only] judge 300/1128 | $0.90
+04:07:08 [BGL/c4_anomaly_only] judge 325/1128 | $0.97
+04:07:14 [BGL/c4_anomaly_only] judge 350/1128 | $1.04
+04:07:19 [BGL/c4_anomaly_only] judge 375/1128 | $1.11
+04:07:24 [BGL/c4_anomaly_only] judge 400/1128 | $1.17
+04:07:30 [BGL/c4_anomaly_only] judge 425/1128 | $1.24
+04:07:35 [BGL/c4_anomaly_only] judge 450/1128 | $1.32
+04:07:40 [BGL/c4_anomaly_only] judge 475/1128 | $1.40
+04:07:46 [BGL/c4_anomaly_only] judge 500/1128 | $1.47
+04:07:52 [BGL/c4_anomaly_only] judge 525/1128 | $1.54
+04:07:57 [BGL/c4_anomaly_only] judge 550/1128 | $1.61
+04:08:02 [BGL/c4_anomaly_only] judge 575/1128 | $1.70
+04:08:07 [BGL/c4_anomaly_only] judge 600/1128 | $1.78
+04:08:13 [BGL/c4_anomaly_only] judge 625/1128 | $1.86
+04:08:18 [BGL/c4_anomaly_only] judge 650/1128 | $1.93
+04:08:23 [BGL/c4_anomaly_only] judge 675/1128 | $2.00
+04:08:28 [BGL/c4_anomaly_only] judge 700/1128 | $2.09
+04:08:34 [BGL/c4_anomaly_only] judge 725/1128 | $2.16
+04:08:39 [BGL/c4_anomaly_only] judge 750/1128 | $2.23
+04:08:45 [BGL/c4_anomaly_only] judge 775/1128 | $2.32
+04:08:50 [BGL/c4_anomaly_only] judge 800/1128 | $2.40
+04:08:56 [BGL/c4_anomaly_only] judge 825/1128 | $2.47
+04:09:01 [BGL/c4_anomaly_only] judge 850/1128 | $2.54
+04:09:07 [BGL/c4_anomaly_only] judge 875/1128 | $2.61
+04:09:12 [BGL/c4_anomaly_only] judge 900/1128 | $2.68
+04:09:17 [BGL/c4_anomaly_only] judge 925/1128 | $2.75
+04:09:23 [BGL/c4_anomaly_only] judge 950/1128 | $2.83
+04:09:27 [BGL/c4_anomaly_only] judge 975/1128 | $2.91
+04:09:33 [BGL/c4_anomaly_only] judge 1000/1128 | $3.00
+04:09:38 [BGL/c4_anomaly_only] judge 1025/1128 | $3.06
+04:09:44 [BGL/c4_anomaly_only] judge 1050/1128 | $3.13
+04:09:49 [BGL/c4_anomaly_only] judge 1075/1128 | $3.21
+04:09:54 [BGL/c4_anomaly_only] judge 1100/1128 | $3.29
+04:09:59 [BGL/c4_anomaly_only] judge 1125/1128 | $3.37
+04:10:00 [BGL/c4_anomaly_only] judge 1128/1128 | $3.38
+04:10:00 [OK] BGL/c4_anomaly_only judge done, $3.38 | ledger total $70.99
+04:10:00 [BGL/c5_normal_only] judge: 995 claims to judge (25 cached)
+04:10:06 [BGL/c5_normal_only] judge 25/995 | $0.05
+04:10:12 [BGL/c5_normal_only] judge 50/995 | $0.10
+04:10:17 [BGL/c5_normal_only] judge 75/995 | $0.16
+04:10:22 [BGL/c5_normal_only] judge 100/995 | $0.21
+04:10:28 [BGL/c5_normal_only] judge 125/995 | $0.26
+04:10:33 [BGL/c5_normal_only] judge 150/995 | $0.31
+04:10:38 [BGL/c5_normal_only] judge 175/995 | $0.37
+04:10:43 [BGL/c5_normal_only] judge 200/995 | $0.42
+04:10:48 [BGL/c5_normal_only] judge 225/995 | $0.47
+04:10:53 [BGL/c5_normal_only] judge 250/995 | $0.52
+04:10:59 [BGL/c5_normal_only] judge 275/995 | $0.57
+04:11:04 [BGL/c5_normal_only] judge 300/995 | $0.62
+04:11:09 [BGL/c5_normal_only] judge 325/995 | $0.67
+04:11:14 [BGL/c5_normal_only] judge 350/995 | $0.73
+04:11:19 [BGL/c5_normal_only] judge 375/995 | $0.78
+04:11:25 [BGL/c5_normal_only] judge 400/995 | $0.83
+04:11:30 [BGL/c5_normal_only] judge 425/995 | $0.88
+04:11:35 [BGL/c5_normal_only] judge 450/995 | $0.93
+04:11:40 [BGL/c5_normal_only] judge 475/995 | $0.98
+04:11:46 [BGL/c5_normal_only] judge 500/995 | $1.03
+04:11:51 [BGL/c5_normal_only] judge 525/995 | $1.09
+04:11:56 [BGL/c5_normal_only] judge 550/995 | $1.14
+04:12:01 [BGL/c5_normal_only] judge 575/995 | $1.19
+04:12:06 [BGL/c5_normal_only] judge 600/995 | $1.25
+04:12:11 [BGL/c5_normal_only] judge 625/995 | $1.30
+04:12:17 [BGL/c5_normal_only] judge 650/995 | $1.35
+04:12:22 [BGL/c5_normal_only] judge 675/995 | $1.40
+04:12:27 [BGL/c5_normal_only] judge 700/995 | $1.46
+04:12:32 [BGL/c5_normal_only] judge 725/995 | $1.51
+04:12:37 [BGL/c5_normal_only] judge 750/995 | $1.56
+04:12:43 [BGL/c5_normal_only] judge 775/995 | $1.61
+04:12:48 [BGL/c5_normal_only] judge 800/995 | $1.66
+04:12:53 [BGL/c5_normal_only] judge 825/995 | $1.72
+04:12:58 [BGL/c5_normal_only] judge 850/995 | $1.77
+04:13:03 [BGL/c5_normal_only] judge 875/995 | $1.83
+04:13:09 [BGL/c5_normal_only] judge 900/995 | $1.88
+04:13:14 [BGL/c5_normal_only] judge 925/995 | $1.93
+04:13:19 [BGL/c5_normal_only] judge 950/995 | $1.98
+04:13:25 [BGL/c5_normal_only] judge 975/995 | $2.03
+04:13:29 [BGL/c5_normal_only] judge 995/995 | $2.08
+04:13:29 [OK] BGL/c5_normal_only judge done, $2.08 | ledger total $73.07
+04:13:29 [BGL/c7_rule_retrieval] judge: 1134 claims to judge (30 cached)
+04:13:34 [BGL/c7_rule_retrieval] judge 25/1134 | $0.07
+04:13:39 [BGL/c7_rule_retrieval] judge 50/1134 | $0.13
+04:13:45 [BGL/c7_rule_retrieval] judge 75/1134 | $0.20
+04:13:50 [BGL/c7_rule_retrieval] judge 100/1134 | $0.26
+04:13:56 [BGL/c7_rule_retrieval] judge 125/1134 | $0.33
+04:14:01 [BGL/c7_rule_retrieval] judge 150/1134 | $0.38
+04:14:06 [BGL/c7_rule_retrieval] judge 175/1134 | $0.45
+04:14:11 [BGL/c7_rule_retrieval] judge 200/1134 | $0.51
+04:14:16 [BGL/c7_rule_retrieval] judge 225/1134 | $0.58
+04:14:22 [BGL/c7_rule_retrieval] judge 250/1134 | $0.65
+04:14:26 [BGL/c7_rule_retrieval] judge 275/1134 | $0.71
+04:14:32 [BGL/c7_rule_retrieval] judge 300/1134 | $0.78
+04:14:37 [BGL/c7_rule_retrieval] judge 325/1134 | $0.84
+04:14:42 [BGL/c7_rule_retrieval] judge 350/1134 | $0.90
+04:14:47 [BGL/c7_rule_retrieval] judge 375/1134 | $0.96
+04:14:52 [BGL/c7_rule_retrieval] judge 400/1134 | $1.02
+04:14:57 [BGL/c7_rule_retrieval] judge 425/1134 | $1.09
+04:15:03 [BGL/c7_rule_retrieval] judge 450/1134 | $1.15
+04:15:08 [BGL/c7_rule_retrieval] judge 475/1134 | $1.22
+04:15:12 [BGL/c7_rule_retrieval] judge 500/1134 | $1.28
+04:15:18 [BGL/c7_rule_retrieval] judge 525/1134 | $1.33
+04:15:23 [BGL/c7_rule_retrieval] judge 550/1134 | $1.39
+04:15:29 [BGL/c7_rule_retrieval] judge 575/1134 | $1.46
+04:15:34 [BGL/c7_rule_retrieval] judge 600/1134 | $1.51
+04:15:39 [BGL/c7_rule_retrieval] judge 625/1134 | $1.58
+04:15:44 [BGL/c7_rule_retrieval] judge 650/1134 | $1.63
+04:15:49 [BGL/c7_rule_retrieval] judge 675/1134 | $1.69
+04:15:55 [BGL/c7_rule_retrieval] judge 700/1134 | $1.75
+04:16:00 [BGL/c7_rule_retrieval] judge 725/1134 | $1.82
+04:16:06 [BGL/c7_rule_retrieval] judge 750/1134 | $1.89
+04:16:11 [BGL/c7_rule_retrieval] judge 775/1134 | $1.94
+04:16:16 [BGL/c7_rule_retrieval] judge 800/1134 | $2.01
+04:16:22 [BGL/c7_rule_retrieval] judge 825/1134 | $2.06
+04:16:27 [BGL/c7_rule_retrieval] judge 850/1134 | $2.13
+04:16:33 [BGL/c7_rule_retrieval] judge 875/1134 | $2.19
+04:16:38 [BGL/c7_rule_retrieval] judge 900/1134 | $2.25
+04:16:43 [BGL/c7_rule_retrieval] judge 925/1134 | $2.32
+04:16:48 [BGL/c7_rule_retrieval] judge 950/1134 | $2.38
+04:16:53 [BGL/c7_rule_retrieval] judge 975/1134 | $2.43
+04:16:59 [BGL/c7_rule_retrieval] judge 1000/1134 | $2.50
+04:17:04 [BGL/c7_rule_retrieval] judge 1025/1134 | $2.56
+04:17:10 [BGL/c7_rule_retrieval] judge 1050/1134 | $2.63
+04:17:15 [BGL/c7_rule_retrieval] judge 1075/1134 | $2.69
+04:17:20 [BGL/c7_rule_retrieval] judge 1100/1134 | $2.75
+04:17:27 [BGL/c7_rule_retrieval] judge 1125/1134 | $2.81
+04:17:29 [BGL/c7_rule_retrieval] judge 1134/1134 | $2.84
+04:17:29 [OK] BGL/c7_rule_retrieval judge done, $2.84 | ledger total $75.91
+[OK] step finished
+----- [2026-10-29 04:17:42] step: judge --dataset HDFS --conditions c1_norag_e0only c2_norag_omit c3_random c4_anomaly_only c5_normal_only c6_no_structural c7_rule_retrieval (attempt 1)
+04:17:55 [HDFS/c1_norag_e0only] judge: 705 claims to judge (30 cached)
+04:18:01 [HDFS/c1_norag_e0only] judge 25/705 | $0.03
+04:18:06 [HDFS/c1_norag_e0only] judge 50/705 | $0.06
+04:18:11 [HDFS/c1_norag_e0only] judge 75/705 | $0.09
+04:18:17 [HDFS/c1_norag_e0only] judge 100/705 | $0.12
+04:18:22 [HDFS/c1_norag_e0only] judge 125/705 | $0.15
+04:18:27 [HDFS/c1_norag_e0only] judge 150/705 | $0.18
+04:18:32 [HDFS/c1_norag_e0only] judge 175/705 | $0.21
+04:18:37 [HDFS/c1_norag_e0only] judge 200/705 | $0.23
+04:18:42 [HDFS/c1_norag_e0only] judge 225/705 | $0.26
+04:18:48 [HDFS/c1_norag_e0only] judge 250/705 | $0.28
+04:18:53 [HDFS/c1_norag_e0only] judge 275/705 | $0.31
+04:18:58 [HDFS/c1_norag_e0only] judge 300/705 | $0.34
+04:19:04 [HDFS/c1_norag_e0only] judge 325/705 | $0.37
+04:19:11 [HDFS/c1_norag_e0only] judge 350/705 | $0.39
+04:19:17 [HDFS/c1_norag_e0only] judge 375/705 | $0.42
+04:19:24 [HDFS/c1_norag_e0only] judge 400/705 | $0.45
+04:19:30 [HDFS/c1_norag_e0only] judge 425/705 | $0.48
+04:19:36 [HDFS/c1_norag_e0only] judge 450/705 | $0.51
+04:19:42 [HDFS/c1_norag_e0only] judge 475/705 | $0.55
+04:19:48 [HDFS/c1_norag_e0only] judge 500/705 | $0.58
+04:19:55 [HDFS/c1_norag_e0only] judge 525/705 | $0.61
+04:20:02 [HDFS/c1_norag_e0only] judge 550/705 | $0.64
+04:20:06 [HDFS/c1_norag_e0only] judge 575/705 | $0.66
+04:20:11 [HDFS/c1_norag_e0only] judge 600/705 | $0.69
+04:20:17 [HDFS/c1_norag_e0only] judge 625/705 | $0.72
+04:20:22 [HDFS/c1_norag_e0only] judge 650/705 | $0.74
+04:20:29 [HDFS/c1_norag_e0only] judge 675/705 | $0.78
+04:20:34 [HDFS/c1_norag_e0only] judge 700/705 | $0.81
+04:20:35 [HDFS/c1_norag_e0only] judge 705/705 | $0.82
+04:20:35 [OK] HDFS/c1_norag_e0only judge done, $0.82 | ledger total $76.72
+04:20:35 [HDFS/c2_norag_omit] judge: 236 claims to judge (10 cached)
+04:20:41 [HDFS/c2_norag_omit] judge 25/236 | $0.03
+04:20:46 [HDFS/c2_norag_omit] judge 50/236 | $0.06
+04:20:52 [HDFS/c2_norag_omit] judge 75/236 | $0.09
+04:20:56 [HDFS/c2_norag_omit] judge 100/236 | $0.11
+04:21:02 [HDFS/c2_norag_omit] judge 125/236 | $0.14
+04:21:07 [HDFS/c2_norag_omit] judge 150/236 | $0.17
+04:21:12 [HDFS/c2_norag_omit] judge 175/236 | $0.19
+04:21:17 [HDFS/c2_norag_omit] judge 200/236 | $0.22
+04:21:22 [HDFS/c2_norag_omit] judge 225/236 | $0.25
+04:21:25 [HDFS/c2_norag_omit] judge 236/236 | $0.26
+04:21:25 [OK] HDFS/c2_norag_omit judge done, $0.26 | ledger total $76.98
+04:21:25 [HDFS/c3_random] judge: 705 claims to judge (30 cached)
+04:21:31 [HDFS/c3_random] judge 25/705 | $0.05
+04:21:36 [HDFS/c3_random] judge 50/705 | $0.09
+04:21:41 [HDFS/c3_random] judge 75/705 | $0.14
+04:21:46 [HDFS/c3_random] judge 100/705 | $0.18
+04:21:51 [HDFS/c3_random] judge 125/705 | $0.22
+04:21:56 [HDFS/c3_random] judge 150/705 | $0.27
+04:22:01 [HDFS/c3_random] judge 175/705 | $0.30
+04:22:06 [HDFS/c3_random] judge 200/705 | $0.34
+04:22:11 [HDFS/c3_random] judge 225/705 | $0.38
+04:22:16 [HDFS/c3_random] judge 250/705 | $0.42
+04:22:21 [HDFS/c3_random] judge 275/705 | $0.46
+04:22:27 [HDFS/c3_random] judge 300/705 | $0.51
+04:22:32 [HDFS/c3_random] judge 325/705 | $0.55
+04:22:37 [HDFS/c3_random] judge 350/705 | $0.59
+04:22:42 [HDFS/c3_random] judge 375/705 | $0.63
+04:22:47 [HDFS/c3_random] judge 400/705 | $0.67
+04:22:52 [HDFS/c3_random] judge 425/705 | $0.72
+04:22:58 [HDFS/c3_random] judge 450/705 | $0.77
+04:23:03 [HDFS/c3_random] judge 475/705 | $0.82
+04:23:09 [HDFS/c3_random] judge 500/705 | $0.87
+04:23:14 [HDFS/c3_random] judge 525/705 | $0.91
+04:23:19 [HDFS/c3_random] judge 550/705 | $0.95
+04:23:24 [HDFS/c3_random] judge 575/705 | $1.00
+04:23:30 [HDFS/c3_random] judge 600/705 | $1.05
+04:23:35 [HDFS/c3_random] judge 625/705 | $1.09
+04:23:40 [HDFS/c3_random] judge 650/705 | $1.12
+04:23:46 [HDFS/c3_random] judge 675/705 | $1.17
+04:23:51 [HDFS/c3_random] judge 700/705 | $1.21
+04:23:52 [HDFS/c3_random] judge 705/705 | $1.22
+04:23:52 [OK] HDFS/c3_random judge done, $1.22 | ledger total $78.20
+04:23:52 [HDFS/c4_anomaly_only] judge: 705 claims to judge (30 cached)
+04:23:58 [HDFS/c4_anomaly_only] judge 25/705 | $0.03
+04:24:03 [HDFS/c4_anomaly_only] judge 50/705 | $0.08
+04:24:08 [HDFS/c4_anomaly_only] judge 75/705 | $0.13
+04:24:14 [HDFS/c4_anomaly_only] judge 100/705 | $0.17
+04:24:19 [HDFS/c4_anomaly_only] judge 125/705 | $0.21
+04:24:24 [HDFS/c4_anomaly_only] judge 150/705 | $0.27
+04:24:30 [HDFS/c4_anomaly_only] judge 175/705 | $0.30
+04:24:35 [HDFS/c4_anomaly_only] judge 200/705 | $0.34
+04:24:40 [HDFS/c4_anomaly_only] judge 225/705 | $0.38
+04:24:45 [HDFS/c4_anomaly_only] judge 250/705 | $0.42
+04:24:50 [HDFS/c4_anomaly_only] judge 275/705 | $0.46
+04:24:56 [HDFS/c4_anomaly_only] judge 300/705 | $0.51
+04:25:01 [HDFS/c4_anomaly_only] judge 325/705 | $0.55
+04:25:06 [HDFS/c4_anomaly_only] judge 350/705 | $0.59
+04:25:11 [HDFS/c4_anomaly_only] judge 375/705 | $0.63
+04:25:16 [HDFS/c4_anomaly_only] judge 400/705 | $0.67
+04:25:24 [HDFS/c4_anomaly_only] judge 425/705 | $0.71
+04:25:29 [HDFS/c4_anomaly_only] judge 450/705 | $0.75
+04:25:35 [HDFS/c4_anomaly_only] judge 475/705 | $0.80
+04:25:39 [HDFS/c4_anomaly_only] judge 500/705 | $0.85
+04:25:44 [HDFS/c4_anomaly_only] judge 525/705 | $0.89
+04:25:49 [HDFS/c4_anomaly_only] judge 550/705 | $0.92
+04:25:55 [HDFS/c4_anomaly_only] judge 575/705 | $0.97
+04:26:00 [HDFS/c4_anomaly_only] judge 600/705 | $1.01
+04:26:05 [HDFS/c4_anomaly_only] judge 625/705 | $1.04
+04:26:11 [HDFS/c4_anomaly_only] judge 650/705 | $1.07
+04:26:16 [HDFS/c4_anomaly_only] judge 675/705 | $1.12
+04:26:21 [HDFS/c4_anomaly_only] judge 700/705 | $1.16
+04:26:22 [HDFS/c4_anomaly_only] judge 705/705 | $1.17
+04:26:22 [OK] HDFS/c4_anomaly_only judge done, $1.17 | ledger total $79.38
+04:26:22 [HDFS/c5_normal_only] judge: 604 claims to judge (27 cached)
+04:26:28 [HDFS/c5_normal_only] judge 25/604 | $0.05
+04:26:33 [HDFS/c5_normal_only] judge 50/604 | $0.09
+04:26:38 [HDFS/c5_normal_only] judge 75/604 | $0.12
+04:26:43 [HDFS/c5_normal_only] judge 100/604 | $0.16
+04:26:49 [HDFS/c5_normal_only] judge 125/604 | $0.20
+04:26:54 [HDFS/c5_normal_only] judge 150/604 | $0.25
+04:26:59 [HDFS/c5_normal_only] judge 175/604 | $0.28
+04:27:04 [HDFS/c5_normal_only] judge 200/604 | $0.33
+04:27:09 [HDFS/c5_normal_only] judge 225/604 | $0.37
+04:27:14 [HDFS/c5_normal_only] judge 250/604 | $0.41
+04:27:19 [HDFS/c5_normal_only] judge 275/604 | $0.44
+04:27:25 [HDFS/c5_normal_only] judge 300/604 | $0.49
+04:27:29 [HDFS/c5_normal_only] judge 325/604 | $0.53
+04:27:35 [HDFS/c5_normal_only] judge 350/604 | $0.56
+04:27:40 [HDFS/c5_normal_only] judge 375/604 | $0.60
+04:27:45 [HDFS/c5_normal_only] judge 400/604 | $0.65
+04:27:50 [HDFS/c5_normal_only] judge 425/604 | $0.70
+04:27:55 [HDFS/c5_normal_only] judge 450/604 | $0.73
+04:28:00 [HDFS/c5_normal_only] judge 475/604 | $0.77
+04:28:05 [HDFS/c5_normal_only] judge 500/604 | $0.82
+04:28:10 [HDFS/c5_normal_only] judge 525/604 | $0.86
+04:28:15 [HDFS/c5_normal_only] judge 550/604 | $0.89
+04:28:21 [HDFS/c5_normal_only] judge 575/604 | $0.94
+04:28:25 [HDFS/c5_normal_only] judge 600/604 | $0.99
+04:28:26 [HDFS/c5_normal_only] judge 604/604 | $0.99
+04:28:26 [OK] HDFS/c5_normal_only judge done, $0.99 | ledger total $80.37
+04:28:26 [HDFS/c6_no_structural] judge: 705 claims to judge (30 cached)
+04:28:32 [HDFS/c6_no_structural] judge 25/705 | $0.04
+04:28:37 [HDFS/c6_no_structural] judge 50/705 | $0.10
+04:28:42 [HDFS/c6_no_structural] judge 75/705 | $0.15
+04:28:48 [HDFS/c6_no_structural] judge 100/705 | $0.20
+04:28:53 [HDFS/c6_no_structural] judge 125/705 | $0.25
+04:28:59 [HDFS/c6_no_structural] judge 150/705 | $0.30
+04:29:04 [HDFS/c6_no_structural] judge 175/705 | $0.35
+04:29:09 [HDFS/c6_no_structural] judge 200/705 | $0.40
+04:29:14 [HDFS/c6_no_structural] judge 225/705 | $0.44
+===== resume after WSL reboot 2026-10-29 06:22:36 =====
+06:22:51 [HDFS/c1_norag_e0only] judge: 0 claims to judge (735 cached)
+06:22:51 [OK] HDFS/c1_norag_e0only judge done, $0.00 | ledger total $80.83
+06:22:51 [HDFS/c2_norag_omit] judge: 0 claims to judge (246 cached)
+06:22:51 [OK] HDFS/c2_norag_omit judge done, $0.00 | ledger total $80.83
+06:22:51 [HDFS/c3_random] judge: 0 claims to judge (735 cached)
+06:22:51 [OK] HDFS/c3_random judge done, $0.00 | ledger total $80.83
+06:22:51 [HDFS/c4_anomaly_only] judge: 0 claims to judge (735 cached)
+06:22:51 [OK] HDFS/c4_anomaly_only judge done, $0.00 | ledger total $80.83
+06:22:51 [HDFS/c5_normal_only] judge: 0 claims to judge (631 cached)
+06:22:51 [OK] HDFS/c5_normal_only judge done, $0.00 | ledger total $80.83
+06:22:51 [HDFS/c6_no_structural] judge: 480 claims to judge (255 cached)
+06:22:58 [HDFS/c6_no_structural] judge 25/480 | $0.05
+06:23:03 [HDFS/c6_no_structural] judge 50/480 | $0.10
+06:23:09 [HDFS/c6_no_structural] judge 75/480 | $0.15
+06:23:15 [HDFS/c6_no_structural] judge 100/480 | $0.20
+06:23:21 [HDFS/c6_no_structural] judge 125/480 | $0.25
+06:23:28 [HDFS/c6_no_structural] judge 150/480 | $0.30
+06:23:33 [HDFS/c6_no_structural] judge 175/480 | $0.35
+06:23:39 [HDFS/c6_no_structural] judge 200/480 | $0.41
+06:23:46 [HDFS/c6_no_structural] judge 225/480 | $0.46
+06:23:51 [HDFS/c6_no_structural] judge 250/480 | $0.53
+06:23:57 [HDFS/c6_no_structural] judge 275/480 | $0.58
+06:24:03 [HDFS/c6_no_structural] judge 300/480 | $0.63
+06:24:08 [HDFS/c6_no_structural] judge 325/480 | $0.68
+06:24:14 [HDFS/c6_no_structural] judge 350/480 | $0.75
+06:24:19 [HDFS/c6_no_structural] judge 375/480 | $0.79
+06:24:24 [HDFS/c6_no_structural] judge 400/480 | $0.84
+06:24:30 [HDFS/c6_no_structural] judge 425/480 | $0.88
+06:24:35 [HDFS/c6_no_structural] judge 450/480 | $0.95
+06:24:40 [HDFS/c6_no_structural] judge 475/480 | $1.00
+06:24:42 [HDFS/c6_no_structural] judge 480/480 | $1.01
+06:24:42 [OK] HDFS/c6_no_structural judge done, $1.01 | ledger total $81.84
+06:24:42 [HDFS/c7_rule_retrieval] judge: 705 claims to judge (30 cached)
+06:24:48 [HDFS/c7_rule_retrieval] judge 25/705 | $0.03
+06:24:53 [HDFS/c7_rule_retrieval] judge 50/705 | $0.08
+06:24:59 [HDFS/c7_rule_retrieval] judge 75/705 | $0.14
+06:25:05 [HDFS/c7_rule_retrieval] judge 100/705 | $0.18
+06:25:11 [HDFS/c7_rule_retrieval] judge 125/705 | $0.22
+06:25:16 [HDFS/c7_rule_retrieval] judge 150/705 | $0.26
+06:25:21 [HDFS/c7_rule_retrieval] judge 175/705 | $0.30
+06:25:26 [HDFS/c7_rule_retrieval] judge 200/705 | $0.35
+06:25:32 [HDFS/c7_rule_retrieval] judge 225/705 | $0.38
+06:25:37 [HDFS/c7_rule_retrieval] judge 250/705 | $0.43
+06:25:42 [HDFS/c7_rule_retrieval] judge 275/705 | $0.47
+06:25:47 [HDFS/c7_rule_retrieval] judge 300/705 | $0.52
+06:25:53 [HDFS/c7_rule_retrieval] judge 325/705 | $0.56
+06:25:59 [HDFS/c7_rule_retrieval] judge 350/705 | $0.61
+06:26:04 [HDFS/c7_rule_retrieval] judge 375/705 | $0.64
+06:26:09 [HDFS/c7_rule_retrieval] judge 400/705 | $0.70
+06:26:15 [HDFS/c7_rule_retrieval] judge 425/705 | $0.75
+06:26:20 [HDFS/c7_rule_retrieval] judge 450/705 | $0.81
+06:26:25 [HDFS/c7_rule_retrieval] judge 475/705 | $0.86
+06:26:30 [HDFS/c7_rule_retrieval] judge 500/705 | $0.91
+06:26:36 [HDFS/c7_rule_retrieval] judge 525/705 | $0.96
+06:26:41 [HDFS/c7_rule_retrieval] judge 550/705 | $1.01
+06:26:46 [HDFS/c7_rule_retrieval] judge 575/705 | $1.07
+06:26:51 [HDFS/c7_rule_retrieval] judge 600/705 | $1.11
+06:26:56 [HDFS/c7_rule_retrieval] judge 625/705 | $1.15
+06:27:02 [HDFS/c7_rule_retrieval] judge 650/705 | $1.19
+06:27:08 [HDFS/c7_rule_retrieval] judge 675/705 | $1.25
+06:27:13 [HDFS/c7_rule_retrieval] judge 700/705 | $1.29
+06:27:14 [HDFS/c7_rule_retrieval] judge 705/705 | $1.31
+06:27:14 [OK] HDFS/c7_rule_retrieval judge done, $1.31 | ledger total $83.15
+[OK] step finished
+===== overnight END: ALL DONE (resumed) 2026-10-29 06:27:24 =====
+===== re-judge references (drift check) 2026-10-29 07:20:09 =====
+07:20:15 [BGL/ref_rag_on] judge: 1164 claims to judge (0 cached)
+07:20:22 [BGL/ref_rag_on] judge 25/1164 | $0.07
+07:20:27 [BGL/ref_rag_on] judge 50/1164 | $0.14
+07:20:32 [BGL/ref_rag_on] judge 75/1164 | $0.21
+07:20:38 [BGL/ref_rag_on] judge 100/1164 | $0.27
+07:20:43 [BGL/ref_rag_on] judge 125/1164 | $0.34
+07:20:48 [BGL/ref_rag_on] judge 150/1164 | $0.40
+07:20:54 [BGL/ref_rag_on] judge 175/1164 | $0.46
+07:20:59 [BGL/ref_rag_on] judge 200/1164 | $0.53
+07:21:04 [BGL/ref_rag_on] judge 225/1164 | $0.60
+07:21:10 [BGL/ref_rag_on] judge 250/1164 | $0.66
+07:21:14 [BGL/ref_rag_on] judge 275/1164 | $0.73
+07:21:19 [BGL/ref_rag_on] judge 300/1164 | $0.80
+07:21:25 [BGL/ref_rag_on] judge 325/1164 | $0.86
+07:21:30 [BGL/ref_rag_on] judge 350/1164 | $0.92
+07:21:35 [BGL/ref_rag_on] judge 375/1164 | $0.98
+07:21:41 [BGL/ref_rag_on] judge 400/1164 | $1.05
+07:21:46 [BGL/ref_rag_on] judge 425/1164 | $1.12
+07:21:50 [BGL/ref_rag_on] judge 450/1164 | $1.19
+07:21:55 [BGL/ref_rag_on] judge 475/1164 | $1.26
+07:22:01 [BGL/ref_rag_on] judge 500/1164 | $1.34
+07:22:06 [BGL/ref_rag_on] judge 525/1164 | $1.43
+07:22:11 [BGL/ref_rag_on] judge 550/1164 | $1.49
+07:22:16 [BGL/ref_rag_on] judge 575/1164 | $1.57
+07:22:21 [BGL/ref_rag_on] judge 600/1164 | $1.64
+07:22:26 [BGL/ref_rag_on] judge 625/1164 | $1.71
+07:22:32 [BGL/ref_rag_on] judge 650/1164 | $1.80
+07:22:37 [BGL/ref_rag_on] judge 675/1164 | $1.86
+07:22:42 [BGL/ref_rag_on] judge 700/1164 | $1.92
+07:22:47 [BGL/ref_rag_on] judge 725/1164 | $1.99
+07:22:51 [BGL/ref_rag_on] judge 750/1164 | $2.06
+07:22:57 [BGL/ref_rag_on] judge 775/1164 | $2.14
+07:23:02 [BGL/ref_rag_on] judge 800/1164 | $2.21
+07:23:08 [BGL/ref_rag_on] judge 825/1164 | $2.29
+07:23:13 [BGL/ref_rag_on] judge 850/1164 | $2.36
+07:23:18 [BGL/ref_rag_on] judge 875/1164 | $2.43
+07:23:23 [BGL/ref_rag_on] judge 900/1164 | $2.50
+07:23:27 [BGL/ref_rag_on] judge 925/1164 | $2.56
+07:23:33 [BGL/ref_rag_on] judge 950/1164 | $2.65
+07:23:38 [BGL/ref_rag_on] judge 975/1164 | $2.72
+07:23:43 [BGL/ref_rag_on] judge 1000/1164 | $2.79
+07:23:48 [BGL/ref_rag_on] judge 1025/1164 | $2.88
+07:23:53 [BGL/ref_rag_on] judge 1050/1164 | $2.95
+07:23:58 [BGL/ref_rag_on] judge 1075/1164 | $3.00
+07:24:03 [BGL/ref_rag_on] judge 1100/1164 | $3.07
+07:24:08 [BGL/ref_rag_on] judge 1125/1164 | $3.13
+07:24:14 [BGL/ref_rag_on] judge 1150/1164 | $3.21
+07:24:16 [BGL/ref_rag_on] judge 1164/1164 | $3.25
+07:24:16 [OK] BGL/ref_rag_on judge done, $3.25 | ledger total $86.40
+07:24:16 [BGL/ref_norag_orig] judge: 1164 claims to judge (0 cached)
+07:24:20 [BGL/ref_norag_orig] judge 25/1164 | $0.03
+07:24:24 [BGL/ref_norag_orig] judge 50/1164 | $0.06
+07:24:26 [BGL/ref_norag_orig] judge 75/1164 | $0.08
+07:24:30 [BGL/ref_norag_orig] judge 100/1164 | $0.11
+07:24:33 [BGL/ref_norag_orig] judge 125/1164 | $0.14
+07:24:37 [BGL/ref_norag_orig] judge 150/1164 | $0.17
+07:24:40 [BGL/ref_norag_orig] judge 175/1164 | $0.19
+07:24:43 [BGL/ref_norag_orig] judge 200/1164 | $0.22
+07:24:46 [BGL/ref_norag_orig] judge 225/1164 | $0.25
+07:24:50 [BGL/ref_norag_orig] judge 250/1164 | $0.27
+07:24:53 [BGL/ref_norag_orig] judge 275/1164 | $0.30
+07:24:57 [BGL/ref_norag_orig] judge 300/1164 | $0.32
+07:24:59 [BGL/ref_norag_orig] judge 325/1164 | $0.35
+07:25:03 [BGL/ref_norag_orig] judge 350/1164 | $0.38
+07:25:06 [BGL/ref_norag_orig] judge 375/1164 | $0.40
+07:25:09 [BGL/ref_norag_orig] judge 400/1164 | $0.43
+07:25:13 [BGL/ref_norag_orig] judge 425/1164 | $0.46
+07:25:16 [BGL/ref_norag_orig] judge 450/1164 | $0.48
+07:25:19 [BGL/ref_norag_orig] judge 475/1164 | $0.51
+07:25:23 [BGL/ref_norag_orig] judge 500/1164 | $0.54
+07:25:26 [BGL/ref_norag_orig] judge 525/1164 | $0.57
+07:25:29 [BGL/ref_norag_orig] judge 550/1164 | $0.59
+07:25:33 [BGL/ref_norag_orig] judge 575/1164 | $0.62
+07:25:37 [BGL/ref_norag_orig] judge 600/1164 | $0.65
+07:25:40 [BGL/ref_norag_orig] judge 625/1164 | $0.68
+07:25:44 [BGL/ref_norag_orig] judge 650/1164 | $0.70
+07:25:47 [BGL/ref_norag_orig] judge 675/1164 | $0.73
+07:25:51 [BGL/ref_norag_orig] judge 700/1164 | $0.76
+07:25:54 [BGL/ref_norag_orig] judge 725/1164 | $0.79
+07:25:58 [BGL/ref_norag_orig] judge 750/1164 | $0.81
+07:26:01 [BGL/ref_norag_orig] judge 775/1164 | $0.84
+07:26:05 [BGL/ref_norag_orig] judge 800/1164 | $0.87
+07:26:08 [BGL/ref_norag_orig] judge 825/1164 | $0.89
+07:26:11 [BGL/ref_norag_orig] judge 850/1164 | $0.92
+07:26:15 [BGL/ref_norag_orig] judge 875/1164 | $0.95
+07:26:17 [BGL/ref_norag_orig] judge 900/1164 | $0.97
+07:26:22 [BGL/ref_norag_orig] judge 925/1164 | $1.00
+07:26:25 [BGL/ref_norag_orig] judge 950/1164 | $1.03
+07:26:28 [BGL/ref_norag_orig] judge 975/1164 | $1.05
+07:26:32 [BGL/ref_norag_orig] judge 1000/1164 | $1.08
+07:26:35 [BGL/ref_norag_orig] judge 1025/1164 | $1.11
+07:26:38 [BGL/ref_norag_orig] judge 1050/1164 | $1.14
+07:26:42 [BGL/ref_norag_orig] judge 1075/1164 | $1.17
+07:26:45 [BGL/ref_norag_orig] judge 1100/1164 | $1.19
+07:26:48 [BGL/ref_norag_orig] judge 1125/1164 | $1.22
+07:26:51 [BGL/ref_norag_orig] judge 1150/1164 | $1.24
+07:26:53 [BGL/ref_norag_orig] judge 1164/1164 | $1.26
+07:26:53 [OK] BGL/ref_norag_orig judge done, $1.26 | ledger total $87.66
+07:27:07 [HDFS/ref_rag_on] judge: 735 claims to judge (0 cached)
+07:27:12 [HDFS/ref_rag_on] judge 25/735 | $0.05
+07:27:18 [HDFS/ref_rag_on] judge 50/735 | $0.10
+07:27:23 [HDFS/ref_rag_on] judge 75/735 | $0.16
+07:27:28 [HDFS/ref_rag_on] judge 100/735 | $0.21
+07:27:33 [HDFS/ref_rag_on] judge 125/735 | $0.26
+07:27:38 [HDFS/ref_rag_on] judge 150/735 | $0.30
+07:27:43 [HDFS/ref_rag_on] judge 175/735 | $0.35
+07:27:48 [HDFS/ref_rag_on] judge 200/735 | $0.39
+07:27:52 [HDFS/ref_rag_on] judge 225/735 | $0.44
+07:27:58 [HDFS/ref_rag_on] judge 250/735 | $0.48
+07:28:03 [HDFS/ref_rag_on] judge 275/735 | $0.54
+07:28:08 [HDFS/ref_rag_on] judge 300/735 | $0.58
+07:28:13 [HDFS/ref_rag_on] judge 325/735 | $0.65
+07:28:19 [HDFS/ref_rag_on] judge 350/735 | $0.69
+07:28:24 [HDFS/ref_rag_on] judge 375/735 | $0.74
+07:28:28 [HDFS/ref_rag_on] judge 400/735 | $0.79
+07:28:33 [HDFS/ref_rag_on] judge 425/735 | $0.83
+07:28:38 [HDFS/ref_rag_on] judge 450/735 | $0.88
+07:28:43 [HDFS/ref_rag_on] judge 475/735 | $0.93
+07:28:49 [HDFS/ref_rag_on] judge 500/735 | $0.99
+07:28:54 [HDFS/ref_rag_on] judge 525/735 | $1.05
+07:28:58 [HDFS/ref_rag_on] judge 550/735 | $1.10
+07:29:04 [HDFS/ref_rag_on] judge 575/735 | $1.15
+07:29:09 [HDFS/ref_rag_on] judge 600/735 | $1.21
+07:29:14 [HDFS/ref_rag_on] judge 625/735 | $1.26
+07:29:19 [HDFS/ref_rag_on] judge 650/735 | $1.30
+07:29:24 [HDFS/ref_rag_on] judge 675/735 | $1.35
+07:29:29 [HDFS/ref_rag_on] judge 700/735 | $1.41
+07:29:34 [HDFS/ref_rag_on] judge 725/735 | $1.46
+07:29:37 [HDFS/ref_rag_on] judge 735/735 | $1.49
+07:29:37 [OK] HDFS/ref_rag_on judge done, $1.49 | ledger total $89.15
+07:29:37 [HDFS/ref_norag_orig] judge: 735 claims to judge (0 cached)
+07:29:40 [HDFS/ref_norag_orig] judge 25/735 | $0.01
+07:29:44 [HDFS/ref_norag_orig] judge 50/735 | $0.03
+07:29:47 [HDFS/ref_norag_orig] judge 75/735 | $0.05
+07:29:51 [HDFS/ref_norag_orig] judge 100/735 | $0.07
+07:29:55 [HDFS/ref_norag_orig] judge 125/735 | $0.08
+07:29:58 [HDFS/ref_norag_orig] judge 150/735 | $0.10
+07:30:02 [HDFS/ref_norag_orig] judge 175/735 | $0.12
+07:30:05 [HDFS/ref_norag_orig] judge 200/735 | $0.13
+07:30:09 [HDFS/ref_norag_orig] judge 225/735 | $0.15
+07:30:12 [HDFS/ref_norag_orig] judge 250/735 | $0.16
+07:30:16 [HDFS/ref_norag_orig] judge 275/735 | $0.18
+07:30:19 [HDFS/ref_norag_orig] judge 300/735 | $0.20
+07:30:23 [HDFS/ref_norag_orig] judge 325/735 | $0.22
+07:30:26 [HDFS/ref_norag_orig] judge 350/735 | $0.24
+07:30:30 [HDFS/ref_norag_orig] judge 375/735 | $0.26
+07:30:33 [HDFS/ref_norag_orig] judge 400/735 | $0.27
+07:30:36 [HDFS/ref_norag_orig] judge 425/735 | $0.29
+07:30:40 [HDFS/ref_norag_orig] judge 450/735 | $0.31
+07:30:43 [HDFS/ref_norag_orig] judge 475/735 | $0.33
+07:30:47 [HDFS/ref_norag_orig] judge 500/735 | $0.35
+07:30:50 [HDFS/ref_norag_orig] judge 525/735 | $0.37
+07:30:54 [HDFS/ref_norag_orig] judge 550/735 | $0.38
+07:30:57 [HDFS/ref_norag_orig] judge 575/735 | $0.40
+07:31:00 [HDFS/ref_norag_orig] judge 600/735 | $0.42
+07:31:03 [HDFS/ref_norag_orig] judge 625/735 | $0.44
+07:31:06 [HDFS/ref_norag_orig] judge 650/735 | $0.45
+07:31:10 [HDFS/ref_norag_orig] judge 675/735 | $0.46
+07:31:13 [HDFS/ref_norag_orig] judge 700/735 | $0.48
+07:31:17 [HDFS/ref_norag_orig] judge 725/735 | $0.50
+07:31:18 [HDFS/ref_norag_orig] judge 735/735 | $0.51
+07:31:18 [OK] HDFS/ref_norag_orig judge done, $0.51 | ledger total $89.66
+===== C8 pilot (limit 20) 2026-10-29 09:30:46 max_cost=110 =====
+09:30:49 [BGL] sample: 388 sessions
+09:31:02 [BGL] reproduced-hits cache: 20 cached, 0 to compute
+09:31:02 [BGL] reproduced full-run E1-E5 for 20/20 sessions
+09:31:02 [BGL/c8_rag_omit] 20 to run (0 already done)
+09:31:43 [BGL/c8_rag_omit] 20/20 done | cost so far $0.38 | tokens 140,642 | 41s
+09:31:43 [OK] BGL/c8_rag_omit: 20 new results, 0 errors, $0.38, 140,642 tokens | ledger total $90.04 / $110
+09:31:49 [BGL/c8_rag_omit] judge: 60 claims to judge (0 cached)
+09:31:55 [BGL/c8_rag_omit] judge 25/60 | $0.08
+09:32:00 [BGL/c8_rag_omit] judge 50/60 | $0.15
+09:32:02 [BGL/c8_rag_omit] judge 60/60 | $0.18
+09:32:02 [OK] BGL/c8_rag_omit judge done, $0.18 | ledger total $90.23
+09:32:04 [HDFS] sample: 245 sessions
+09:32:32 [HDFS] reproduced-hits cache: 20 cached, 0 to compute
+09:32:32 [HDFS] reproduced full-run E1-E5 for 18/20 sessions
+09:32:32 [WARN] 2 sessions retrieve different evidence than the full run
+09:32:32 [HDFS/c8_rag_omit] 20 to run (0 already done)
+09:33:21 [HDFS/c8_rag_omit] 20/20 done | cost so far $0.44 | tokens 165,179 | 48s
+09:33:21 [OK] HDFS/c8_rag_omit: 20 new results, 0 errors, $0.44, 165,179 tokens | ledger total $90.67 / $110
+09:33:34 [HDFS/c8_rag_omit] judge: 60 claims to judge (0 cached)
+09:33:40 [HDFS/c8_rag_omit] judge 25/60 | $0.06
+09:33:45 [HDFS/c8_rag_omit] judge 50/60 | $0.11
+09:33:47 [HDFS/c8_rag_omit] judge 60/60 | $0.14
+09:33:47 [OK] HDFS/c8_rag_omit judge done, $0.14 | ledger total $90.80
+===== C8 full run 2026-10-29 09:34:06 max_cost=110 =====
+09:34:07 [BGL] sample: 388 sessions
+09:34:19 [BGL] reproduced-hits cache: 388 cached, 0 to compute
+09:34:19 [BGL] reproduced full-run E1-E5 for 387/388 sessions
+09:34:19 [WARN] 1 sessions retrieve different evidence than the full run
+09:34:19 [BGL/c8_rag_omit] 368 to run (20 already done)
+09:35:45 [BGL/c8_rag_omit] 50/368 done | cost so far $0.92 | tokens 338,054 | 86s
+09:37:04 [BGL/c8_rag_omit] 100/368 done | cost so far $1.83 | tokens 668,975 | 165s
+09:38:24 [BGL/c8_rag_omit] 150/368 done | cost so far $2.74 | tokens 1,002,045 | 245s
+09:39:40 [BGL/c8_rag_omit] 200/368 done | cost so far $3.66 | tokens 1,337,281 | 322s
+09:41:14 [BGL/c8_rag_omit] 250/368 done | cost so far $4.58 | tokens 1,675,313 | 415s
+09:42:53 [BGL/c8_rag_omit] 300/368 done | cost so far $5.49 | tokens 2,009,418 | 514s
+09:45:25 [BGL/c8_rag_omit] 350/368 done | cost so far $6.41 | tokens 2,346,532 | 667s
+09:46:05 [BGL/c8_rag_omit] 368/368 done | cost so far $6.74 | tokens 2,470,169 | 706s
+09:46:05 [OK] BGL/c8_rag_omit: 368 new results, 0 errors, $6.74, 2,470,169 tokens | ledger total $97.55 / $110
+09:46:19 [BGL/c8_rag_omit] judge: 1104 claims to judge (60 cached)
+09:46:25 [BGL/c8_rag_omit] judge 25/1104 | $0.07
+09:46:31 [BGL/c8_rag_omit] judge 50/1104 | $0.15
+09:46:37 [BGL/c8_rag_omit] judge 75/1104 | $0.23
+09:46:43 [BGL/c8_rag_omit] judge 100/1104 | $0.30
+09:46:48 [BGL/c8_rag_omit] judge 125/1104 | $0.37
+09:46:53 [BGL/c8_rag_omit] judge 150/1104 | $0.46
+09:46:59 [BGL/c8_rag_omit] judge 175/1104 | $0.53
+09:47:05 [BGL/c8_rag_omit] judge 200/1104 | $0.61
+09:47:10 [BGL/c8_rag_omit] judge 225/1104 | $0.68
+09:47:16 [BGL/c8_rag_omit] judge 250/1104 | $0.75
+09:47:22 [BGL/c8_rag_omit] judge 275/1104 | $0.83
+09:47:27 [BGL/c8_rag_omit] judge 300/1104 | $0.90
+09:47:34 [BGL/c8_rag_omit] judge 325/1104 | $0.97
+09:47:41 [BGL/c8_rag_omit] judge 350/1104 | $1.04
+09:47:48 [BGL/c8_rag_omit] judge 375/1104 | $1.11
+09:47:54 [BGL/c8_rag_omit] judge 400/1104 | $1.18
+09:47:59 [BGL/c8_rag_omit] judge 425/1104 | $1.27
+09:48:05 [BGL/c8_rag_omit] judge 450/1104 | $1.34
+09:48:11 [BGL/c8_rag_omit] judge 475/1104 | $1.41
+09:48:18 [BGL/c8_rag_omit] judge 500/1104 | $1.47
+09:48:24 [BGL/c8_rag_omit] judge 525/1104 | $1.55
+09:48:29 [BGL/c8_rag_omit] judge 550/1104 | $1.63
+09:48:35 [BGL/c8_rag_omit] judge 575/1104 | $1.71
+09:48:42 [BGL/c8_rag_omit] judge 600/1104 | $1.79
+09:48:48 [BGL/c8_rag_omit] judge 625/1104 | $1.86
+09:48:54 [BGL/c8_rag_omit] judge 650/1104 | $1.94
+09:49:01 [BGL/c8_rag_omit] judge 675/1104 | $2.02
+09:49:07 [BGL/c8_rag_omit] judge 700/1104 | $2.09
+09:49:13 [BGL/c8_rag_omit] judge 725/1104 | $2.17
+09:49:18 [BGL/c8_rag_omit] judge 750/1104 | $2.25
+09:49:24 [BGL/c8_rag_omit] judge 775/1104 | $2.33
+09:49:29 [BGL/c8_rag_omit] judge 800/1104 | $2.40
+09:49:35 [BGL/c8_rag_omit] judge 825/1104 | $2.47
+09:49:40 [BGL/c8_rag_omit] judge 850/1104 | $2.53
+09:49:45 [BGL/c8_rag_omit] judge 875/1104 | $2.62
+09:49:50 [BGL/c8_rag_omit] judge 900/1104 | $2.68
+09:49:56 [BGL/c8_rag_omit] judge 925/1104 | $2.76
+09:50:01 [BGL/c8_rag_omit] judge 950/1104 | $2.83
+09:50:07 [BGL/c8_rag_omit] judge 975/1104 | $2.90
+09:50:13 [BGL/c8_rag_omit] judge 1000/1104 | $2.98
+09:50:19 [BGL/c8_rag_omit] judge 1025/1104 | $3.05
+09:50:26 [BGL/c8_rag_omit] judge 1050/1104 | $3.11
+09:50:32 [BGL/c8_rag_omit] judge 1075/1104 | $3.20
+09:50:38 [BGL/c8_rag_omit] judge 1100/1104 | $3.28
+09:50:38 [BGL/c8_rag_omit] judge 1104/1104 | $3.29
+09:50:38 [OK] BGL/c8_rag_omit judge done, $3.29 | ledger total $100.83
+09:50:41 [HDFS] sample: 245 sessions
+09:51:09 [HDFS] reproduced-hits cache: 245 cached, 0 to compute
+09:51:09 [HDFS] reproduced full-run E1-E5 for 208/245 sessions
+09:51:09 [WARN] 37 sessions retrieve different evidence than the full run
+09:51:09 [HDFS/c8_rag_omit] 225 to run (20 already done)
+09:52:51 [HDFS/c8_rag_omit] 50/225 done | cost so far $1.13 | tokens 426,986 | 102s
+09:54:50 [HDFS/c8_rag_omit] 100/225 done | cost so far $2.22 | tokens 839,206 | 221s
+09:56:41 [HDFS/c8_rag_omit] 150/225 done | cost so far $3.40 | tokens 1,293,372 | 332s
+09:58:34 [HDFS/c8_rag_omit] 200/225 done | cost so far $4.48 | tokens 1,703,664 | 445s
+09:59:25 [HDFS/c8_rag_omit] 225/225 done | cost so far $5.05 | tokens 1,916,590 | 496s
+09:59:25 [OK] HDFS/c8_rag_omit: 225 new results, 0 errors, $5.05, 1,916,590 tokens | ledger total $105.88 / $110
+10:00:42 [HDFS/c8_rag_omit] judge: 675 claims to judge (60 cached)
+10:00:48 [HDFS/c8_rag_omit] judge 25/675 | $0.05
+10:00:54 [HDFS/c8_rag_omit] judge 50/675 | $0.11
+10:01:00 [HDFS/c8_rag_omit] judge 75/675 | $0.16
+10:01:06 [HDFS/c8_rag_omit] judge 100/675 | $0.21
+10:01:11 [HDFS/c8_rag_omit] judge 125/675 | $0.27
+10:01:17 [HDFS/c8_rag_omit] judge 150/675 | $0.32
+10:01:22 [HDFS/c8_rag_omit] judge 175/675 | $0.37
+10:01:28 [HDFS/c8_rag_omit] judge 200/675 | $0.43
+10:01:33 [HDFS/c8_rag_omit] judge 225/675 | $0.48
+10:01:39 [HDFS/c8_rag_omit] judge 250/675 | $0.53
+10:01:44 [HDFS/c8_rag_omit] judge 275/675 | $0.59
+10:01:49 [HDFS/c8_rag_omit] judge 300/675 | $0.65
+10:01:55 [HDFS/c8_rag_omit] judge 325/675 | $0.71
+10:02:01 [HDFS/c8_rag_omit] judge 350/675 | $0.76
+10:02:07 [HDFS/c8_rag_omit] judge 375/675 | $0.81
+10:02:12 [HDFS/c8_rag_omit] judge 400/675 | $0.86
+10:02:18 [HDFS/c8_rag_omit] judge 425/675 | $0.92
+10:02:23 [HDFS/c8_rag_omit] judge 450/675 | $0.99
+10:02:29 [HDFS/c8_rag_omit] judge 475/675 | $1.04
+10:02:35 [HDFS/c8_rag_omit] judge 500/675 | $1.10
+10:02:40 [HDFS/c8_rag_omit] judge 525/675 | $1.16
+10:02:46 [HDFS/c8_rag_omit] judge 550/675 | $1.22
+10:02:51 [HDFS/c8_rag_omit] judge 575/675 | $1.27
+10:02:57 [HDFS/c8_rag_omit] judge 600/675 | $1.31
+10:03:03 [HDFS/c8_rag_omit] judge 625/675 | $1.35
+10:03:09 [HDFS/c8_rag_omit] judge 650/675 | $1.40
+10:03:15 [HDFS/c8_rag_omit] judge 675/675 | $1.47
+10:03:15 [OK] HDFS/c8_rag_omit judge done, $1.47 | ledger total $107.35
