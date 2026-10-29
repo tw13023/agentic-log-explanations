@@ -1,0 +1,36 @@
+====================================================================================================
+RQ1 HUMAN EVALUATION - THREE RATERS (author + raterB + raterC), n = 50 sessions per dataset
+====================================================================================================
+
+Proposed Table 10: pooled mean over the three raters [95% bootstrap CI]; Actionable = share of Y
+Dimension            |           BGL            |           HDFS           | alpha (3 raters) |  AC2/AC1
+----------------------------------------------------------------------------------------------------
+Correctness          |    4.88 [4.80, 4.95]     |    4.49 [4.37, 4.59]     |            0.295 |    0.874
+Completeness         |    4.95 [4.91, 4.99]     |    4.89 [4.81, 4.95]     |            0.214 |    0.967
+Evidence grounding   |    4.69 [4.57, 4.79]     |    4.21 [4.08, 4.33]     |            0.413 |    0.820
+Actionable (% Y)     |  100.0% [100.0, 100.0]   |    92.0% [86.7, 96.7]    |            0.221 |    0.935
+
+Mean per rater (Overall, n = 100) [95% CI]
+Dimension            |         author         |         raterB         |         raterC        
+Correctness          |   4.93 [4.88, 4.97]    |   4.70 [4.59, 4.80]    |   4.42 [4.29, 4.55]   
+Completeness         |   4.97 [4.93, 5.00]    |   4.83 [4.73, 4.91]    |   4.97 [4.93, 5.00]   
+Evidence grounding   |   4.72 [4.62, 4.81]    |   4.41 [4.29, 4.53]    |   4.21 [4.09, 4.33]   
+Actionable (% Y)     |    100% [100, 100]     |     97% [93, 100]      |      91% [85, 96]     
+
+Agreement (Overall, n = 100)
+Dimension            | raters       |  exact | within1 |  alpha | AC2/AC1
+Correctness          | all 3        |   0.59 |    0.89 |  0.295 |   0.874
+Correctness          | B + C only   |   0.73 |    0.97 |  0.542 |   0.879
+Completeness         | all 3        |   0.86 |    0.97 |  0.214 |   0.967
+Completeness         | B + C only   |   0.90 |    0.97 |  0.312 |   0.961
+Evidence grounding   | all 3        |   0.41 |    0.96 |  0.413 |   0.820
+Evidence grounding   | B + C only   |   0.68 |    1.00 |  0.610 |   0.859
+Actionable (% Y)     | all 3        |   0.91 |       - |  0.221 |   0.935
+Actionable (% Y)     | B + C only   |   0.94 |       - |  0.471 |   0.932
+
+Pairwise quadratic-weighted Cohen's kappa (Overall)
+  Correctness          author-raterB: 0.240  author-raterC: 0.076  raterB-raterC: 0.557
+  Completeness         author-raterB: 0.241  author-raterC: -0.031  raterB-raterC: 0.172
+  Evidence grounding   author-raterB: 0.419  author-raterC: 0.304  raterB-raterC: 0.613
+
+Disagreements (range >= 2 points): 18 session-dimension pairs -> results/rq1/inter_rater_disagreements.csv
