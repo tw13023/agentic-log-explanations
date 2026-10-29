@@ -1,0 +1,805 @@
+{
+  "head_categories": [
+    "APPSEV",
+    "KERNDTLB",
+    "KERNSTOR"
+  ],
+  "keep_fraction": 0.2,
+  "cap_per_category": 50,
+  "n_draws": 200,
+  "n_random_per_draw": 100,
+  "scenarios": {
+    "original": {
+      "pool_size_mean": 5850.0,
+      "n_categories_mean": 32.0,
+      "rows": [
+        {
+          "taxonomy": "category",
+          "budget": 0.1,
+          "random_mean": 0.5940625,
+          "Uncertainty": {
+            "coverage_mean": 0.53125,
+            "coverage_int95": [
+              0.53125,
+              0.53125
+            ],
+            "diff_vs_random_mean": -0.06281250000000005,
+            "share_draws_beating_random": 0.0
+          },
+          "Novelty": {
+            "coverage_mean": 0.1875,
+            "coverage_int95": [
+              0.1875,
+              0.1875
+            ],
+            "diff_vs_random_mean": -0.40656250000000005,
+            "share_draws_beating_random": 0.0
+          },
+          "Combined": {
+            "coverage_mean": 0.1875,
+            "coverage_int95": [
+              0.1875,
+              0.1875
+            ],
+            "diff_vs_random_mean": -0.40656250000000005,
+            "share_draws_beating_random": 0.0
+          }
+        },
+        {
+          "taxonomy": "category",
+          "budget": 0.2,
+          "random_mean": 0.6915625,
+          "Uncertainty": {
+            "coverage_mean": 0.6875,
+            "coverage_int95": [
+              0.6875,
+              0.6875
+            ],
+            "diff_vs_random_mean": -0.004062499999999969,
+            "share_draws_beating_random": 0.0
+          },
+          "Novelty": {
+            "coverage_mean": 0.1875,
+            "coverage_int95": [
+              0.1875,
+              0.1875
+            ],
+            "diff_vs_random_mean": -0.5040625,
+            "share_draws_beating_random": 0.0
+          },
+          "Combined": {
+            "coverage_mean": 0.1875,
+            "coverage_int95": [
+              0.1875,
+              0.1875
+            ],
+            "diff_vs_random_mean": -0.5040625,
+            "share_draws_beating_random": 0.0
+          }
+        },
+        {
+          "taxonomy": "category",
+          "budget": 0.5,
+          "random_mean": 0.8290625,
+          "Uncertainty": {
+            "coverage_mean": 0.71875,
+            "coverage_int95": [
+              0.71875,
+              0.71875
+            ],
+            "diff_vs_random_mean": -0.11031250000000004,
+            "share_draws_beating_random": 0.0
+          },
+          "Novelty": {
+            "coverage_mean": 0.1875,
+            "coverage_int95": [
+              0.1875,
+              0.1875
+            ],
+            "diff_vs_random_mean": -0.6415625,
+            "share_draws_beating_random": 0.0
+          },
+          "Combined": {
+            "coverage_mean": 0.1875,
+            "coverage_int95": [
+              0.1875,
+              0.1875
+            ],
+            "diff_vs_random_mean": -0.6415625,
+            "share_draws_beating_random": 0.0
+          }
+        },
+        {
+          "taxonomy": "signature",
+          "budget": 0.1,
+          "random_mean": 0.27097046413502107,
+          "Uncertainty": {
+            "coverage_mean": 0.4978902953586498,
+            "coverage_int95": [
+              0.4978902953586498,
+              0.4978902953586498
+            ],
+            "diff_vs_random_mean": 0.22691983122362874,
+            "share_draws_beating_random": 1.0
+          },
+          "Novelty": {
+            "coverage_mean": 0.3333333333333333,
+            "coverage_int95": [
+              0.3333333333333333,
+              0.3333333333333333
+            ],
+            "diff_vs_random_mean": 0.06236286919831224,
+            "share_draws_beating_random": 1.0
+          },
+          "Combined": {
+            "coverage_mean": 0.33755274261603374,
+            "coverage_int95": [
+              0.33755274261603374,
+              0.33755274261603374
+            ],
+            "diff_vs_random_mean": 0.06658227848101267,
+            "share_draws_beating_random": 1.0
+          }
+        },
+        {
+          "taxonomy": "signature",
+          "budget": 0.2,
+          "random_mean": 0.40573839662447264,
+          "Uncertainty": {
+            "coverage_mean": 0.6624472573839663,
+            "coverage_int95": [
+              0.6624472573839663,
+              0.6624472573839663
+            ],
+            "diff_vs_random_mean": 0.2567088607594936,
+            "share_draws_beating_random": 1.0
+          },
+          "Novelty": {
+            "coverage_mean": 0.350210970464135,
+            "coverage_int95": [
+              0.350210970464135,
+              0.350210970464135
+            ],
+            "diff_vs_random_mean": -0.05552742616033762,
+            "share_draws_beating_random": 0.0
+          },
+          "Combined": {
+            "coverage_mean": 0.35443037974683544,
+            "coverage_int95": [
+              0.35443037974683544,
+              0.35443037974683544
+            ],
+            "diff_vs_random_mean": -0.0513080168776372,
+            "share_draws_beating_random": 0.0
+          }
+        },
+        {
+          "taxonomy": "signature",
+          "budget": 0.5,
+          "random_mean": 0.6867510548523207,
+          "Uncertainty": {
+            "coverage_mean": 0.729957805907173,
+            "coverage_int95": [
+              0.729957805907173,
+              0.729957805907173
+            ],
+            "diff_vs_random_mean": 0.04320675105485228,
+            "share_draws_beating_random": 1.0
+          },
+          "Novelty": {
+            "coverage_mean": 0.350210970464135,
+            "coverage_int95": [
+              0.350210970464135,
+              0.350210970464135
+            ],
+            "diff_vs_random_mean": -0.33654008438818567,
+            "share_draws_beating_random": 0.0
+          },
+          "Combined": {
+            "coverage_mean": 0.35443037974683544,
+            "coverage_int95": [
+              0.35443037974683544,
+              0.35443037974683544
+            ],
+            "diff_vs_random_mean": -0.33232067510548524,
+            "share_draws_beating_random": 0.0
+          }
+        }
+      ]
+    },
+    "head_down": {
+      "pool_size_mean": 2337.345,
+      "n_categories_mean": 32.0,
+      "rows": [
+        {
+          "taxonomy": "category",
+          "budget": 0.1,
+          "random_mean": 0.5891796875,
+          "Uncertainty": {
+            "coverage_mean": 0.4471875,
+            "coverage_int95": [
+              0.4375,
+              0.46875
+            ],
+            "diff_vs_random_mean": -0.1419921875,
+            "share_draws_beating_random": 0.0
+          },
+          "Novelty": {
+            "coverage_mean": 0.1875,
+            "coverage_int95": [
+              0.1875,
+              0.1875
+            ],
+            "diff_vs_random_mean": -0.4016796875,
+            "share_draws_beating_random": 0.0
+          },
+          "Combined": {
+            "coverage_mean": 0.1875,
+            "coverage_int95": [
+              0.1875,
+              0.1875
+            ],
+            "diff_vs_random_mean": -0.4016796875,
+            "share_draws_beating_random": 0.0
+          }
+        },
+        {
+          "taxonomy": "category",
+          "budget": 0.2,
+          "random_mean": 0.6876421875,
+          "Uncertainty": {
+            "coverage_mean": 0.65625,
+            "coverage_int95": [
+              0.65625,
+              0.65625
+            ],
+            "diff_vs_random_mean": -0.0313921875,
+            "share_draws_beating_random": 0.0
+          },
+          "Novelty": {
+            "coverage_mean": 0.1875,
+            "coverage_int95": [
+              0.1875,
+              0.1875
+            ],
+            "diff_vs_random_mean": -0.5001421875,
+            "share_draws_beating_random": 0.0
+          },
+          "Combined": {
+            "coverage_mean": 0.1875,
+            "coverage_int95": [
+              0.1875,
+              0.1875
+            ],
+            "diff_vs_random_mean": -0.5001421875,
+            "share_draws_beating_random": 0.0
+          }
+        },
+        {
+          "taxonomy": "category",
+          "budget": 0.5,
+          "random_mean": 0.8383015625,
+          "Uncertainty": {
+            "coverage_mean": 0.71875,
+            "coverage_int95": [
+              0.71875,
+              0.71875
+            ],
+            "diff_vs_random_mean": -0.11955156249999999,
+            "share_draws_beating_random": 0.0
+          },
+          "Novelty": {
+            "coverage_mean": 0.6428125,
+            "coverage_int95": [
+              0.5625,
+              0.71875
+            ],
+            "diff_vs_random_mean": -0.1954890625,
+            "share_draws_beating_random": 0.0
+          },
+          "Combined": {
+            "coverage_mean": 0.6428125,
+            "coverage_int95": [
+              0.5625,
+              0.71875
+            ],
+            "diff_vs_random_mean": -0.1954890625,
+            "share_draws_beating_random": 0.0
+          }
+        },
+        {
+          "taxonomy": "signature",
+          "budget": 0.1,
+          "random_mean": 0.24596966702667808,
+          "Uncertainty": {
+            "coverage_mean": 0.20916652086090642,
+            "coverage_int95": [
+              0.19660766304024732,
+              0.22100938598694123
+            ],
+            "diff_vs_random_mean": -0.03680314616577166,
+            "share_draws_beating_random": 0.0
+          },
+          "Novelty": {
+            "coverage_mean": 0.2163060928219332,
+            "coverage_int95": [
+              0.1864406779661017,
+              0.24341860857818304
+            ],
+            "diff_vs_random_mean": -0.029663574204744886,
+            "share_draws_beating_random": 0.045
+          },
+          "Combined": {
+            "coverage_mean": 0.2217815179939163,
+            "coverage_int95": [
+              0.192090395480226,
+              0.24871031746031746
+            ],
+            "diff_vs_random_mean": -0.024188149032761803,
+            "share_draws_beating_random": 0.075
+          }
+        },
+        {
+          "taxonomy": "signature",
+          "budget": 0.2,
+          "random_mean": 0.37809385011772434,
+          "Uncertainty": {
+            "coverage_mean": 0.5510643933730496,
+            "coverage_int95": [
+              0.5306933946763063,
+              0.576102772026685
+            ],
+            "diff_vs_random_mean": 0.1729705432553252,
+            "share_draws_beating_random": 1.0
+          },
+          "Novelty": {
+            "coverage_mean": 0.2163060928219332,
+            "coverage_int95": [
+              0.1864406779661017,
+              0.24341860857818304
+            ],
+            "diff_vs_random_mean": -0.16178775729579115,
+            "share_draws_beating_random": 0.0
+          },
+          "Combined": {
+            "coverage_mean": 0.2217815179939163,
+            "coverage_int95": [
+              0.192090395480226,
+              0.24871031746031746
+            ],
+            "diff_vs_random_mean": -0.15631233212380802,
+            "share_draws_beating_random": 0.0
+          }
+        },
+        {
+          "taxonomy": "signature",
+          "budget": 0.5,
+          "random_mean": 0.6625903834521049,
+          "Uncertainty": {
+            "coverage_mean": 0.6954410458668465,
+            "coverage_int95": [
+              0.672124743852459,
+              0.7142857142857143
+            ],
+            "diff_vs_random_mean": 0.03285066241474165,
+            "share_draws_beating_random": 1.0
+          },
+          "Novelty": {
+            "coverage_mean": 0.7150953753595618,
+            "coverage_int95": [
+              0.6850192931684644,
+              0.7351556331612512
+            ],
+            "diff_vs_random_mean": 0.052504991907456944,
+            "share_draws_beating_random": 1.0
+          },
+          "Combined": {
+            "coverage_mean": 0.7150953753595618,
+            "coverage_int95": [
+              0.6850192931684644,
+              0.7351556331612512
+            ],
+            "diff_vs_random_mean": 0.052504991907456944,
+            "share_draws_beating_random": 1.0
+          }
+        }
+      ]
+    },
+    "tail_down": {
+      "pool_size_mean": 4687.42,
+      "n_categories_mean": 22.02,
+      "rows": [
+        {
+          "taxonomy": "category",
+          "budget": 0.1,
+          "random_mean": 0.5498941495138698,
+          "Uncertainty": {
+            "coverage_mean": 0.49026717632362404,
+            "coverage_int95": [
+              0.34782608695652173,
+              0.625
+            ],
+            "diff_vs_random_mean": -0.05962697319024583,
+            "share_draws_beating_random": 0.215
+          },
+          "Novelty": {
+            "coverage_mean": 0.1506045805737016,
+            "coverage_int95": [
+              0.09090909090909091,
+              0.23809523809523808
+            ],
+            "diff_vs_random_mean": -0.39928956894016826,
+            "share_draws_beating_random": 0.0
+          },
+          "Combined": {
+            "coverage_mean": 0.1506045805737016,
+            "coverage_int95": [
+              0.09090909090909091,
+              0.23809523809523808
+            ],
+            "diff_vs_random_mean": -0.39928956894016826,
+            "share_draws_beating_random": 0.0
+          }
+        },
+        {
+          "taxonomy": "category",
+          "budget": 0.2,
+          "random_mean": 0.6790288412650176,
+          "Uncertainty": {
+            "coverage_mean": 0.5806702831984027,
+            "coverage_int95": [
+              0.4538961038961039,
+              0.7225877192982457
+            ],
+            "diff_vs_random_mean": -0.09835855806661495,
+            "share_draws_beating_random": 0.085
+          },
+          "Novelty": {
+            "coverage_mean": 0.16461577814382367,
+            "coverage_int95": [
+              0.09523809523809523,
+              0.23839285714285718
+            ],
+            "diff_vs_random_mean": -0.5144130631211941,
+            "share_draws_beating_random": 0.0
+          },
+          "Combined": {
+            "coverage_mean": 0.16461577814382367,
+            "coverage_int95": [
+              0.09523809523809523,
+              0.23839285714285718
+            ],
+            "diff_vs_random_mean": -0.5144130631211941,
+            "share_draws_beating_random": 0.0
+          }
+        },
+        {
+          "taxonomy": "category",
+          "budget": 0.5,
+          "random_mean": 0.8589791080159165,
+          "Uncertainty": {
+            "coverage_mean": 0.6582132148365187,
+            "coverage_int95": [
+              0.5217391304347826,
+              0.7895285087719298
+            ],
+            "diff_vs_random_mean": -0.20076589317939778,
+            "share_draws_beating_random": 0.0
+          },
+          "Novelty": {
+            "coverage_mean": 0.16461577814382367,
+            "coverage_int95": [
+              0.09523809523809523,
+              0.23839285714285718
+            ],
+            "diff_vs_random_mean": -0.6943633298720928,
+            "share_draws_beating_random": 0.0
+          },
+          "Combined": {
+            "coverage_mean": 0.16461577814382367,
+            "coverage_int95": [
+              0.09523809523809523,
+              0.23839285714285718
+            ],
+            "diff_vs_random_mean": -0.6943633298720928,
+            "share_draws_beating_random": 0.0
+          }
+        },
+        {
+          "taxonomy": "signature",
+          "budget": 0.1,
+          "random_mean": 0.28334193029749194,
+          "Uncertainty": {
+            "coverage_mean": 0.622267912406588,
+            "coverage_int95": [
+              0.5900257488796289,
+              0.6575432588320115
+            ],
+            "diff_vs_random_mean": 0.33892598210909614,
+            "share_draws_beating_random": 1.0
+          },
+          "Novelty": {
+            "coverage_mean": 0.4845106736761442,
+            "coverage_int95": [
+              0.4573170731707317,
+              0.5133378378378378
+            ],
+            "diff_vs_random_mean": 0.20116874337865226,
+            "share_draws_beating_random": 1.0
+          },
+          "Combined": {
+            "coverage_mean": 0.4909284663245615,
+            "coverage_int95": [
+              0.4634146341463415,
+              0.5200067567567568
+            ],
+            "diff_vs_random_mean": 0.2075865360270696,
+            "share_draws_beating_random": 1.0
+          }
+        },
+        {
+          "taxonomy": "signature",
+          "budget": 0.2,
+          "random_mean": 0.4195411472534046,
+          "Uncertainty": {
+            "coverage_mean": 0.703395799790178,
+            "coverage_int95": [
+              0.6687888136942675,
+              0.7351429069362146
+            ],
+            "diff_vs_random_mean": 0.28385465253677333,
+            "share_draws_beating_random": 1.0
+          },
+          "Novelty": {
+            "coverage_mean": 0.5006709493524073,
+            "coverage_int95": [
+              0.47199543515677617,
+              0.5270362828582006
+            ],
+            "diff_vs_random_mean": 0.08112980209900263,
+            "share_draws_beating_random": 1.0
+          },
+          "Combined": {
+            "coverage_mean": 0.5070887420008247,
+            "coverage_int95": [
+              0.47820193818753276,
+              0.5337953535727509
+            ],
+            "diff_vs_random_mean": 0.08754759474741998,
+            "share_draws_beating_random": 1.0
+          }
+        },
+        {
+          "taxonomy": "signature",
+          "budget": 0.5,
+          "random_mean": 0.6909731551445369,
+          "Uncertainty": {
+            "coverage_mean": 0.774905462596056,
+            "coverage_int95": [
+              0.7451552309393951,
+              0.8026638286893706
+            ],
+            "diff_vs_random_mean": 0.08393230745151893,
+            "share_draws_beating_random": 1.0
+          },
+          "Novelty": {
+            "coverage_mean": 0.5006709493524073,
+            "coverage_int95": [
+              0.47199543515677617,
+              0.5270362828582006
+            ],
+            "diff_vs_random_mean": -0.19030220579212975,
+            "share_draws_beating_random": 0.0
+          },
+          "Combined": {
+            "coverage_mean": 0.5070887420008247,
+            "coverage_int95": [
+              0.47820193818753276,
+              0.5337953535727509
+            ],
+            "diff_vs_random_mean": -0.18388441314371243,
+            "share_draws_beating_random": 0.0
+          }
+        }
+      ]
+    },
+    "balanced": {
+      "pool_size_mean": 659.0,
+      "n_categories_mean": 32.0,
+      "rows": [
+        {
+          "taxonomy": "category",
+          "budget": 0.1,
+          "random_mean": 0.577421875,
+          "Uncertainty": {
+            "coverage_mean": 0.13,
+            "coverage_int95": [
+              0.09375,
+              0.15625
+            ],
+            "diff_vs_random_mean": -0.447421875,
+            "share_draws_beating_random": 0.0
+          },
+          "Novelty": {
+            "coverage_mean": 0.13953125,
+            "coverage_int95": [
+              0.125,
+              0.1875
+            ],
+            "diff_vs_random_mean": -0.437890625,
+            "share_draws_beating_random": 0.0
+          },
+          "Combined": {
+            "coverage_mean": 0.13953125,
+            "coverage_int95": [
+              0.125,
+              0.1875
+            ],
+            "diff_vs_random_mean": -0.437890625,
+            "share_draws_beating_random": 0.0
+          }
+        },
+        {
+          "taxonomy": "category",
+          "budget": 0.2,
+          "random_mean": 0.6789671875000001,
+          "Uncertainty": {
+            "coverage_mean": 0.44171875,
+            "coverage_int95": [
+              0.40625,
+              0.5
+            ],
+            "diff_vs_random_mean": -0.2372484375,
+            "share_draws_beating_random": 0.0
+          },
+          "Novelty": {
+            "coverage_mean": 0.2034375,
+            "coverage_int95": [
+              0.1875,
+              0.25
+            ],
+            "diff_vs_random_mean": -0.47552968749999996,
+            "share_draws_beating_random": 0.0
+          },
+          "Combined": {
+            "coverage_mean": 0.20203125,
+            "coverage_int95": [
+              0.1875,
+              0.25
+            ],
+            "diff_vs_random_mean": -0.47693593749999996,
+            "share_draws_beating_random": 0.0
+          }
+        },
+        {
+          "taxonomy": "category",
+          "budget": 0.5,
+          "random_mean": 0.8366562500000001,
+          "Uncertainty": {
+            "coverage_mean": 0.6709375,
+            "coverage_int95": [
+              0.625,
+              0.71875
+            ],
+            "diff_vs_random_mean": -0.16571875,
+            "share_draws_beating_random": 0.0
+          },
+          "Novelty": {
+            "coverage_mean": 0.7140625,
+            "coverage_int95": [
+              0.6875,
+              0.75
+            ],
+            "diff_vs_random_mean": -0.12259375,
+            "share_draws_beating_random": 0.0
+          },
+          "Combined": {
+            "coverage_mean": 0.7140625,
+            "coverage_int95": [
+              0.6875,
+              0.75
+            ],
+            "diff_vs_random_mean": -0.12259375,
+            "share_draws_beating_random": 0.0
+          }
+        },
+        {
+          "taxonomy": "signature",
+          "budget": 0.1,
+          "random_mean": 0.24613540007481094,
+          "Uncertainty": {
+            "coverage_mean": 0.12116472892811739,
+            "coverage_int95": [
+              0.10476190476190476,
+              0.1372888759464182
+            ],
+            "diff_vs_random_mean": -0.12497067114669357,
+            "share_draws_beating_random": 0.0
+          },
+          "Novelty": {
+            "coverage_mean": 0.16512995655564125,
+            "coverage_int95": [
+              0.12865038931077574,
+              0.20392033633841886
+            ],
+            "diff_vs_random_mean": -0.08100544351916972,
+            "share_draws_beating_random": 0.0
+          },
+          "Combined": {
+            "coverage_mean": 0.17467341732567468,
+            "coverage_int95": [
+              0.13854657310391236,
+              0.21360957004160888
+            ],
+            "diff_vs_random_mean": -0.07146198274913626,
+            "share_draws_beating_random": 0.0
+          }
+        },
+        {
+          "taxonomy": "signature",
+          "budget": 0.2,
+          "random_mean": 0.3679146150079341,
+          "Uncertainty": {
+            "coverage_mean": 0.36759634372988087,
+            "coverage_int95": [
+              0.3181711979609176,
+              0.4100865384615385
+            ],
+            "diff_vs_random_mean": -0.0003182712780531763,
+            "share_draws_beating_random": 0.52
+          },
+          "Novelty": {
+            "coverage_mean": 0.2587317666199651,
+            "coverage_int95": [
+              0.22427411305689138,
+              0.29734150037888357
+            ],
+            "diff_vs_random_mean": -0.10918284838796896,
+            "share_draws_beating_random": 0.0
+          },
+          "Combined": {
+            "coverage_mean": 0.264053402304792,
+            "coverage_int95": [
+              0.2276900803287876,
+              0.30192890835579517
+            ],
+            "diff_vs_random_mean": -0.1038612127031421,
+            "share_draws_beating_random": 0.0
+          }
+        },
+        {
+          "taxonomy": "signature",
+          "budget": 0.5,
+          "random_mean": 0.6449034073103712,
+          "Uncertainty": {
+            "coverage_mean": 0.6855128925542233,
+            "coverage_int95": [
+              0.6486089030206678,
+              0.7248756752122095
+            ],
+            "diff_vs_random_mean": 0.04060948524385213,
+            "share_draws_beating_random": 0.97
+          },
+          "Novelty": {
+            "coverage_mean": 0.7146651181519711,
+            "coverage_int95": [
+              0.683079400173027,
+              0.74793777423215
+            ],
+            "diff_vs_random_mean": 0.06976171084159986,
+            "share_draws_beating_random": 1.0
+          },
+          "Combined": {
+            "coverage_mean": 0.7146651181519711,
+            "coverage_int95": [
+              0.683079400173027,
+              0.74793777423215
+            ],
+            "diff_vs_random_mean": 0.06976171084159986,
+            "share_draws_beating_random": 1.0
+          }
+        }
+      ]
+    }
+  }
+}
