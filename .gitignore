@@ -55,3 +55,8 @@ thesis/
 
 # Journal submission package and reviewer comments (private)
 kowledged_base_systems_submission/
+
+# Revision runs: large local artifacts (checkpoints > 50 MB, training logs up to 340 MB) and run locks
+results/screener_chrono/**/*.pth
+results/screener_chrono/**/train*.log
+results/rq2_fair/*.lock
