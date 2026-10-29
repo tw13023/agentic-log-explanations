@@ -52,3 +52,6 @@ results_HDFS/evidence_store_*.json
 # Manuscript under journal review - keep local only
 thesis/
 
+
+# Journal submission package and reviewer comments (private)
+kowledged_base_systems_submission/

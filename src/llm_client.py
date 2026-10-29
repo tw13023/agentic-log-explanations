@@ -173,7 +173,8 @@ class LLMClient:
     
     def _calculate_cost(self, prompt_tokens: int, completion_tokens: int) -> float:
         """Calculate cost in USD (OpenAI only)."""
-        for key, pricing in PRICING.items():
+        # Longest key first: "gpt-4" must not match "gpt-4.1", "gpt-4o" must not match "gpt-4o-mini".
+        for key, pricing in sorted(PRICING.items(), key=lambda kv: -len(kv[0])):
             if key in self.model:
                 input_cost = (prompt_tokens / 1_000_000) * pricing["input"]
                 output_cost = (completion_tokens / 1_000_000) * pricing["output"]
