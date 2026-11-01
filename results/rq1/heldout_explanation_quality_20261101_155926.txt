@@ -1,0 +1,20 @@
+[BGL] RQ2 sample (388 sessions, RAG-on faithfulness 0.714) by Screener split: {'train': 281, 'val': 57, 'test': 50}
+  faithfulness           heldout 0.740 [0.680, 0.800] (n=50)   seen 0.703 [0.679, 0.727] (n=281)   diff +0.037 [-0.032, +0.101]  p=0.205
+  observation            heldout 0.860 [0.760, 0.940] (n=50)   seen 0.854 [0.811, 0.893] (n=281)   diff +0.006 [-0.105, +0.105]  p=0.914
+  pattern_match          heldout 0.940 [0.860, 1.000] (n=50)   seen 0.936 [0.904, 0.964] (n=281)   diff +0.004 [-0.074, +0.069]  p=0.915
+  contrast               heldout 0.420 [0.280, 0.560] (n=50)   seen 0.320 [0.267, 0.374] (n=281)   diff +0.100 [-0.047, +0.245]  p=0.170
+[BGL] human-evaluation sample (50 sessions) by Screener split: {'train': 36, 'val': 8, 'test': 6}
+  human correctness      heldout 4.778 [4.556, 5.000] (n=6)   seen 4.880 [4.769, 4.963] (n=36)   diff -0.102 [-0.380, +0.148]  p=0.386
+  human completeness     heldout 4.778 [4.556, 5.000] (n=6)   seen 4.972 [4.926, 5.000] (n=36)   diff -0.194 [-0.444, +0.037]  p=0.031
+  human evidence_grounding heldout 4.944 [4.833, 5.000] (n=6)   seen 4.648 [4.519, 4.778] (n=36)   diff +0.296 [+0.130, +0.454]  p=0.070
+
+[HDFS] RQ2 sample (245 sessions, RAG-on faithfulness 0.732) by Screener split: {'train': 169, 'test': 42, 'val': 34}
+  faithfulness           heldout 0.786 [0.722, 0.849] (n=42)   seen 0.726 [0.690, 0.761] (n=169)   diff +0.060 [-0.015, +0.133]  p=0.162
+  observation            heldout 0.905 [0.810, 0.976] (n=42)   seen 0.793 [0.728, 0.852] (n=169)   diff +0.112 [-0.007, +0.213]  p=0.096
+  pattern_match          heldout 0.810 [0.690, 0.929] (n=42)   seen 0.787 [0.722, 0.846] (n=169)   diff +0.023 [-0.120, +0.148]  p=0.750
+  contrast               heldout 0.643 [0.500, 0.786] (n=42)   seen 0.598 [0.521, 0.669] (n=169)   diff +0.045 [-0.121, +0.206]  p=0.593
+[HDFS] human-evaluation sample (50 sessions) by Screener split: {'train': 40, 'val': 7, 'test': 3}
+  human correctness      heldout 4.667 [4.000, 5.000] (n=3)   seen 4.450 [4.325, 4.575] (n=40)   diff +0.217 [-0.425, +0.633]  p=0.365
+  human completeness     heldout 4.889 [4.667, 5.000] (n=3)   seen 4.883 [4.792, 4.958] (n=40)   diff +0.006 [-0.200, +0.183]  p=0.712
+  human evidence_grounding heldout 4.333 [3.333, 5.000] (n=3)   seen 4.150 [4.025, 4.275] (n=40)   diff +0.183 [-0.783, +0.842]  p=0.416
+
