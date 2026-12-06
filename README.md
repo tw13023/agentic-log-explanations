@@ -257,13 +257,17 @@ python pipelines/HDFS_screener.py
 
 # --- Explanation pipeline (screener + RAG + LLM) ---
 
-# (Recommended) Run on a small subset first to verify the setup and estimate cost
-python pipelines/explain_all.py --dataset BGL --max-sessions 100
+# Offline dry run with a deterministic mock LLM (no API calls, no cost)
+python pipelines/explain_all.py --dataset BGL --max-anomalies 30 --mock-llm
+
+# (Recommended) Explain the first 100 predicted anomalies first to verify the setup and estimate cost
+python pipelines/explain_all.py --dataset BGL --max-anomalies 100 --workers 8
 
 # Run on the full test set with default config (configs/config.yaml)
 # Note: processing the full dataset takes several hours and incurs significant
 # LLM API costs. Run the subset above first to confirm everything is working.
-python pipelines/explain_all.py --dataset BGL
+# Runs are resumable: pass the same --run-dir again to continue an interrupted run.
+python pipelines/explain_all.py --dataset BGL --run-dir results/round3_runs/BGL_full
 
 # Run for HDFS
 python pipelines/explain_all.py --dataset HDFS

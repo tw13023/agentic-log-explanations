@@ -37,6 +37,43 @@ class RetrievalHit:
         }
 
 
+class _InvertedBM25Scores:
+    """Exact, faster replacement for ``rank_bm25.BM25Okapi.get_scores``.
+
+    rank_bm25 loops over every document for every query token. A document that lacks the token gets a term of
+    exactly 0.0, which leaves its running sum unchanged, so adding the same per-document terms only for documents
+    that contain the token, in the same query order and with the same formula, gives bit-identical scores.
+    """
+
+    def __init__(self, bm25):
+        self._bm25 = bm25
+        self._doc_len = np.array(bm25.doc_len)
+        postings: Dict[str, Tuple[List[int], List[int]]] = {}
+        for i, freqs in enumerate(bm25.doc_freqs):
+            for word, f in freqs.items():
+                entry = postings.get(word)
+                if entry is None:
+                    entry = postings[word] = ([], [])
+                entry[0].append(i)
+                entry[1].append(f)
+        self._postings = {w: (np.array(ids, dtype=np.int64), np.array(fs, dtype=np.int64))
+                          for w, (ids, fs) in postings.items()}
+
+    def get_scores(self, query: List[str]) -> np.ndarray:
+        bm25 = self._bm25
+        k1, b, avgdl = bm25.k1, bm25.b, bm25.avgdl
+        score = np.zeros(bm25.corpus_size)
+        for q in query:
+            entry = self._postings.get(q)
+            idf = bm25.idf.get(q) or 0
+            if entry is None or not idf:
+                continue
+            ids, q_freq = entry
+            doc_len = self._doc_len[ids]
+            score[ids] += idf * (q_freq * (k1 + 1) / (q_freq + k1 * (1 - b + b * doc_len / avgdl)))
+        return score
+
+
 class BM25Retriever:
     """
     BM25-based retriever for evidence retrieval.
@@ -67,6 +104,12 @@ class BM25Retriever:
         self._corpus = None
         self._built = False
     
+    def _scores(self, query_tokens: List[str]) -> np.ndarray:
+        """BM25 scores of all documents (bit-identical to rank_bm25, see _InvertedBM25Scores)."""
+        if getattr(self, "_scorer", None) is None or self._scorer._bm25 is not self._bm25:
+            self._scorer = _InvertedBM25Scores(self._bm25)
+        return self._scorer.get_scores(query_tokens)
+
     def build_index(self) -> "BM25Retriever":
         """Build the BM25 index from evidence store documents."""
         try:
@@ -118,7 +161,7 @@ class BM25Retriever:
         query_tokens = norm_result.normalized_text.lower().split()
         
         # Get BM25 scores
-        scores = self._bm25.get_scores(query_tokens)
+        scores = self._scores(query_tokens)
         
         # Create (score, idx) pairs and sort
         scored_docs = list(enumerate(scores))
@@ -292,7 +335,7 @@ class BM25Retriever:
         query_tokens = norm_result.normalized_text.lower().split()
         
         # Get BM25 scores
-        scores = self._bm25.get_scores(query_tokens)
+        scores = self._scores(query_tokens)
         
         # Separate anomaly and normal docs
         anomaly_scored = []

@@ -28,6 +28,8 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import adjusted_rand_score, normalized_mutual_info_score
 
+from split_artifacts import add_split_args, artifacts, require, run_dir_for
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 RUNS = {"BGL": REPO_ROOT / "inputs" / "FullRunExplained" / "explanations_BGL_20260313_002116.jsonl",
         "HDFS": REPO_ROOT / "inputs" / "FullRunExplained" / "explanations_HDFS_20260311_230513.jsonl"}
@@ -138,24 +140,36 @@ def fmt_table(title, rows, strategies=("Uncertainty", "Novelty", "Combined")):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser(description="RQ3 gating against independent categories, with statistics")
+    add_split_args(ap)
+    args = ap.parse_args()
+    legacy = args.split_protocol == "legacy"
+    for ds in ("BGL", "HDFS"):
+        art = artifacts(ds, args.split_protocol, run_dir_for(args, ds))
+        RUNS[ds], BM25[ds] = require(art, "full_run", ds), require(art, "bm25_scores", ds)
     rng = np.random.default_rng(SEED)
-    paper = json.load(open(PAPER_T14, encoding="utf-8"))["simulation_results"]
+    paper = json.load(open(PAPER_T14, encoding="utf-8"))["simulation_results"] if legacy else None
     summary, report = {}, []
+    if not legacy:
+        summary["_sources"] = {"split_protocol": args.split_protocol, "runs": {k: str(v) for k, v in RUNS.items()}}
 
     for ds in ("BGL", "HDFS"):
         df = load_run(ds)
         sig_sets = df["signature"].map(lambda s: {s})
-        # 1. sanity check against the paper (Table 14 = rq3_gating_simulation_results.json)
+        # 1. sanity check against the paper (Table 14 = rq3_gating_simulation_results.json); legacy runs only
         check = []
-        for b in BUDGETS:
+        for b in (BUDGETS if legacy else []):
             k = max(1, int(b * len(df)))
             for name, col in (("Uncertainty", "u"), ("Novelty", "n"), ("Combined", "combined")):
                 ours = coverage(sig_sets.loc[select(df, k, col)].values, set(df["signature"]))
                 ref = next(r["coverage"] for r in paper if r["dataset"] == ds and r["strategy"] == name
                            and abs(r["budget"] - b) < 1e-9)
                 check.append(abs(ours - ref))
-        summary[ds] = {"n_sessions": len(df), "max_abs_diff_vs_paper_table14": max(check)}
-        report.append(f"[{ds}] reproduces paper signature coverage: max |diff| = {max(check):.2e}")
+        summary[ds] = {"n_sessions": len(df)}
+        if legacy:
+            summary[ds]["max_abs_diff_vs_paper_table14"] = max(check)
+            report.append(f"[{ds}] reproduces paper signature coverage: max |diff| = {max(check):.2e}")
 
         summary[ds]["signature_coverage"] = evaluate(df, sig_sets, BUDGETS, rng)
         report.append(fmt_table(f"\n{ds} - LLM-signature coverage (Holm-corrected p vs 1,000 random draws)",
@@ -206,13 +220,14 @@ def main():
                                     f"anomalies (Novelty/Combined not available: no BM25 index for this split)", res, strategies=("Uncertainty",)))
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    with open(OUT_DIR / "gating_independent_summary.json", "w", encoding="utf-8") as f:
+    suffix = "" if legacy else f"_{args.split_protocol}"
+    with open(OUT_DIR / f"gating_independent_summary{suffix}.json", "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2, default=float)
     text = "\n".join(report)
-    with open(OUT_DIR / "gating_independent_summary.txt", "w", encoding="utf-8") as f:
+    with open(OUT_DIR / f"gating_independent_summary{suffix}.txt", "w", encoding="utf-8") as f:
         f.write(text + "\n")
     print(text)
-    print(f"\n[OK] saved {OUT_DIR.relative_to(REPO_ROOT)}/gating_independent_summary.{{json,txt}}")
+    print(f"\n[OK] saved {OUT_DIR.relative_to(REPO_ROOT)}/gating_independent_summary{suffix}.{{json,txt}}")
 
 
 if __name__ == "__main__":

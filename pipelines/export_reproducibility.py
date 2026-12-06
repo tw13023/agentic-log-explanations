@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "pipelines"))
 
 from rq2_fair_baselines import JUDGE, JUDGE_SYSTEM, REASONER, judge_prompt  # noqa: E402
+from split_artifacts import add_split_args, artifacts  # noqa: E402
 from src.normalizer import BGLNormalizer, HDFSNormalizer, LogNormalizer  # noqa: E402
 from src.prompt_builder import TRACE_SCHEMA, get_explanation_prompt_template, get_system_prompt  # noqa: E402
 from src.retriever import BM25Retriever  # noqa: E402
@@ -48,6 +49,13 @@ def patterns_table(pats):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser(description="Export the reproducibility supplement")
+    add_split_args(ap, per_dataset_run_dirs=False)
+    args = ap.parse_args()
+    for ds in ("BGL", "HDFS"):
+        art = artifacts(ds, args.split_protocol)
+        STORE[ds], PATTERNS[ds] = art["evidence_store"], art["patterns"]
     sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     out = ["# Supplementary material: reproducibility details", "",
            f"Generated {datetime.now():%Y-%m-%d} from repository commit `{sha}` by `pipelines/export_reproducibility.py`. "
@@ -195,7 +203,8 @@ def main():
             "| Reasoner runs (calls the LLM) | `notebooks/06_full_run.ipynb`, `pipelines/rq2_fair_baselines.py` | - |", ""]
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    path = OUT_DIR / f"supplement_reproducibility_{datetime.now():%Y%m%d_%H%M%S}.md"
+    tag = "" if args.split_protocol == "legacy" else f"{args.split_protocol}_"
+    path = OUT_DIR / f"supplement_reproducibility_{tag}{datetime.now():%Y%m%d_%H%M%S}.md"
     path.write_text("\n".join(out), encoding="utf-8")
     print(f"[OK] {path.relative_to(ROOT)}  ({len(out)} lines)")
 

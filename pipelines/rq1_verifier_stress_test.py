@@ -47,6 +47,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "pipelines"))
 
 from rq2_fair_summary import records  # noqa: E402
+from split_artifacts import add_split_args, artifacts, require, run_dir_for  # noqa: E402
 from src.data_loader import BGLDataLoader, HDFSDataLoader  # noqa: E402
 from src.evidence_store import EvidenceStore  # noqa: E402
 from src.prompt_builder import TraceExplanation  # noqa: E402
@@ -58,6 +59,7 @@ FULL_RUN = {"BGL": ROOT / "inputs" / "FullRunExplained" / "explanations_BGL_2026
 STORE = {"BGL": ROOT / "results" / "evidence_store_BGL.json",
          "HDFS": ROOT / "results_HDFS" / "evidence_store_HDFS.json"}
 OUT_DIR = ROOT / "results" / "rq1"
+SPLIT_PROTOCOL = "legacy"  # set from --split-protocol in main()
 SEED = 42
 SPAN_RE = re.compile(r"\b(E\d+)-L(\d+)")
 FAULTS = [
@@ -86,10 +88,10 @@ def load_jsonl(p):
 def sessions(ds):
     if ds == "BGL":
         loader = BGLDataLoader(log_file=str(ROOT / "logs" / "BGL.log"), windows_size=10, step_size=10,
-                               train_ratio=0.7, split_protocol="legacy").load()
+                               train_ratio=0.7, split_protocol=SPLIT_PROTOCOL).load()
     else:
         loader = HDFSDataLoader(log_file=str(ROOT / "logs" / "HDFS.log"),
-                                label_file=str(ROOT / "logs" / "anomaly_label_HDFS.csv"), train_ratio=0.7, split_protocol="legacy").load()
+                                label_file=str(ROOT / "logs" / "anomaly_label_HDFS.csv"), train_ratio=0.7, split_protocol=SPLIT_PROTOCOL).load()
     return {s.session_id: s.lines for s in loader.get_sessions()}
 
 
@@ -334,6 +336,8 @@ def report(res):
            "detected = verifier FAIL (session drops out of VPR); flagged = FAIL or a new WARNING (soft lexical checks)",
            ""]
     for ds, r in res.items():
+        if ds.startswith("_"):
+            continue
         out += [f"== {ds}: {r['sessions']} full-run explanations; clean VPR {r['clean_vpr']:.1%}; "
                 f"clean sessions with >= 1 warning {r['clean_any_warning']:.1%}",
                 "   clean warning rates: " + ", ".join(f"{k} {v:.1%}" for k, v in r["clean_warning_rate"].items()),
@@ -364,9 +368,23 @@ def report(res):
 
 
 def main():
+    global SPLIT_PROTOCOL
+    import argparse
+    ap = argparse.ArgumentParser(description="Verifier stress test on a full run")
+    add_split_args(ap)
+    args = ap.parse_args()
+    SPLIT_PROTOCOL = args.split_protocol
+    tags = []
+    for ds in ("BGL", "HDFS"):
+        art = artifacts(ds, SPLIT_PROTOCOL, run_dir_for(args, ds))
+        FULL_RUN[ds], STORE[ds] = require(art, "full_run", ds), art["evidence_store"]
+        tags.append(art["tag"])
     res = {ds: run_dataset(ds) for ds in ("BGL", "HDFS")}
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+    if SPLIT_PROTOCOL != "legacy":
+        ts = f"{SPLIT_PROTOCOL}_{ts}"
+        res["_sources"] = {"split_protocol": SPLIT_PROTOCOL, "runs": tags}
     with open(OUT_DIR / f"verifier_stress_{ts}.json", "w", encoding="utf-8") as f:
         json.dump(res, f, indent=1, ensure_ascii=False)
     txt = report(res)

@@ -54,6 +54,8 @@ from src.prompt_builder import (PromptBuilder, TraceExplanation, ExplanationResu
                                 format_evidence_block)
 from src.retriever import BM25Retriever, RetrievalHit  # noqa: E402
 from src.screener import ScreenerOutput  # noqa: E402
+sys.path.insert(0, str(REPO_ROOT / "pipelines"))
+from split_artifacts import add_split_args, artifacts, require  # noqa: E402
 
 FULL_RUN = {"BGL": REPO_ROOT / "inputs" / "FullRunExplained" / "explanations_BGL_20260313_002116.jsonl",
             "HDFS": REPO_ROOT / "inputs" / "FullRunExplained" / "explanations_HDFS_20260311_230513.jsonl"}
@@ -62,6 +64,9 @@ NORAG = {"BGL": REPO_ROOT / "results" / "ablation_no_rag_BGL.jsonl",
 STORE = {"BGL": REPO_ROOT / "results" / "evidence_store_BGL.json",
          "HDFS": REPO_ROOT / "results_HDFS" / "evidence_store_HDFS.json"}
 OUT_ROOT = REPO_ROOT / "results" / "rq2_fair"
+# Set from the command line in main(): split protocol and (screener protocol) the RQ2 sample file.
+SPLIT_PROTOCOL = "legacy"
+SAMPLE_FILE = None
 ALL_CONDITIONS = ["c1_norag_e0only", "c2_norag_omit", "c3_random", "c4_anomaly_only", "c5_normal_only",
                   "c6_no_structural", "c7_rule_retrieval", "c8_rag_omit"]
 REASONER = dict(provider="openai", model="gpt-5.1", temperature=0.1)
@@ -208,15 +213,15 @@ class Context:
         self.ds = ds
         self.out_log = out_log
         self.full = {r["session_id"]: r for r in load_jsonl(FULL_RUN[ds])}
-        self.sample_ids = [r["session_id"] for r in load_jsonl(NORAG[ds])]
+        self.sample_ids = sample_ids(ds)
         log(f"[{ds}] sample: {len(self.sample_ids)} sessions", out_log)
         if ds == "BGL":
             loader = BGLDataLoader(log_file=str(REPO_ROOT / "logs" / "BGL.log"), windows_size=10, step_size=10,
-                                   train_ratio=0.7, split_protocol="legacy").load()
+                                   train_ratio=0.7, split_protocol=SPLIT_PROTOCOL).load()
         else:
             loader = HDFSDataLoader(log_file=str(REPO_ROOT / "logs" / "HDFS.log"),
                                     label_file=str(REPO_ROOT / "logs" / "anomaly_label_HDFS.csv"),
-                                    train_ratio=0.7, split_protocol="legacy").load()
+                                    train_ratio=0.7, split_protocol=SPLIT_PROTOCOL).load()
         self.sessions = {s.session_id: s for s in loader.get_sessions()}
         self.store = EvidenceStore(ds).load(str(STORE[ds]))
         self.docs = {d.evidence_id: d for d in self.store.documents}
@@ -342,6 +347,13 @@ def build(ctx, cond, sid, rng, orig_hits):
         assert "STRUCTURAL:" not in user_prompt
     mapping = {"E0": sid, **{slot: h.evidence_id for slot, h in slots}}
     return session, so, system_prompt, user_prompt, [h for _, h in slots], mapping
+
+
+def sample_ids(ds):
+    """RQ2 sample: the sessions of the legacy no-RAG ablation, or the ids in --sample-file (screener protocol)."""
+    if SAMPLE_FILE:
+        return list(json.load(open(SAMPLE_FILE, encoding="utf-8"))[ds])
+    return [r["session_id"] for r in load_jsonl(NORAG[ds])]
 
 
 def run(args):
@@ -544,15 +556,15 @@ def judge(args):
         return 0
     if ds == "BGL":
         loader = BGLDataLoader(log_file=str(REPO_ROOT / "logs" / "BGL.log"), windows_size=10, step_size=10,
-                               train_ratio=0.7, split_protocol="legacy").load()
+                               train_ratio=0.7, split_protocol=SPLIT_PROTOCOL).load()
     else:
         loader = HDFSDataLoader(log_file=str(REPO_ROOT / "logs" / "HDFS.log"),
-                                label_file=str(REPO_ROOT / "logs" / "anomaly_label_HDFS.csv"), train_ratio=0.7, split_protocol="legacy").load()
+                                label_file=str(REPO_ROOT / "logs" / "anomaly_label_HDFS.csv"), train_ratio=0.7, split_protocol=SPLIT_PROTOCOL).load()
     sid_to_lines = {s.session_id: s.lines for s in loader.get_sessions()}
     for cond in args.conditions:
         records = condition_records(ds, cond, out_dir)
         if args.limit:  # same first-N sample sessions as `run --limit N`
-            keep = {r["session_id"] for r in load_jsonl(NORAG[ds])[: args.limit]}
+            keep = set(sample_ids(ds)[: args.limit])
             records = [r for r in records if r["session_id"] in keep]
         if not records:
             continue
@@ -608,6 +620,23 @@ def judge(args):
     return failed_total
 
 
+def configure_split(args):
+    """Point the module paths at the artifacts of the chosen split protocol."""
+    global SPLIT_PROTOCOL, SAMPLE_FILE, OUT_ROOT
+    SPLIT_PROTOCOL = args.split_protocol
+    if SPLIT_PROTOCOL == "legacy":
+        return
+    if not args.sample_file:
+        sys.exit("[FAIL] --sample-file is required with --split-protocol screener")
+    SAMPLE_FILE = args.sample_file
+    art = artifacts(args.dataset, SPLIT_PROTOCOL, args.run_dir)
+    FULL_RUN[args.dataset] = require(art, "full_run", args.dataset)
+    STORE[args.dataset] = art["evidence_store"]
+    OUT_ROOT = REPO_ROOT / "results" / f"rq2_fair_{SPLIT_PROTOCOL}"
+    # Round 3 reference no-RAG outputs live next to the other conditions
+    NORAG[args.dataset] = OUT_ROOT / args.dataset / "ref_norag.jsonl"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("mode", choices=["run", "judge"])
@@ -616,7 +645,11 @@ def main():
     ap.add_argument("--limit", type=int, default=0, help="first N sample sessions only (pilot)")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--max-cost", type=float, default=100.0, help="USD cap over ALL runs (cost_ledger.json)")
+    ap.add_argument("--sample-file", default=None,
+                    help='JSON {"BGL": [session ids], "HDFS": [...]}: the RQ2 sample (required for screener)')
+    add_split_args(ap, per_dataset_run_dirs=False)
     args = ap.parse_args()
+    configure_split(args)
     unknown = set(args.conditions) - set(ALL_CONDITIONS) - (set(REF_CONDITIONS) if args.mode == "judge" else set())
     if unknown:
         sys.exit(f"[FAIL] unknown conditions: {unknown}")

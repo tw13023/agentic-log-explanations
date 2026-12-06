@@ -7,9 +7,14 @@ Supports two gating modes (see src/gating.py):
   Mode b (top-K):       only the K most uncertain anomalies are explained.
 """
 
+import hashlib
 import json
+import os
+import subprocess
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import List, Dict, Optional, Tuple
 from dataclasses import dataclass, field
@@ -69,6 +74,11 @@ class PipelineConfig:
     
     # "screener" = the Screener's own train/val/test split; "legacy" only reproduces Round 1/2 results
     split_protocol: str = "screener"
+
+    # 0.0 = the canonical full run (notebook 06); only WARNING outcomes depend on it, VPR does not
+    verifier_min_keyword_match_ratio: float = 0.0
+    # Deterministic offline stand-in for the LLM (tests and dry runs; no API calls, no cost)
+    mock_llm: bool = False
 
     # Limits (for testing)
     max_sessions: Optional[int] = None  # None = process all
@@ -139,6 +149,8 @@ class PipelineConfig:
             "llm_max_tokens": self.llm_max_tokens,
             "patterns_dir": self.patterns_dir,
             "split_protocol": self.split_protocol,
+            "verifier_min_keyword_match_ratio": self.verifier_min_keyword_match_ratio,
+            "mock_llm": self.mock_llm,
             "max_sessions": self.max_sessions,
             "gating_mode": self.gating_mode,
             "gating_budget": self.gating_budget,
@@ -362,15 +374,12 @@ class ExplainAllPipeline:
         
         # 8. LLM Client
         print(f"\n[6/7] Initializing LLM Client...")
-        self.llm_client = LLMClient(
-            provider=self.config.llm_provider,
-            model=self.config.llm_model,
-            temperature=self.config.llm_temperature,
-            max_tokens=self.config.llm_max_tokens,
-            timeout=self.config.llm_timeout
-        )
+        self._thread_local = threading.local()
+        self.llm_client = self._make_llm_client()
         
-        if not self.llm_client.is_available():
+        if self.config.mock_llm:
+            print("  [OK] Mock LLM (offline, no API calls)")
+        elif not self.llm_client.is_available():
             print(f"  [WARN] LLM ({self.config.llm_model}) is not available!")
             if self.config.llm_provider == "ollama":
                 print(f"    Start Ollama with: ollama serve")
@@ -380,9 +389,9 @@ class ExplainAllPipeline:
         else:
             print(f"  [OK] LLM ({self.config.llm_model}) is available")
         
-        # 9. Verifier (keyword match at 0.15 — catch pure-hallucination)
+        # 9. Verifier
         self.verifier = Verifier(
-            min_keyword_match_ratio=0.15,
+            min_keyword_match_ratio=self.config.verifier_min_keyword_match_ratio,
             dataset=self.config.dataset,
         )
         
@@ -392,6 +401,24 @@ class ExplainAllPipeline:
         
         return self
     
+    def _make_llm_client(self):
+        if self.config.mock_llm:
+            return MockLLMClient(self.config.llm_model)
+        return LLMClient(
+            provider=self.config.llm_provider,
+            model=self.config.llm_model,
+            temperature=self.config.llm_temperature,
+            max_tokens=self.config.llm_max_tokens,
+            timeout=self.config.llm_timeout
+        )
+
+    def _thread_llm_client(self):
+        """One client per worker thread (requests.Session is not guaranteed to be thread-safe)."""
+        client = getattr(self._thread_local, "client", None)
+        if client is None:
+            client = self._thread_local.client = self._make_llm_client()
+        return client
+
     def _load_signature_cards(self) -> None:
         """Load data-driven patterns from JSON and add as signature cards.
         
@@ -541,9 +568,11 @@ Pattern Characteristics:
     def _explain_session(
         self,
         session: Session,
-        screener_output: ScreenerOutput
+        screener_output: ScreenerOutput,
+        llm_client=None,
     ) -> ExplanationResult:
         """Generate explanation for a single session."""
+        llm_client = llm_client or self.llm_client
         # Retrieve evidence (mixed or standard)
         if self.config.use_mixed_retrieval:
             # Mixed retrieval: anomaly exemplars + normal for contrast claims
@@ -567,7 +596,7 @@ Pattern Characteristics:
         
         # Call LLM
         try:
-            parsed_json, llm_response = self.llm_client.generate_json(
+            parsed_json, llm_response = llm_client.generate_json(
                 prompt=user_prompt,
                 system_prompt=system_prompt
             )
@@ -677,6 +706,261 @@ Pattern Characteristics:
         
         return str(output_path)
 
+    # ------------------------------------------------------------------
+    # Resumable, concurrent run (Round 3)
+    # ------------------------------------------------------------------
+    # Settings that must not change when a run directory is resumed.
+    _IDENTITY_KEYS = (
+        "dataset", "split_protocol", "model_path", "llm_provider", "llm_model", "llm_temperature",
+        "llm_max_tokens", "top_k", "top_k_anomaly", "top_k_normal", "use_mixed_retrieval", "retriever_method",
+        "patterns_dir", "gating_mode", "gating_budget", "verifier_min_keyword_match_ratio", "mock_llm",
+    )
+
+    def run_resumable(
+        self,
+        run_dir: str,
+        workers: int = 8,
+        max_anomalies: Optional[int] = None,
+        max_consecutive_failures: int = 20,
+    ) -> Dict:
+        """Explain the gated anomalies concurrently, appending one JSONL record per finished session.
+
+        Rerunning with the same run_dir skips sessions that already have a record, so completed (paid) calls are
+        never repeated. Failed sessions are logged to failures.jsonl and retried on the next run.
+        """
+        run_dir = Path(run_dir)
+        run_dir.mkdir(parents=True, exist_ok=True)
+        self._check_run_identity(run_dir)
+
+        test_sessions, screener_outputs = self._load_or_screen(run_dir)
+        gating_cfg = GatingConfig(mode=GatingMode(self.config.gating_mode), budget=self.config.gating_budget)
+        anomaly_pairs = gate(test_sessions, screener_outputs, gating_cfg)
+        if max_anomalies:
+            anomaly_pairs = anomaly_pairs[:max_anomalies]
+
+        expl_path = run_dir / "explanations.jsonl"
+        done = self._completed_ids(expl_path)
+        pending = [(s, o) for s, o in anomaly_pairs if s.session_id not in done]
+        print(f"\n[RESUME] {len(anomaly_pairs):,} sessions selected; {len(done):,} already done; "
+              f"{len(pending):,} to explain with {workers} workers")
+
+        def work(session, output):
+            return self._explain_session(session, output, llm_client=self._thread_llm_client())
+
+        handled, consecutive = set(), 0
+        with open(expl_path, "a", encoding="utf-8") as fout, \
+                open(run_dir / "failures.jsonl", "a", encoding="utf-8") as ffail:
+
+            def handle(future, session):
+                nonlocal consecutive
+                handled.add(session.session_id)
+                try:
+                    result = future.result()
+                except Exception as e:
+                    consecutive += 1
+                    ffail.write(json.dumps({"session_id": session.session_id, "error": str(e)[:500],
+                                            "time": datetime.now().isoformat()}) + "\n")
+                    ffail.flush()
+                    return
+                consecutive = 0
+                fout.write(json.dumps(self._verified_record(result), ensure_ascii=False) + "\n")
+                fout.flush()
+                os.fsync(fout.fileno())
+
+            executor = ThreadPoolExecutor(max_workers=workers)
+            futures = {executor.submit(work, s, o): s for s, o in pending}
+            try:
+                for future in tqdm(as_completed(futures), total=len(futures), desc="Explaining"):
+                    handle(future, futures[future])
+                    if consecutive >= max_consecutive_failures:
+                        raise RuntimeError(
+                            f"[FAIL] {consecutive} consecutive failures (see failures.jsonl); stopping. "
+                            f"Rerun the same command to resume."
+                        )
+            finally:
+                # Keep every call that already finished (it is paid); drop calls that have not started.
+                executor.shutdown(wait=True, cancel_futures=True)
+                for future, session in futures.items():
+                    if future.done() and not future.cancelled() and session.session_id not in handled:
+                        handle(future, session)
+
+        return self._finalize_run(run_dir, test_sessions, screener_outputs, anomaly_pairs)
+
+    def _verified_record(self, result: ExplanationResult) -> Dict:
+        v = self.verifier.verify(
+            explanation=result.explanation,
+            evidence_hits=result.evidence_hits,
+            evidence_id_mapping=result.evidence_id_mapping,
+            query_session_text="\n".join(result.session.lines),
+        )
+        v.session_id = result.session_id
+        result.verification = v.to_dict()
+        record = result.to_dict()
+        # Same top-level fields as the canonical full-run JSONL (notebook 06)
+        record["verification_passed"] = v.passed
+        record["verification_checks"] = v.total_checks
+        record["verification_failed_checks"] = v.failed_checks
+        return record
+
+    def _run_identity(self) -> Dict:
+        cfg = self.config
+        return {k: getattr(cfg, k) for k in self._IDENTITY_KEYS}
+
+    def _check_run_identity(self, run_dir: Path) -> None:
+        path = run_dir / "run_config.json"
+        identity = self._run_identity()
+        try:
+            commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True,
+                                    cwd=Path(__file__).resolve().parent.parent).stdout.strip()
+        except OSError:
+            commit = ""
+        if path.exists():
+            saved = json.loads(path.read_text(encoding="utf-8"))
+            diff = {k: (saved["identity"].get(k), v) for k, v in identity.items() if saved["identity"].get(k) != v}
+            if diff:
+                raise RuntimeError(f"[FAIL] {run_dir} was created with different settings: {diff}")
+            if saved.get("git_commit") != commit:
+                print(f"  [WARN] code commit changed since this run started: {saved.get('git_commit')} -> {commit}")
+            return
+        path.write_text(json.dumps({"identity": identity, "config": self.config.to_dict(), "git_commit": commit,
+                                    "created": datetime.now().isoformat(timespec="seconds")}, indent=2),
+                        encoding="utf-8")
+
+    def _load_or_screen(self, run_dir: Path):
+        """Screen the test split once per run directory and reuse the stored outputs on resume."""
+        test_sessions = self.data_loader.get_test()
+        if self.config.session_ids:
+            id_set = set(self.config.session_ids)
+            test_sessions = [s for s in test_sessions if s.session_id in id_set]
+        path = run_dir / "screener_outputs.jsonl"
+        if path.exists():
+            stored = {}
+            with open(path, encoding="utf-8") as f:
+                for line in f:
+                    d = json.loads(line)
+                    stored[d["session_id"]] = ScreenerOutput(d["session_id"], d["pred"], d["logits"], d["prob"],
+                                                             d["margin"])
+            if set(stored) != {s.session_id for s in test_sessions}:
+                raise RuntimeError(f"[FAIL] {path} does not cover exactly the current test sessions")
+            print(f"  [RESUME] reusing {len(stored):,} stored Screener outputs")
+            return test_sessions, [stored[s.session_id] for s in test_sessions]
+        print(f"\n[Screener] scoring {len(test_sessions):,} test sessions...")
+        outputs = self.screener.screen_sessions(test_sessions)
+        tmp = path.with_suffix(".tmp")
+        with open(tmp, "w", encoding="utf-8") as f:
+            for s, o in zip(test_sessions, outputs):
+                f.write(json.dumps({**o.to_dict(), "label": s.label}) + "\n")
+        tmp.replace(path)
+        return test_sessions, outputs
+
+    @staticmethod
+    def _completed_ids(path: Path) -> set:
+        """Session ids with a complete record; a torn last line (crash mid-write) is cut off."""
+        if not path.exists():
+            return set()
+        done, good_bytes = set(), 0
+        with open(path, "rb") as f:
+            for raw in f:
+                try:
+                    done.add(json.loads(raw)["session_id"])
+                except (json.JSONDecodeError, KeyError, UnicodeDecodeError):
+                    break
+                good_bytes += len(raw)
+        if good_bytes < path.stat().st_size:
+            print(f"  [WARN] truncating an incomplete last record in {path}")
+            with open(path, "r+b") as f:
+                f.truncate(good_bytes)
+        return done
+
+    def _finalize_run(self, run_dir: Path, test_sessions, screener_outputs, anomaly_pairs) -> Dict:
+        records = {}
+        with open(run_dir / "explanations.jsonl", encoding="utf-8") as f:
+            for line in f:
+                d = json.loads(line)
+                records[d["session_id"]] = d
+        selected = [s.session_id for s, _ in anomaly_pairs]
+        recs = [records[i] for i in selected if i in records]
+        failed_open = [i for i in selected if i not in records]
+
+        labels = np.array([s.label for s in test_sessions])
+        preds = np.array([o.pred for o in screener_outputs])
+        tp = int(((preds == 1) & (labels == 1)).sum()); fp = int(((preds == 1) & (labels == 0)).sum())
+        fn = int(((preds == 0) & (labels == 1)).sum()); tn = int(((preds == 0) & (labels == 0)).sum())
+
+        def f1(p, r):
+            return 2 * p * r / (p + r) if p + r else 0.0
+        p1 = tp / (tp + fp) if tp + fp else 0.0; r1 = tp / (tp + fn) if tp + fn else 0.0
+        p0 = tn / (tn + fn) if tn + fn else 0.0; r0 = tn / (tn + fp) if tn + fp else 0.0
+
+        prompt_t = [r["metrics"]["prompt_tokens"] for r in recs]
+        compl_t = [r["metrics"]["completion_tokens"] for r in recs]
+        lat = [r["metrics"]["latency_ms"] for r in recs]
+        sig_counts: Dict[str, int] = {}
+        for r in recs:
+            sig_counts[r["normalized_signature"]] = sig_counts.get(r["normalized_signature"], 0) + 1
+        price_in, price_out = TABLE22_PRICE_PER_M.get(self.config.llm_model, (0.0, 0.0))
+        passed = sum(bool(r["verification_passed"]) for r in recs)
+
+        metrics = {
+            "config": self.config.to_dict(),
+            "complete": not failed_open,
+            "screener_test": {"sessions": len(test_sessions), "tp": tp, "fp": fp, "fn": fn, "tn": tn,
+                              "macro_precision": (p0 + p1) / 2, "macro_recall": (r0 + r1) / 2,
+                              "macro_f1": (f1(p0, r0) + f1(p1, r1)) / 2},
+            "explanations": {"selected": len(selected), "done": len(recs), "missing_or_failed": len(failed_open),
+                             "verification_passed": passed, "vpr": passed / len(recs) if recs else 0.0,
+                             "warning_checks": sum(r["verification"].get("warning_checks", 0) for r in recs)},
+            "signatures": {"unique": len(sig_counts),
+                           "distribution": dict(sorted(sig_counts.items(), key=lambda kv: -kv[1]))},
+            "tokens": {"prompt_mean": float(np.mean(prompt_t)) if recs else 0.0,
+                       "completion_mean": float(np.mean(compl_t)) if recs else 0.0,
+                       "prompt_total": int(sum(prompt_t)), "completion_total": int(sum(compl_t))},
+            "latency_ms": {"mean": float(np.mean(lat)) if recs else 0.0,
+                           "median": float(np.median(lat)) if recs else 0.0,
+                           "p95": float(np.percentile(lat, 95)) if recs else 0.0},
+            "cost_usd_table22_price": (sum(prompt_t) * price_in + sum(compl_t) * price_out) / 1e6,
+        }
+        (run_dir / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
+        e = metrics["explanations"]
+        print(f"\n[{'OK' if metrics['complete'] else 'WARN'}] {e['done']:,}/{e['selected']:,} explained; "
+              f"VPR {e['vpr']:.1%}; {metrics['signatures']['unique']} signatures; "
+              f"mean tokens {metrics['tokens']['prompt_mean']:.0f} + {metrics['tokens']['completion_mean']:.0f}; "
+              f"cost ~US${metrics['cost_usd_table22_price']:.2f}; metrics -> {run_dir / 'metrics.json'}")
+        return metrics
+
+
+# GPT-5.1 list price used for Table 22 (US$ per 1M input / output tokens, October 2026)
+TABLE22_PRICE_PER_M = {"gpt-5.1": (1.25, 10.0)}
+
+
+class MockLLMClient:
+    """Deterministic offline LLM stand-in: a schema-valid explanation derived from the prompt, no API calls."""
+
+    def __init__(self, model: str = "mock"):
+        self.model = model
+
+    def is_available(self) -> bool:
+        return True
+
+    def generate_json(self, prompt: str, system_prompt: Optional[str] = None, **_):
+        digest = hashlib.sha256((system_prompt or "").encode("utf-8") + prompt.encode("utf-8")).hexdigest()
+        time.sleep(0.02)
+        parsed = {
+            "prediction": "anomaly",
+            "summary": f"mock {digest[:12]}",
+            "signature": {"name": f"MOCK__SIG_{int(digest[:2], 16) % 7}", "matched_evidence_ids": ["E1"]},
+            "claims": [
+                {"type": "observation", "claim": "mock observation", "evidence_ids": ["E0"], "evidence_spans": ["E0-L1"]},
+                {"type": "pattern_match", "claim": "mock pattern", "evidence_ids": ["E1"], "evidence_spans": ["E1-L1"]},
+                {"type": "contrast", "claim": "mock contrast", "evidence_ids": ["E5"], "evidence_spans": ["E5-L1"]},
+            ],
+            "insufficient_evidence": False,
+        }
+        content = json.dumps(parsed)
+        n_in = len(prompt) // 4
+        return parsed, LLMResponse(content=content, model=self.model, prompt_tokens=n_in, completion_tokens=100,
+                                   total_tokens=n_in + 100, latency_ms=20.0)
+
 
 def run_explain_all_pipeline(
     dataset: str = "BGL",
@@ -709,16 +993,32 @@ def run_explain_all_pipeline(
 if __name__ == "__main__":
     import argparse
     
-    parser = argparse.ArgumentParser(description="Run Explain-All Pipeline")
+    parser = argparse.ArgumentParser(
+        description="Run the Explain-All pipeline (concurrent and resumable). Rerun the same command to resume."
+    )
     parser.add_argument("--dataset", type=str, default="BGL", choices=["BGL", "HDFS"])
-    parser.add_argument("--max-sessions", type=int, default=None, help="Limit test sessions")
+    parser.add_argument("--split-protocol", default="screener", choices=["screener", "legacy"])
+    parser.add_argument("--max-anomalies", type=int, default=None,
+                        help="Explain only the first N gated anomalies of the test split (pilot runs)")
+    parser.add_argument("--workers", type=int, default=8, help="Concurrent LLM calls")
+    parser.add_argument("--run-dir", type=str, default=None,
+                        help="Run directory; reuse it to resume (default: <output_dir>/round3_runs/<name>)")
+    parser.add_argument("--mock-llm", action="store_true", help="Offline deterministic LLM stand-in (no cost)")
     parser.add_argument("--config", type=str, default=None,
                         help="Path to config.yaml (default: configs/config.yaml)")
 
     args = parser.parse_args()
 
-    run_explain_all_pipeline(
-        dataset=args.dataset,
-        max_sessions=args.max_sessions,
-        config_path=args.config,
+    config = PipelineConfig.from_config(
+        args.dataset, config_path=args.config, split_protocol=args.split_protocol, mock_llm=args.mock_llm,
     )
+    run_dir = args.run_dir or str(
+        Path(config.output_dir) / "round3_runs" / (
+            f"{args.dataset}_{args.split_protocol}_alllinlog_{'mock_' if args.mock_llm else ''}"
+            f"{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+        )
+    )
+    print(f"Run directory: {run_dir}")
+    pipeline = ExplainAllPipeline(config)
+    pipeline.setup()
+    pipeline.run_resumable(run_dir, workers=args.workers, max_anomalies=args.max_anomalies)
