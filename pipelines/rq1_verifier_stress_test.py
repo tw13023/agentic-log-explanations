@@ -324,7 +324,12 @@ def run_dataset(ds):
                            "checks_fired": dict(fired.most_common())}
         print(f"[{ds}] {code} {name:26s} n={n:5d} detected {det / n if n else 0:6.1%} flagged {flag / n if n else 0:6.1%}")
 
-    nat = natural_errors(ds, verifier, docs, sid_to_lines)
+    if SPLIT_PROTOCOL == "legacy":
+        nat = natural_errors(ds, verifier, docs, sid_to_lines)
+    else:
+        # The RQ2 sample and its judge decisions exist only for the legacy split until task T6.
+        print(f"[WARN] {ds}: natural-error analysis skipped (no RQ2 judge decisions for split {SPLIT_PROTOCOL!r})")
+        nat = None
     return {"sessions": len(cases), "clean_vpr": n_pass / len(cases),
             "clean_warning_rate": {k: v / len(cases) for k, v in clean_warn.most_common()},
             "clean_any_warning": sum(1 for _, w in clean.values() if w) / len(cases),
@@ -357,6 +362,9 @@ def report(res):
         out.append("   by family (pooled): " + "; ".join(
             f"{k} detected {d / n:.1%} flagged {g / n:.1%} (n={n})" for k, (n, d, g) in fam.items() if n))
         nat = r["natural_errors"]
+        if nat is None:
+            out += ["   natural errors: skipped (no RQ2 judge decisions for this split yet)", ""]
+            continue
         out.append(f"   natural errors (RQ2 sample, RAG-on, GPT-4.1 judge): sessions with >= 1 rejected claim "
                    f"{nat['sessions_with_rejected_claim']}, of which pass the verifier {nat['of_which_pass_verifier']}")
         for k in ("YES", "NO"):

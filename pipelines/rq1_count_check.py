@@ -26,8 +26,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "pipelines"))
 
+import rq1_verifier_stress_test as stress  # noqa: E402
 from rq1_verifier_stress_test import FULL_RUN, STORE, SEED, Case, inject, load_jsonl, sessions  # noqa: E402
 from rq2_fair_summary import records  # noqa: E402
+from split_artifacts import add_split_args, artifacts, require, run_dir_for  # noqa: E402
 from src.evidence_store import EvidenceStore  # noqa: E402
 from src.prompt_builder import TraceExplanation  # noqa: E402
 from src.verifier import Verifier  # noqa: E402
@@ -48,6 +50,34 @@ def mentions(verifier, case, expl_dict):
 
 def rate(a, b):
     return a / b if b else None
+
+
+def judge_and_notes(ds, cases, per_claim, sess_flag):
+    """Count-check status vs the GPT-4.1 judge (RQ2 sample, RAG-on) and vs rater notes reporting count errors."""
+    recs, judge = records(ds, "ref_rag_on")
+    tab = Counter()
+    for sid, expl, mapping, raw in recs:
+        for i, _ in enumerate(expl.get("claims", [])):
+            ans = judge.get(f"{sid}|{i}")
+            outs = per_claim.get((sid, i), [])
+            status = ("mismatch" if "mismatch" in outs else "under_cited" if "under_cited" in outs
+                      else "ok" if "ok" in outs else "not_checked")
+            tab[(status, ans)] += 1
+    judge_tab = {s: {"YES": tab[(s, "YES")], "NO": tab[(s, "NO")],
+                     "judge_NO_rate": rate(tab[(s, "NO")], tab[(s, "YES")] + tab[(s, "NO")])}
+                 for s in ("mismatch", "under_cited", "ok", "not_checked")}
+
+    human = {}
+    for rater, p in RATINGS.items():
+        rs = json.load(open(p, encoding="utf-8"))["ratings"]
+        rated = {sid: r for sid, r in rs.items() if r.get("dataset") == ds and sid in cases}
+        noted = {sid for sid, r in rated.items() if COUNT_NOTE_RE.search(r.get("notes", "") or "")}
+        human[rater] = {"rated": len(rated), "notes_report_count_error": len(noted),
+                        "of_which_flagged": len(noted & sess_flag),
+                        "flagged_among_rated": len(set(rated) & sess_flag),
+                        "flagged_with_count_note": len(set(rated) & sess_flag & noted),
+                        "noted_sessions": sorted(noted), "flagged_rated_sessions": sorted(set(rated) & sess_flag)}
+    return judge_tab, human
 
 
 def run_dataset(ds, verifier):
@@ -73,31 +103,13 @@ def run_dataset(ds, verifier):
             "mention_outcomes": dict(outcomes), "sessions_flagged": len(sess_flag),
             "sessions_flagged_rate": len(sess_flag) / len(cases)}
 
-    # 2. judge agreement (RQ2 sample, RAG-on)
-    recs, judge = records(ds, "ref_rag_on")
-    tab = Counter()
-    for sid, expl, mapping, raw in recs:
-        for i, _ in enumerate(expl.get("claims", [])):
-            ans = judge.get(f"{sid}|{i}")
-            outs = per_claim.get((sid, i), [])
-            status = ("mismatch" if "mismatch" in outs else "under_cited" if "under_cited" in outs
-                      else "ok" if "ok" in outs else "not_checked")
-            tab[(status, ans)] += 1
-    judge_tab = {s: {"YES": tab[(s, "YES")], "NO": tab[(s, "NO")],
-                     "judge_NO_rate": rate(tab[(s, "NO")], tab[(s, "YES")] + tab[(s, "NO")])}
-                 for s in ("mismatch", "under_cited", "ok", "not_checked")}
-
-    # 3. human notes (sessions of this dataset in the rating files)
-    human = {}
-    for rater, p in RATINGS.items():
-        rs = json.load(open(p, encoding="utf-8"))["ratings"]
-        rated = {sid: r for sid, r in rs.items() if r.get("dataset") == ds and sid in cases}
-        noted = {sid for sid, r in rated.items() if COUNT_NOTE_RE.search(r.get("notes", "") or "")}
-        human[rater] = {"rated": len(rated), "notes_report_count_error": len(noted),
-                        "of_which_flagged": len(noted & sess_flag),
-                        "flagged_among_rated": len(set(rated) & sess_flag),
-                        "flagged_with_count_note": len(set(rated) & sess_flag & noted),
-                        "noted_sessions": sorted(noted), "flagged_rated_sessions": sorted(set(rated) & sess_flag)}
+    # 2. judge agreement (RQ2 sample, RAG-on) and 3. human notes: legacy only until tasks T6 and T9
+    judge_tab, human = None, None
+    if stress.SPLIT_PROTOCOL == "legacy":
+        judge_tab, human = judge_and_notes(ds, cases, per_claim, sess_flag)
+    else:
+        print(f"[WARN] {ds}: judge agreement and rater notes skipped (no RQ2 judge decisions or ratings for "
+              f"split {stress.SPLIT_PROTOCOL!r} yet)")
 
     # 4. injected numeric alteration (M1)
     inj = Counter()
@@ -133,16 +145,19 @@ def report(res):
         out += [f"== {ds}: {f['sessions']} sessions, {f['claims']} claims; claims with a checkable count "
                 f"{f['claims_with_checkable_count']} ({f['claims_with_checkable_count'] / f['claims']:.1%})",
                 "   mention outcomes: " + ", ".join(f"{k} {v}" for k, v in sorted(f["mention_outcomes"].items())),
-                f"   sessions flagged (>= 1 mismatch): {f['sessions_flagged']} ({f['sessions_flagged_rate']:.1%})",
-                "   GPT-4.1 judge on RQ2-sample RAG-on claims (claim status -> judge YES/NO, share NO):"]
-        for s, v in r["judge_agreement"].items():
-            nr = f"{v['judge_NO_rate']:.1%}" if v["judge_NO_rate"] is not None else "-"
-            out.append(f"     {s:12s} YES {v['YES']:4d}  NO {v['NO']:4d}  NO-rate {nr}")
-        out.append("   human rating notes reporting a count error:")
-        for rater, v in r["human_notes"].items():
-            out.append(f"     {rater:7s} rated {v['rated']:3d}; notes with count error {v['notes_report_count_error']:2d}, "
-                       f"of which flagged {v['of_which_flagged']:2d}; flagged rated sessions {v['flagged_among_rated']:2d}, "
-                       f"of which noted {v['flagged_with_count_note']:2d}")
+                f"   sessions flagged (>= 1 mismatch): {f['sessions_flagged']} ({f['sessions_flagged_rate']:.1%})"]
+        if r["judge_agreement"] is None:
+            out.append("   judge agreement and rater notes: skipped (not available for this split yet)")
+        else:
+            out.append("   GPT-4.1 judge on RQ2-sample RAG-on claims (claim status -> judge YES/NO, share NO):")
+            for s, v in r["judge_agreement"].items():
+                nr = f"{v['judge_NO_rate']:.1%}" if v["judge_NO_rate"] is not None else "-"
+                out.append(f"     {s:12s} YES {v['YES']:4d}  NO {v['NO']:4d}  NO-rate {nr}")
+            out.append("   human rating notes reporting a count error:")
+            for rater, v in r["human_notes"].items():
+                out.append(f"     {rater:7s} rated {v['rated']:3d}; notes with count error {v['notes_report_count_error']:2d}, "
+                           f"of which flagged {v['of_which_flagged']:2d}; flagged rated sessions {v['flagged_among_rated']:2d}, "
+                           f"of which noted {v['flagged_with_count_note']:2d}")
         i = r["injected_M1"]
         out.append(f"   injected M1 numeric alteration: detected {i['detected']}/{i['applicable']} "
                    f"({i['detection_rate']:.1%}); among claims with a checkable count "
@@ -157,6 +172,16 @@ def report(res):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser(description="Deterministic count check on a full run")
+    add_split_args(ap)
+    args = ap.parse_args()
+    stress.SPLIT_PROTOCOL = args.split_protocol
+    tags = []
+    for ds in ("BGL", "HDFS"):
+        art = artifacts(ds, args.split_protocol, run_dir_for(args, ds))
+        FULL_RUN[ds], STORE[ds] = require(art, "full_run", ds), art["evidence_store"]
+        tags.append(art["tag"])
     verifier = None
     res = {}
     for ds in ("BGL", "HDFS"):
@@ -164,8 +189,12 @@ def main():
         res[ds] = run_dataset(ds, verifier)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+    if args.split_protocol != "legacy":
+        ts = f"{args.split_protocol}_{ts}"
     with open(OUT_DIR / f"count_check_{ts}.json", "w", encoding="utf-8") as f:
-        json.dump(res, f, indent=1, ensure_ascii=False)
+        json.dump(res if args.split_protocol == "legacy" else
+                  {**res, "_sources": {"split_protocol": args.split_protocol, "runs": tags}},
+                  f, indent=1, ensure_ascii=False)
     txt = report(res)
     (OUT_DIR / f"count_check_{ts}.txt").write_text(txt, encoding="utf-8")
     print(txt)

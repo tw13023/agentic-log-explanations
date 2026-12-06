@@ -39,6 +39,14 @@ STRATS = {"Uncertainty": "u", "Novelty": "n", "Combined": "combined"}
 
 
 def main():
+    import argparse
+    from split_artifacts import add_split_args, artifacts, require, run_dir_for
+    ap = argparse.ArgumentParser(description="BGL gating under a shift in the anomaly-category mix")
+    add_split_args(ap)
+    args = ap.parse_args()
+    art = artifacts("BGL", args.split_protocol, run_dir_for(args, "BGL"))
+    g.RUNS["BGL"], g.BM25["BGL"] = require(art, "full_run", "BGL"), require(art, "bm25_scores", "BGL")
+    sfx = "" if args.split_protocol == "legacy" else f"_{args.split_protocol}"
     rng = np.random.default_rng(SEED)
     df = g.load_run("BGL")
     starts = df["session_id"].str[4:].astype(int).tolist()
@@ -106,13 +114,15 @@ def main():
         results["scenarios"][scenario] = sc
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    with open(OUT_DIR / "gating_mix_shift_summary.json", "w", encoding="utf-8") as f:
+    if sfx:
+        results["_sources"] = {"split_protocol": args.split_protocol, "run": str(g.RUNS["BGL"])}
+    with open(OUT_DIR / f"gating_mix_shift_summary{sfx}.json", "w", encoding="utf-8") as f:
         json.dump(results, f, indent=2)
     text = "\n".join(lines)
-    with open(OUT_DIR / "gating_mix_shift_summary.txt", "w", encoding="utf-8") as f:
+    with open(OUT_DIR / f"gating_mix_shift_summary{sfx}.txt", "w", encoding="utf-8") as f:
         f.write(text + "\n")
     print(text)
-    print(f"\n[OK] saved {OUT_DIR.relative_to(REPO_ROOT)}/gating_mix_shift_summary.{{json,txt}}")
+    print(f"\n[OK] saved {OUT_DIR.relative_to(REPO_ROOT)}/gating_mix_shift_summary{sfx}.{{json,txt}}")
 
 
 if __name__ == "__main__":

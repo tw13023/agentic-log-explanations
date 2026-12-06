@@ -205,9 +205,19 @@ def table_b(r):
 
 
 def main():
+    import argparse
+    import rq3_gating_independent as g
+    from split_artifacts import add_split_args, artifacts, require, run_dir_for
+    ap = argparse.ArgumentParser(description="Rule-based detection (Part A) and type identification (Part B)")
+    add_split_args(ap)
+    ap.add_argument("--part-b-only", action="store_true",
+                    help="skip Part A (detection does not depend on the Reasoner split protocol)")
+    args = ap.parse_args()
+    art = artifacts("BGL", args.split_protocol, run_dir_for(args, "BGL"))
+    g.RUNS["BGL"], g.BM25["BGL"] = require(art, "full_run", "BGL"), require(art, "bm25_scores", "BGL")
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     result, text = {}, []
-    for ds, loader in (("BGL", load_bgl_rules), ("HDFS", load_hdfs_rules)):
+    for ds, loader in ((("BGL", load_bgl_rules), ("HDFS", load_hdfs_rules)) if not args.part_b_only else ()):
         labels, feats, order = loader()
         print(f"[OK] {ds}: {len(labels)} sessions, {labels.sum()} anomalous")
         result[ds] = evaluate(ds, labels, feats, order)
@@ -217,6 +227,9 @@ def main():
     report = "\n\n".join(text)
     print("\n" + report)
     ts = f"{datetime.now():%Y%m%d_%H%M%S}"
+    if args.split_protocol != "legacy":
+        ts = f"{args.split_protocol}_{ts}"
+        result["_sources"] = {"split_protocol": args.split_protocol, "run": str(g.RUNS["BGL"])}
     with open(OUT_DIR / f"rules_{ts}.json", "w", encoding="utf-8") as f:
         json.dump(result, f, indent=2, default=float)
     with open(OUT_DIR / f"rules_{ts}.txt", "w", encoding="utf-8") as f:

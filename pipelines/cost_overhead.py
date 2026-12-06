@@ -118,14 +118,32 @@ def report(res):
 
 
 def main():
+    import argparse
+    import sys
+    sys.path.insert(0, str(ROOT / "pipelines"))
+    from split_artifacts import add_split_args, artifacts, require, run_dir_for
+    global GATING
+    ap = argparse.ArgumentParser(description="Computational overhead")
+    add_split_args(ap)
+    args = ap.parse_args()
+    legacy = args.split_protocol == "legacy"
+    for ds in ("BGL", "HDFS"):
+        FULL_RUN[ds] = require(artifacts(ds, args.split_protocol, run_dir_for(args, ds)), "full_run", ds)
+    if not legacy:
+        GATING = ROOT / "results" / "rq3" / f"gating_independent_summary_{args.split_protocol}.json"
     res = {}
     for ds in ("BGL", "HDFS"):
         rs = reasoner(ds)
         res[ds] = {"reasoner": rs, "training": training(ds), "gating": gating(ds, rs)}
     res["screener_inference_table5"] = SCREENER_INFER
     res["price_usd_per_1m"] = {"input": PRICE_IN, "output": PRICE_OUT, "checked": "2026-10-29"}
+    if not legacy:
+        res["_sources"] = {"split_protocol": args.split_protocol, "runs": {k: str(v) for k, v in FULL_RUN.items()},
+                           "gating": str(GATING)}
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+    if not legacy:
+        ts = f"{args.split_protocol}_{ts}"
     with open(OUT_DIR / f"cost_overhead_{ts}.json", "w", encoding="utf-8") as f:
         json.dump(res, f, indent=1)
     txt = report({k: v for k, v in res.items() if k in ("BGL", "HDFS")})

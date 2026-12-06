@@ -1,0 +1,73 @@
+{
+  "rq": "RQ1",
+  "title": "Traceable Explanation Quality",
+  "model": "GPT-5.1",
+  "bgl_run": "results/round3_runs/BGL_screener_alllinlog_full/explanations.jsonl",
+  "hdfs_run": "results_HDFS/round3_runs/HDFS_screener_alllinlog_full/explanations.jsonl",
+  "pipeline": {
+    "BGL": {
+      "anomalies_explained": 5850,
+      "verification_pass_rate": 1.0,
+      "unique_signatures": 244,
+      "singleton_rate": 0.5369,
+      "avg_tokens": 6494.2,
+      "mean_latency_s": 5.7,
+      "p95_latency_s": 8.2,
+      "top5_signatures": [
+        [
+          "KERNEL__DATA_TLB_ERROR",
+          2361
+        ],
+        [
+          "KERNEL__DATA_STORAGE_INTERRUPT",
+          810
+        ],
+        [
+          "APP__CIOD_STREAM_ERROR",
+          635
+        ],
+        [
+          "KERNEL__LUSTRE_MOUNT_FAILED",
+          483
+        ],
+        [
+          "APP__CIOD_STREAM_LINK_SEVERED",
+          215
+        ]
+      ]
+    },
+    "HDFS": {
+      "anomalies_explained": 2515,
+      "verification_pass_rate": 1.0,
+      "unique_signatures": 95,
+      "singleton_rate": 0.4421,
+      "avg_tokens": 8200.8,
+      "mean_latency_s": 6.5,
+      "p95_latency_s": 9.7,
+      "top5_signatures": [
+        [
+          "NAMENODE__INCOMPLETE_PIPELINE",
+          412
+        ],
+        [
+          "FSDATASET__BLOCK_DELETION_METADATA_MISMATCH",
+          325
+        ],
+        [
+          "FSDATASET__BLOCK_DELETION_METADATA_MISS",
+          311
+        ],
+        [
+          "DATANODE__BLOCK_WRITE_FAILURE",
+          269
+        ],
+        [
+          "NAMENODE__EXCESS_REPLICATION",
+          250
+        ]
+      ]
+    }
+  },
+  "human_eval": null,
+  "split_protocol": "screener"
+}
