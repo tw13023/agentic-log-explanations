@@ -15,6 +15,7 @@ Outputs (results/rq3/):
 
 Usage:
   python pipelines/rq3_cost_quality_gating.py
+  python pipelines/rq3_cost_quality_gating.py --sim-file results/rq3/rq3_gating_simulation_results_screener.json
 """
 
 import json
@@ -224,32 +225,39 @@ def build_rq3_results(data: dict) -> dict:
 # ---------------------------------------------------------------------------
 
 def main() -> None:
+    import argparse
+    ap = argparse.ArgumentParser(description='RQ3 table and Pareto figure')
+    ap.add_argument('--sim-file', default=None,
+                    help='simulation JSON from pipelines/rq3_gating_simulation.py (default: frozen inputs/rq3 file); '
+                         'outputs get a suffix taken from its split_protocol')
+    args = ap.parse_args()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    sim_path = INPUT_DIR / 'rq3_gating_simulation_results.json'
+    sim_path = Path(args.sim_file) if args.sim_file else INPUT_DIR / 'rq3_gating_simulation_results.json'
     if not sim_path.exists():
         print(f'[ERROR] Input not found: {sim_path}', file=sys.stderr)
         sys.exit(1)
 
     data = _load_json(sim_path)
     sim_results = data['simulation_results']
+    sfx = f"_{data['split_protocol']}" if args.sim_file and data.get('split_protocol') else ''
 
     # Table 15
     t15 = build_table15(sim_results)
     print(t15)
-    _write_txt(OUT_DIR / 'table15_signature_coverage.txt', t15)
-    print('[OK] Saved table15_signature_coverage.txt')
+    _write_txt(OUT_DIR / f'table15_signature_coverage{sfx}.txt', t15)
+    print(f'[OK] Saved table15_signature_coverage{sfx}.txt')
 
     # Figure 15
-    fig_path = OUT_DIR / 'figure15_pareto_curves.png'
+    fig_path = OUT_DIR / f'figure15_pareto_curves{sfx}.png'
     build_figure15(sim_results, fig_path)
-    print('[OK] Saved figure15_pareto_curves.png')
+    print(f'[OK] Saved {fig_path.name}')
 
     # Summary JSON
     rq3_out = build_rq3_results(data)
-    with open(OUT_DIR / 'rq3_results.json', 'w', encoding='utf-8') as f:
+    with open(OUT_DIR / f'rq3_results{sfx}.json', 'w', encoding='utf-8') as f:
         json.dump(rq3_out, f, indent=2)
-    print('[OK] Saved rq3_results.json')
+    print(f'[OK] Saved rq3_results{sfx}.json')
 
     print()
     print(f'[OK] All outputs saved to results/rq3/')

@@ -1,0 +1,24 @@
+{
+  "BGL_type_identification": {
+    "n_sessions_with_category": 5840,
+    "n_category_sets": 49,
+    "llm_signature": {
+      "n_types": 235,
+      "type_purity": 0.9726027397260274,
+      "category_purity": 0.8183219178082192,
+      "nmi": 0.8055783921938665,
+      "ari": 0.8878025785826925
+    },
+    "rule_template": {
+      "n_types": 494,
+      "type_purity": 0.9907534246575342,
+      "category_purity": 0.7835616438356164,
+      "nmi": 0.7950096078570416,
+      "ari": 0.8998536871988811
+    }
+  },
+  "_sources": {
+    "split_protocol": "screener",
+    "run": "results/round3_runs/BGL_screener_alllinlog_full/explanations.jsonl"
+  }
+}

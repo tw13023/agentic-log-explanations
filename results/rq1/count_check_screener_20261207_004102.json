@@ -1,0 +1,1798 @@
+{
+ "BGL": {
+  "full_run": {
+   "sessions": 5850,
+   "claims": 17550,
+   "claims_with_checkable_count": 7589,
+   "mention_outcomes": {
+    "ok": 8139,
+    "unresolved": 102,
+    "mismatch": 124,
+    "under_cited": 9
+   },
+   "sessions_flagged": 108,
+   "sessions_flagged_rate": 0.018461538461538463
+  },
+  "judge_agreement": {
+   "mismatch": {
+    "YES": 5,
+    "NO": 15,
+    "judge_NO_rate": 0.75
+   },
+   "under_cited": {
+    "YES": 1,
+    "NO": 1,
+    "judge_NO_rate": 0.5
+   },
+   "ok": {
+    "YES": 319,
+    "NO": 136,
+    "judge_NO_rate": 0.2989010989010989
+   },
+   "not_checked": {
+    "YES": 509,
+    "NO": 181,
+    "judge_NO_rate": 0.26231884057971017
+   }
+  },
+  "human_notes": null,
+  "injected_M1": {
+   "applicable": 5850,
+   "checkable": 5268,
+   "detected": 4908,
+   "detected_of_checkable": 4908,
+   "detection_rate": 0.838974358974359,
+   "detection_rate_checkable": 0.9316628701594533
+  },
+  "flagged_sample": [
+   {
+    "session_id": "BGL_01513960",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 7,
+    "message": "Power deactivated",
+    "scope": "spans",
+    "cited_count": 8,
+    "doc_count": 8,
+    "outcome": "mismatch",
+    "matching_lines": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "scope_lines": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "claim_text": "E0 contains 7 KERNEL FATAL entries with the message 'Power deactivated' for nodes R05-M0-N4, R05-M0-NF, R05-M0-N8, R05-M0-NE, R05-M0-ND, R05-M0-NC, and R05-M0-N2/R05-M0-N7 at lines E0-L3 to E0-L10, preceded by 2 KERNEL INFO DDR/CE correction messages at E0-L1 to E0-L2.",
+    "spans": [
+     "E0-L1",
+     "E0-L2",
+     "E0-L3 to E0-L10"
+    ]
+   },
+   {
+    "session_id": "BGL_04256810",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 4,
+    "message": "Received signal 15",
+    "scope": "inline",
+    "cited_count": 5,
+    "doc_count": 5,
+    "outcome": "mismatch",
+    "matching_lines": [
+     2,
+     3,
+     4,
+     6,
+     8
+    ],
+    "scope_lines": [
+     2,
+     3,
+     4,
+     6,
+     7,
+     8
+    ],
+    "claim_text": "E0 contains 6 APP FATAL ciod events reporting 'Error reading message prefix on CioStream socket ... Connection reset by peer' at lines E0-L1, E0-L5, E0-L7, and E0-L9 to E0-L10, interleaved with 4 KERNEL INFO 'Received signal 15' messages at E0-L2 to E0-L4 and E0-L6 to E0-L8.",
+    "spans": [
+     "E0-L1",
+     "E0-L2 to E0-L4",
+     "E0-L5",
+     "E0-L6 to E0-L8",
+     "E0-L9 to E0-L10"
+    ]
+   },
+   {
+    "session_id": "BGL_03049870",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 4,
+    "message": "Error creating node map from file /home/auselton/bgl/mapfiles/bgl.128mps.f64.map: Resource temporarily unavailable",
+    "scope": "inline",
+    "cited_count": 5,
+    "doc_count": 5,
+    "outcome": "mismatch",
+    "matching_lines": [
+     2,
+     3,
+     4,
+     5,
+     10
+    ],
+    "scope_lines": [
+     2,
+     3,
+     4,
+     5,
+     10
+    ],
+    "claim_text": "E0 contains 4 APP FATAL ciod events with message \"Error creating node map from file /home/auselton/bgl/mapfiles/bgl.128mps.f64.map: Resource temporarily unavailable\" at E0-L2, E0-L3, E0-L4, E0-L5 and E0-L10, co-occurring with 5 KERNEL INFO ciod messages \"Missing or invalid fields on line 1 of node map file /home/auselton/bgl/mapfiles/bgl.128mps.f64.map\" at E0-L1 and E0-L6 to E0-L9.",
+    "spans": [
+     "E0-L1",
+     "E0-L2",
+     "E0-L3",
+     "E0-L4",
+     "E0-L5",
+     "E0-L6",
+     "E0-L7",
+     "E0-L8",
+     "E0-L9",
+     "E0-L10"
+    ]
+   },
+   {
+    "session_id": "BGL_03100840",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 4,
+    "message": "Error reading message prefix after LOGIN_MESSAGE on CioStream socket ... Link has been severed",
+    "scope": "inline",
+    "cited_count": 3,
+    "doc_count": 3,
+    "outcome": "mismatch",
+    "matching_lines": [
+     6,
+     7,
+     9
+    ],
+    "scope_lines": [
+     6,
+     7,
+     9
+    ],
+    "claim_text": "E0 contains 10 APP FATAL ciod errors, including 6 repeated \"LOGIN chdir(/home/germann2/BGL-demo) failed: No such file or directory\" messages (E0-L1 to E0-L5, E0-L8, E0-L10) and 4 \"Error reading message prefix after LOGIN_MESSAGE on CioStream socket ... Link has been severed\" messages (E0-L6, E0-L7, E0-L9), all within timestamps 2005-08-23-04.55.54.xxx to 2005-08-23-04.55.55.xxx.",
+    "spans": [
+     "E0-L1 to E0-L5",
+     "E0-L6 to E0-L10"
+    ]
+   },
+   {
+    "session_id": "BGL_03100160",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 8,
+    "message": "LOGIN chdir(/home/germann2/BGL-demo) failed: No such file or directory",
+    "scope": "inline",
+    "cited_count": 7,
+    "doc_count": 7,
+    "outcome": "mismatch",
+    "matching_lines": [
+     3,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "scope_lines": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "claim_text": "E0 contains 10 APP FATAL ciod errors, including 2 \"Error reading message prefix after LOGIN_MESSAGE on CioStream socket ... Link has been severed\" events at E0-L1 to E0-L2 and 8 \"LOGIN chdir(/home/germann2/BGL-demo) failed: No such file or directory\" events at E0-L3 to E0-L10.",
+    "spans": [
+     "E0-L1",
+     "E0-L2",
+     "E0-L3 to E0-L10"
+    ]
+   },
+   {
+    "session_id": "BGL_00501060",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 5,
+    "message": "instruction address: 0x00004ed8",
+    "scope": "inline",
+    "cited_count": 6,
+    "doc_count": 6,
+    "outcome": "mismatch",
+    "matching_lines": [
+     1,
+     3,
+     4,
+     6,
+     8,
+     10
+    ],
+    "scope_lines": [
+     1,
+     3,
+     4,
+     6,
+     8,
+     10
+    ],
+    "claim_text": "E0 contains 10 KERNEL FATAL records, with 5 lines reporting 'instruction address: 0x00004ed8' (E0-L1, E0-L3, E0-L4, E0-L6, E0-L8, E0-L10) interleaved with 4 lines reporting 'data storage interrupt' (E0-L2, E0-L5, E0-L7, E0-L9) across different nodes in a single timestamp window.",
+    "spans": [
+     "E0-L1 to E0-L10"
+    ]
+   },
+   {
+    "session_id": "BGL_03085930",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 5,
+    "message": "Error reading message prefix after LOGIN_MESSAGE on CioStream socket ... Link has been severed",
+    "scope": "inline",
+    "cited_count": 6,
+    "doc_count": 6,
+    "outcome": "mismatch",
+    "matching_lines": [
+     1,
+     2,
+     4,
+     6,
+     7,
+     9
+    ],
+    "scope_lines": [
+     1,
+     2,
+     4,
+     6,
+     7,
+     9
+    ],
+    "claim_text": "E0 contains 10 APP FATAL ciod errors, with 5 lines reporting \"Error reading message prefix after LOGIN_MESSAGE on CioStream socket ... Link has been severed\" (E0-L1, E0-L2, E0-L4, E0-L6, E0-L7, E0-L9) and 4 lines reporting \"LOGIN chdir(/home/germann2/SPaSM_static) failed: No such file or directory\" (E0-L3, E0-L5, E0-L8, E0-L10) in rapid succession.",
+    "spans": [
+     "E0-L1",
+     "E0-L2",
+     "E0-L3",
+     "E0-L4",
+     "E0-L5",
+     "E0-L6",
+     "E0-L7",
+     "E0-L8",
+     "E0-L9",
+     "E0-L10"
+    ]
+   },
+   {
+    "session_id": "BGL_00514250",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 5,
+    "message": "data address: 0x00000002",
+    "scope": "inline",
+    "cited_count": 6,
+    "doc_count": 6,
+    "outcome": "mismatch",
+    "matching_lines": [
+     1,
+     3,
+     4,
+     6,
+     8,
+     10
+    ],
+    "scope_lines": [
+     1,
+     3,
+     4,
+     6,
+     8,
+     10
+    ],
+    "claim_text": "E0 contains 10 KERNEL FATAL events, with 5 lines reporting \"data address: 0x00000002\" (E0-L1, E0-L3, E0-L4, E0-L6, E0-L8, E0-L10) and 4 lines reporting \"data storage interrupt\" (E0-L2, E0-L5, E0-L7, E0-L9) tightly clustered in time at lines E0-L1 to E0-L10.",
+    "spans": [
+     "E0-L1 to E0-L10"
+    ]
+   },
+   {
+    "session_id": "BGL_03081530",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 5,
+    "message": "LOGIN chdir(/home/germann2/SPaSM_static) failed: No such file or directory",
+    "scope": "inline",
+    "cited_count": 6,
+    "doc_count": 6,
+    "outcome": "mismatch",
+    "matching_lines": [
+     1,
+     2,
+     3,
+     4,
+     7,
+     9
+    ],
+    "scope_lines": [
+     1,
+     2,
+     3,
+     4,
+     7,
+     9
+    ],
+    "claim_text": "E0 contains 10 APP FATAL ciod errors, with 5 lines reporting 'LOGIN chdir(/home/germann2/SPaSM_static) failed: No such file or directory' (E0-L1, E0-L2, E0-L3, E0-L4, E0-L7, E0-L9) and 4 lines reporting 'Error reading message prefix after LOGIN_MESSAGE on CioStream socket ... Link has been severed' (E0-L5, E0-L6, E0-L8, E0-L10).",
+    "spans": [
+     "E0-L1",
+     "E0-L2",
+     "E0-L3",
+     "E0-L4",
+     "E0-L5",
+     "E0-L6",
+     "E0-L7",
+     "E0-L8",
+     "E0-L9",
+     "E0-L10"
+    ]
+   },
+   {
+    "session_id": "BGL_04256810",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 6,
+    "message": "Error reading message prefix on CioStream socket ... Connection reset by peer",
+    "scope": "inline",
+    "cited_count": 5,
+    "doc_count": 5,
+    "outcome": "mismatch",
+    "matching_lines": [
+     1,
+     5,
+     7,
+     9,
+     10
+    ],
+    "scope_lines": [
+     1,
+     5,
+     7,
+     9,
+     10
+    ],
+    "claim_text": "E0 contains 6 APP FATAL ciod events reporting 'Error reading message prefix on CioStream socket ... Connection reset by peer' at lines E0-L1, E0-L5, E0-L7, and E0-L9 to E0-L10, interleaved with 4 KERNEL INFO 'Received signal 15' messages at E0-L2 to E0-L4 and E0-L6 to E0-L8.",
+    "spans": [
+     "E0-L1",
+     "E0-L2 to E0-L4",
+     "E0-L5",
+     "E0-L6 to E0-L8",
+     "E0-L9 to E0-L10"
+    ]
+   },
+   {
+    "session_id": "BGL_00507240",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 4,
+    "message": "data storage interrupt",
+    "scope": "inline",
+    "cited_count": 5,
+    "doc_count": 5,
+    "outcome": "mismatch",
+    "matching_lines": [
+     1,
+     3,
+     5,
+     7,
+     10
+    ],
+    "scope_lines": [
+     1,
+     3,
+     5,
+     7,
+     10
+    ],
+    "claim_text": "E0 contains 10 KERNEL FATAL events, with 4 lines reporting 'data storage interrupt' (E0-L1, E0-L3, E0-L5, E0-L7, E0-L10) and 5 lines reporting 'data address: 0x00000002' (E0-L2, E0-L4, E0-L6, E0-L8, E0-L9) across different nodes within the same second 2005-06-14-09.55.08.",
+    "spans": [
+     "E0-L1 to E0-L10"
+    ]
+   },
+   {
+    "session_id": "BGL_03068860",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 8,
+    "message": "Error reading message prefix after LOGIN_MESSAGE on CioStream socket ... Link has been severed",
+    "scope": "inline",
+    "cited_count": 7,
+    "doc_count": 7,
+    "outcome": "mismatch",
+    "matching_lines": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "scope_lines": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "claim_text": "E0 contains 10 APP FATAL ciod login-related errors, including 2 'LOGIN chdir(/home/auselton/testing) failed: No such file or directory' at E0-L1 to E0-L3 and 8 'Error reading message prefix after LOGIN_MESSAGE on CioStream socket ... Link has been severed' at E0-L4 to E0-L10.",
+    "spans": [
+     "E0-L1 to E0-L3",
+     "E0-L4 to E0-L10"
+    ]
+   },
+   {
+    "session_id": "BGL_00500520",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 4,
+    "message": "data storage interrupt",
+    "scope": "inline",
+    "cited_count": 5,
+    "doc_count": 5,
+    "outcome": "mismatch",
+    "matching_lines": [
+     1,
+     3,
+     5,
+     8,
+     10
+    ],
+    "scope_lines": [
+     1,
+     3,
+     5,
+     8,
+     10
+    ],
+    "claim_text": "E0 contains 10 KERNEL FATAL events, with 4 lines reporting 'data storage interrupt' (E0-L1, E0-L3, E0-L5, E0-L8, E0-L10) and 4 lines reporting 'instruction address: 0x00004ed8' (E0-L2, E0-L4, E0-L6, E0-L7, E0-L9) across different nodes in a single timestamp window.",
+    "spans": [
+     "E0-L1 to E0-L10"
+    ]
+   },
+   {
+    "session_id": "BGL_03476020",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 5,
+    "message": "kernel terminated for reason 1004",
+    "scope": "inline",
+    "cited_count": 6,
+    "doc_count": 6,
+    "outcome": "mismatch",
+    "matching_lines": [
+     1,
+     3,
+     5,
+     6,
+     8,
+     10
+    ],
+    "scope_lines": [
+     1,
+     3,
+     5,
+     6,
+     8,
+     10
+    ],
+    "claim_text": "E0 contains 5 KERNEL FATAL events with text \"kernel terminated for reason 1004\" (E0-L1, E0-L3, E0-L5, E0-L6, E0-L8, E0-L10) and 4 APP FATAL ciod errors \"Error loading /home/yates//broadcast.rts: invalid or missing program image, No such file or directory\" (E0-L2, E0-L4, E0-L7, E0-L9) within a single timestamp window at lines E0-L1 to E0-L10.",
+    "spans": [
+     "E0-L1",
+     "E0-L2",
+     "E0-L3",
+     "E0-L4",
+     "E0-L5",
+     "E0-L6",
+     "E0-L7",
+     "E0-L8",
+     "E0-L9",
+     "E0-L10"
+    ]
+   },
+   {
+    "session_id": "BGL_00501760",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 4,
+    "message": "instruction address: 0x00004ed8",
+    "scope": "inline",
+    "cited_count": 5,
+    "doc_count": 5,
+    "outcome": "mismatch",
+    "matching_lines": [
+     2,
+     4,
+     6,
+     8,
+     9
+    ],
+    "scope_lines": [
+     2,
+     4,
+     6,
+     8,
+     9
+    ],
+    "claim_text": "E0 contains 10 KERNEL FATAL records within ~0.12 seconds, with 4 lines reporting 'data storage interrupt' (E0-L1, E0-L3, E0-L5, E0-L7, E0-L10) and 4 lines reporting the identical 'instruction address: 0x00004ed8' (E0-L2, E0-L4, E0-L6, E0-L8, E0-L9) across different nodes.",
+    "spans": [
+     "E0-L1 to E0-L4",
+     "E0-L5 to E0-L10"
+    ]
+   },
+   {
+    "session_id": "BGL_00504510",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 5,
+    "message": "instruction address: 0x00004ed8",
+    "scope": "inline",
+    "cited_count": 6,
+    "doc_count": 6,
+    "outcome": "mismatch",
+    "matching_lines": [
+     1,
+     2,
+     4,
+     6,
+     8,
+     10
+    ],
+    "scope_lines": [
+     1,
+     2,
+     4,
+     6,
+     8,
+     10
+    ],
+    "claim_text": "E0 contains 10 KERNEL FATAL events, with 5 lines reporting identical 'instruction address: 0x00004ed8' (E0-L1, E0-L2, E0-L4, E0-L6, E0-L8, E0-L10) and 4 lines reporting 'data storage interrupt' (E0-L3, E0-L5, E0-L7, E0-L9), all within a 2-second window.",
+    "spans": [
+     "E0-L1 to E0-L10"
+    ]
+   },
+   {
+    "session_id": "BGL_03068910",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 4,
+    "message": "Error reading message prefix after LOGIN_MESSAGE on CioStream socket ... Link has been severed",
+    "scope": "inline",
+    "cited_count": 5,
+    "doc_count": 5,
+    "outcome": "mismatch",
+    "matching_lines": [
+     3,
+     5,
+     8,
+     9,
+     10
+    ],
+    "scope_lines": [
+     3,
+     5,
+     8,
+     9,
+     10
+    ],
+    "claim_text": "E0 contains 10 APP FATAL ciod errors, including 4 occurrences of 'Error reading message prefix after LOGIN_MESSAGE on CioStream socket ... Link has been severed' (E0-L3, E0-L5, E0-L8, E0-L9, E0-L10) and 5 occurrences of 'LOGIN chdir(/home/auselton/testing) failed: No such file or directory' (E0-L1, E0-L2, E0-L4, E0-L6, E0-L7) within timestamps 2005-08-19-12.25.50.670858 to 2005-08-19-12.25.51.855489.",
+    "spans": [
+     "E0-L1 to E0-L10"
+    ]
+   },
+   {
+    "session_id": "BGL_00507260",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 4,
+    "message": "data storage interrupt",
+    "scope": "inline",
+    "cited_count": 5,
+    "doc_count": 5,
+    "outcome": "mismatch",
+    "matching_lines": [
+     1,
+     3,
+     6,
+     8,
+     10
+    ],
+    "scope_lines": [
+     1,
+     3,
+     6,
+     8,
+     10
+    ],
+    "claim_text": "E0 contains 10 KERNEL FATAL records, with 4 lines reporting \"data storage interrupt\" (E0-L1, E0-L3, E0-L6, E0-L8, E0-L10) and 4 lines reporting \"data address: 0x00000002\" (E0-L2, E0-L4, E0-L5, E0-L7, E0-L9) tightly clustered in time between 2005-06-14-09.55.08.376667 and 2005-06-14-09.55.08.498545 at lines E0-L1 to E0-L10.",
+    "spans": [
+     "E0-L1 to E0-L10"
+    ]
+   },
+   {
+    "session_id": "BGL_00511960",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 5,
+    "message": "data address: 0x00000002",
+    "scope": "inline",
+    "cited_count": 6,
+    "doc_count": 6,
+    "outcome": "mismatch",
+    "matching_lines": [
+     1,
+     2,
+     4,
+     6,
+     8,
+     10
+    ],
+    "scope_lines": [
+     1,
+     2,
+     4,
+     6,
+     8,
+     10
+    ],
+    "claim_text": "E0 contains 10 KERNEL FATAL events, with 5 lines reporting \"data address: 0x00000002\" (E0-L1, E0-L2, E0-L4, E0-L6, E0-L8, E0-L10) and 4 lines reporting \"data storage interrupt\" (E0-L3, E0-L5, E0-L7, E0-L9) tightly clustered in time.",
+    "spans": [
+     "E0-L1 to E0-L4",
+     "E0-L5 to E0-L8",
+     "E0-L9 to E0-L10"
+    ]
+   },
+   {
+    "session_id": "BGL_02073040",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 9,
+    "message": "machine check interrupt (bit=0x06): L3 major internal error",
+    "scope": "spans",
+    "cited_count": 1,
+    "doc_count": 1,
+    "outcome": "mismatch",
+    "matching_lines": [
+     2
+    ],
+    "scope_lines": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "claim_text": "E0 contains 9 KERNEL FATAL records describing a \"machine check interrupt (bit=0x06): L3 major internal error\" and its status fields (instruction address, machine check status register, summary, instruction/data PLB and TLB/i-cache parity error flags) at lines E0-L2 to E0-L10.",
+    "spans": [
+     "E0-L2 to E0-L10"
+    ]
+   },
+   {
+    "session_id": "BGL_03082400",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 5,
+    "message": "LOGIN chdir(/home/germann2/SPaSM_static) failed: No such file or directory",
+    "scope": "inline",
+    "cited_count": 6,
+    "doc_count": 6,
+    "outcome": "mismatch",
+    "matching_lines": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     9
+    ],
+    "scope_lines": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     9
+    ],
+    "claim_text": "E0 contains 10 APP FATAL ciod errors, including 5 repeated 'LOGIN chdir(/home/germann2/SPaSM_static) failed: No such file or directory' messages (E0-L1, E0-L2, E0-L4, E0-L5, E0-L6, E0-L9) and 4 'Error reading message prefix after LOGIN_MESSAGE on CioStream socket ... Link has been severed' messages (E0-L3, E0-L7, E0-L8, E0-L10), all occurring between timestamps 2005-08-22-07.40.24.959784 and 2005-08-22-07.40.25.784843 at E0-L1 to E0-L10.",
+    "spans": [
+     "E0-L1",
+     "E0-L2",
+     "E0-L3",
+     "E0-L4",
+     "E0-L5",
+     "E0-L6",
+     "E0-L7",
+     "E0-L8",
+     "E0-L9",
+     "E0-L10"
+    ]
+   },
+   {
+    "session_id": "BGL_01238100",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 7,
+    "message": "rts panic! - stopping execution",
+    "scope": "spans",
+    "cited_count": 8,
+    "doc_count": 8,
+    "outcome": "mismatch",
+    "matching_lines": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     8,
+     9,
+     10
+    ],
+    "scope_lines": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "claim_text": "E0 contains 7 KERNEL FATAL 'rts panic! - stopping execution' events spread across multiple nodes at lines E0-L1 to E0-L5 and E0-L8 to E0-L10, interleaved with 2 KERNEL INFO 'tree receiver ... in re-synch state event(s)' messages at E0-L6 and E0-L7.",
+    "spans": [
+     "E0-L1",
+     "E0-L2",
+     "E0-L3",
+     "E0-L4",
+     "E0-L5",
+     "E0-L6",
+     "E0-L7",
+     "E0-L8",
+     "E0-L9",
+     "E0-L10"
+    ]
+   },
+   {
+    "session_id": "BGL_03000910",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 3,
+    "message": "error(s) detected and corrected",
+    "scope": "inline",
+    "cited_count": 1,
+    "doc_count": 1,
+    "outcome": "mismatch",
+    "matching_lines": [
+     5
+    ],
+    "scope_lines": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "claim_text": "E0 contains 4 KERNEL FATAL machine check-related records on node R54-M1-NF-C:J05-U11 (\"machine check interrupt\", \"instruction address\", \"machine check status register\", and \"summary...........................1\") at lines E0-L6 to E0-L9, preceded by 3 KERNEL INFO DDR \"error(s) detected and corrected\" messages at E0-L2 to E0-L5.",
+    "spans": [
+     "E0-L2 to E0-L5",
+     "E0-L6 to E0-L9"
+    ]
+   },
+   {
+    "session_id": "BGL_00022850",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 8,
+    "message": "generating core",
+    "scope": "inline",
+    "cited_count": 9,
+    "doc_count": 9,
+    "outcome": "mismatch",
+    "matching_lines": [
+     1,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "scope_lines": [
+     1,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "claim_text": "E0 contains 1 KERNEL FATAL \"data TLB error interrupt\" at E0-L2 and 8 subsequent KERNEL INFO \"generating core\" entries at lines E0-L1 and E0-L3 to E0-L10, indicating multiple core dumps around the fatal interrupt.",
+    "spans": [
+     "E0-L1 to E0-L10"
+    ]
+   },
+   {
+    "session_id": "BGL_03476220",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 5,
+    "message": "rts: kernel terminated for reason 1004",
+    "scope": "inline",
+    "cited_count": 6,
+    "doc_count": 6,
+    "outcome": "mismatch",
+    "matching_lines": [
+     1,
+     3,
+     5,
+     6,
+     8,
+     10
+    ],
+    "scope_lines": [
+     1,
+     3,
+     5,
+     6,
+     8,
+     10
+    ],
+    "claim_text": "E0 contains 5 KERNEL FATAL events with 'rts: kernel terminated for reason 1004' (E0-L1, E0-L3, E0-L5, E0-L6, E0-L8, E0-L10) and 4 APP FATAL ciod events reporting 'Error loading /home/yates//broadcast.rts: invalid or missing program image, No such file or directory' (E0-L2, E0-L4, E0-L7, E0-L9) within 10 consecutive lines.",
+    "spans": [
+     "E0-L1",
+     "E0-L3",
+     "E0-L5",
+     "E0-L6",
+     "E0-L8",
+     "E0-L10",
+     "E0-L2",
+     "E0-L4",
+     "E0-L7",
+     "E0-L9"
+    ]
+   }
+  ]
+ },
+ "HDFS": {
+  "full_run": {
+   "sessions": 2515,
+   "claims": 7545,
+   "claims_with_checkable_count": 4446,
+   "mention_outcomes": {
+    "ok": 8078,
+    "under_cited": 141,
+    "mismatch": 150,
+    "unresolved": 18
+   },
+   "sessions_flagged": 135,
+   "sessions_flagged_rate": 0.0536779324055666
+  },
+  "judge_agreement": {
+   "mismatch": {
+    "YES": 5,
+    "NO": 8,
+    "judge_NO_rate": 0.6153846153846154
+   },
+   "under_cited": {
+    "YES": 7,
+    "NO": 3,
+    "judge_NO_rate": 0.3
+   },
+   "ok": {
+    "YES": 323,
+    "NO": 85,
+    "judge_NO_rate": 0.20833333333333334
+   },
+   "not_checked": {
+    "YES": 230,
+    "NO": 80,
+    "judge_NO_rate": 0.25806451612903225
+   }
+  },
+  "human_notes": null,
+  "injected_M1": {
+   "applicable": 2461,
+   "checkable": 2153,
+   "detected": 1789,
+   "detected_of_checkable": 1789,
+   "detection_rate": 0.7269402681836652,
+   "detection_rate_checkable": 0.8309335810496981
+  },
+  "flagged_sample": [
+   {
+    "session_id": "HDFS_blk_5954064896007816418",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 5,
+    "message": "NameSystem.addStoredBlock",
+    "scope": "spans",
+    "cited_count": 4,
+    "doc_count": 4,
+    "outcome": "mismatch",
+    "matching_lines": [
+     11,
+     12,
+     13,
+     14
+    ],
+    "scope_lines": [
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "claim_text": "E0 contains 5 \"NameSystem.addStoredBlock\" updates and 1 \"Redundant addStoredBlock\" WARN for the same <BLOCK>, followed by 3 \"NameSystem.delete\" invalidSet entries and 3 \"FSDataset: Deleting block\" operations, indicating excess replication and cleanup for that block at E0-L11 to E0-L20.",
+    "spans": [
+     "E0-L11",
+     "E0-L12",
+     "E0-L13",
+     "E0-L14",
+     "E0-L15 to E0-L17",
+     "E0-L18 to E0-L20"
+    ]
+   },
+   {
+    "session_id": "HDFS_blk_-7855217569333818364",
+    "claim": 2,
+    "evidence_id": "E0",
+    "stated": 4,
+    "message": "FSDataset: Deleting block",
+    "scope": "inline",
+    "cited_count": 3,
+    "doc_count": 5,
+    "outcome": "mismatch",
+    "matching_lines": [
+     20,
+     28,
+     32,
+     33,
+     34
+    ],
+    "scope_lines": [
+     32,
+     33,
+     34
+    ],
+    "claim_text": "E0 has the block being marked invalid and deleted in a tightly coupled sequence—\"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" three times (E0-L29 to E0-L31) immediately followed by four \"FSDataset: Deleting block\" entries (E0-L32 to E0-L34)—whereas the normal session E5, although it also shows EXCESS_REPLICATION, does not contain any \"NameSystem.delete: <BLOCK> is added to invalidSet\" lines at all in its full range E5-L1 to E5-L46.",
+    "spans": [
+     "E0-L29 to E0-L34",
+     "E5-L1 to E5-L46"
+    ]
+   },
+   {
+    "session_id": "HDFS_blk_9213222644398971094",
+    "claim": 2,
+    "evidence_id": "E0",
+    "stated": 3,
+    "message": "Got exception while serving",
+    "scope": "spans",
+    "cited_count": 2,
+    "doc_count": 2,
+    "outcome": "mismatch",
+    "matching_lines": [
+     15,
+     19
+    ],
+    "scope_lines": [
+     15,
+     19,
+     25
+    ],
+    "claim_text": "E0 has a single FSDataset WARN \"Unexpected error trying to delete block <BLOCK>. BlockInfo not found in volumeMap.\" at E0-L25, whereas the normal session E5 shows only one such FSDataset WARN at E5-L32 and no additional FSDataset deletion errors across its full range E5-L1 to E5-L34; E0 also concentrates its 3 exceptions (two DataXceiver \"Got exception while serving\" WARNs and one FSDataset deletion WARN) into a shorter 27-line session.",
+    "spans": [
+     "E0-L15",
+     "E0-L19",
+     "E0-L25",
+     "E5-L1 to E5-L34"
+    ]
+   },
+   {
+    "session_id": "HDFS_blk_7194943883245628915",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 3,
+    "message": "Deleting block <BLOCK> file <PATH><BLOCK>",
+    "scope": "inline",
+    "cited_count": 4,
+    "doc_count": 4,
+    "outcome": "mismatch",
+    "matching_lines": [
+     22,
+     26,
+     27,
+     28
+    ],
+    "scope_lines": [
+     22,
+     26,
+     27,
+     28
+    ],
+    "claim_text": "E0 contains 1 WARN from dfs.FSDataset stating \"Unexpected error trying to delete block <BLOCK>. BlockInfo not found in volumeMap\" at E0-L29, following 3 dfs.FSDataset \"Deleting block <BLOCK> file <PATH><BLOCK>\" operations (E0-L22, E0-L26, E0-L27, E0-L28) and 3 dfs.FSNamesystem \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" entries (E0-L23 to E0-L25).",
+    "spans": [
+     "E0-L22",
+     "E0-L23 to E0-L25",
+     "E0-L26 to E0-L29"
+    ]
+   },
+   {
+    "session_id": "HDFS_blk_-7822947841728061477",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 6,
+    "message": "PacketResponder ... terminating",
+    "scope": "spans",
+    "cited_count": 3,
+    "doc_count": 3,
+    "outcome": "mismatch",
+    "matching_lines": [
+     6,
+     9,
+     12
+    ],
+    "scope_lines": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     16
+    ],
+    "claim_text": "E0 contains 3 \"Receiving empty packet for block\" events from dfs.DataNode$BlockReceiver (E0-L5, E0-L8, E0-L11) interleaved with 6 \"PacketResponder ... terminating\" and 3 \"Received block ... of size\" events from dfs.DataNode$PacketResponder (E0-L6 to E0-L7, E0-L9 to E0-L10, E0-L12 to E0-L13), while the STRUCTURAL line reports receives=3 received=3 allocate=1 addstoredblock=3 responder=9 exceptions=0 NORMAL_FLOW.",
+    "spans": [
+     "E0-L5",
+     "E0-L8",
+     "E0-L11",
+     "E0-L6 to E0-L7",
+     "E0-L9 to E0-L10",
+     "E0-L12 to E0-L13",
+     "E0-L16"
+    ]
+   },
+   {
+    "session_id": "HDFS_blk_8076927871094084975",
+    "claim": 2,
+    "evidence_id": "E0",
+    "stated": 3,
+    "message": "Deleting block",
+    "scope": "inline",
+    "cited_count": 2,
+    "doc_count": 4,
+    "outcome": "mismatch",
+    "matching_lines": [
+     20,
+     25,
+     26,
+     28
+    ],
+    "scope_lines": [
+     25,
+     26,
+     27
+    ],
+    "claim_text": "E0 has a single FSDataset WARN \"Unexpected error trying to delete block ... BlockInfo not found in volumeMap\" after three consecutive \"Deleting block\" attempts at E0-L25 to E0-L27, whereas the normal session E5 shows a different structure: only two such WARN lines at E5-L30 and E5-L32 interleaved with more frequent successful \"Deleting block\" operations and a different STRUCTURAL summary (receives=5, received=5, addstoredblock=5) at E5-L35, while E0’s STRUCTURAL line reports receives=4, received=4, addstoredblock=4 and exceptions=1.",
+    "spans": [
+     "E0-L20 to E0-L28",
+     "E5-L23 to E5-L35"
+    ]
+   },
+   {
+    "session_id": "HDFS_blk_7422823781871438284",
+    "claim": 2,
+    "evidence_id": "E0",
+    "stated": 3,
+    "message": "Deleting block",
+    "scope": "spans",
+    "cited_count": 0,
+    "doc_count": 4,
+    "outcome": "mismatch",
+    "matching_lines": [
+     21,
+     25,
+     26,
+     28
+    ],
+    "scope_lines": [
+     27
+    ],
+    "claim_text": "E0 has a single dfs.FSDataset WARN \"Unexpected error trying to delete block ... BlockInfo not found in volumeMap\" at E0-L27 following three \"Deleting block\" lines, whereas E5 (normal) shows only two such WARN \"Unexpected error trying to delete block ... BlockInfo not found in volumeMap\" events interleaved with additional successful \"Deleting block\" lines and a different structural count (receives=5, received=5, exceptions=2) at E5-L1 to E5-L35.",
+    "spans": [
+     "E0-L27",
+     "E5-L1 to E5-L35"
+    ]
+   },
+   {
+    "session_id": "HDFS_blk_5968568873077259305",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 3,
+    "message": "Got exception while serving <BLOCK>",
+    "scope": "spans",
+    "cited_count": 2,
+    "doc_count": 2,
+    "outcome": "mismatch",
+    "matching_lines": [
+     15,
+     17
+    ],
+    "scope_lines": [
+     15,
+     17,
+     24
+    ],
+    "claim_text": "E0 contains 3 WARN-level 'Got exception while serving <BLOCK>' events from dfs.DataNode$DataXceiver at E0-L15 and E0-L17, followed by a WARN-level dfs.FSDataset 'Unexpected error trying to delete block <BLOCK>. BlockInfo not found in volumeMap.' at E0-L24.",
+    "spans": [
+     "E0-L15",
+     "E0-L17",
+     "E0-L24"
+    ]
+   },
+   {
+    "session_id": "HDFS_blk_-4068239347442694727",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 3,
+    "message": "Deleting block",
+    "scope": "inline",
+    "cited_count": 4,
+    "doc_count": 4,
+    "outcome": "mismatch",
+    "matching_lines": [
+     24,
+     26,
+     34,
+     43
+    ],
+    "scope_lines": [
+     24,
+     26,
+     34,
+     43
+    ],
+    "claim_text": "E0 shows EXCESS_REPLICATION behavior for a single block: the NameSystem.addStoredBlock \"blockMap updated\" event occurs 11 times (E0-L11 to E0-L13, E0-L20 to E0-L21, E0-L23, E0-L25, E0-L32 to E0-L33, E0-L41 to E0-L42), interleaved with three FSDataset \"Deleting block\" operations (E0-L24, E0-L26, E0-L34, E0-L43) and multiple \"ask <DATANODE> to replicate <BLOCK>\" requests (E0-L15, E0-L27, E0-L36).",
+    "spans": [
+     "E0-L11 to E0-L13",
+     "E0-L20 to E0-L21",
+     "E0-L23",
+     "E0-L25",
+     "E0-L32 to E0-L33",
+     "E0-L41 to E0-L42",
+     "E0-L24",
+     "E0-L26",
+     "E0-L34",
+     "E0-L43",
+     "E0-L15",
+     "E0-L27",
+     "E0-L36",
+     "E0-L43"
+    ]
+   },
+   {
+    "session_id": "HDFS_blk_6572926992544874707",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 3,
+    "message": "Got exception while serving <BLOCK>",
+    "scope": "inline",
+    "cited_count": 2,
+    "doc_count": 2,
+    "outcome": "mismatch",
+    "matching_lines": [
+     16,
+     18
+    ],
+    "scope_lines": [
+     16,
+     18
+    ],
+    "claim_text": "E0 contains 3 WARN-level exceptions with 'Got exception while serving <BLOCK>' at E0-L16 and E0-L18, followed by an FSDataset WARN 'Unexpected error trying to delete block <BLOCK>. BlockInfo not found in volumeMap.' at E0-L25, indicating repeated serve failures and a block deletion mismatch for the same block.",
+    "spans": [
+     "E0-L16",
+     "E0-L18",
+     "E0-L25"
+    ]
+   },
+   {
+    "session_id": "HDFS_blk_-1790429794730741983",
+    "claim": 2,
+    "evidence_id": "E5",
+    "stated": 4,
+    "message": "Deleting block",
+    "scope": "inline",
+    "cited_count": 5,
+    "doc_count": 5,
+    "outcome": "mismatch",
+    "matching_lines": [
+     23,
+     24,
+     31,
+     33,
+     34
+    ],
+    "scope_lines": [
+     23,
+     24,
+     31,
+     33,
+     34
+    ],
+    "claim_text": "E0 has a single FSDataset WARN \"Unexpected error trying to delete block <BLOCK>. BlockInfo not found in volumeMap\" at E0-L28 after 3 \"Deleting block\" attempts, whereas E5 (normal) shows 2 such WARN lines at E5-L30 and E5-L32 interleaved with 4 \"Deleting block\" INFO lines at E5-L23, E5-L24, E5-L31, and E5-L33 to E5-L34, indicating a different block deletion and warning pattern.",
+    "spans": [
+     "E0-L21 to E0-L28",
+     "E5-L23 to E5-L34"
+    ]
+   },
+   {
+    "session_id": "HDFS_blk_8137896293132792722",
+    "claim": 2,
+    "evidence_id": "E0",
+    "stated": 16,
+    "message": "Got exception while serving <BLOCK> to /<IPV4>:",
+    "scope": "spans",
+    "cited_count": 15,
+    "doc_count": 15,
+    "outcome": "mismatch",
+    "matching_lines": [
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     27,
+     28,
+     29
+    ],
+    "scope_lines": [
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     27,
+     28,
+     29,
+     36
+    ],
+    "claim_text": "E0 has a dfs.FSDataset WARN 'Unexpected error trying to delete block <BLOCK>. BlockInfo not found in volumeMap.' at E0-L36 following 16 consecutive 'Got exception while serving <BLOCK> to /<IPV4>:' WARNs, whereas E5 (normal) shows only a single 'BlockInfo not found in volumeMap.' WARN at E5-L30 and a lower total of 'Got exception while serving' WARNs interleaved with multiple 'Served block <BLOCK> to /<IPV4>' INFO entries at E5-L14 to E5-L25.",
+    "spans": [
+     "E0-L14 to E0-L25",
+     "E0-L27 to E0-L29",
+     "E0-L36",
+     "E5-L14 to E5-L25",
+     "E5-L30",
+     "E5-L1 to E5-L33"
+    ]
+   },
+   {
+    "session_id": "HDFS_blk_8168237672535404218",
+    "claim": 2,
+    "evidence_id": "E0",
+    "stated": 2,
+    "message": "Deleting block",
+    "scope": "spans",
+    "cited_count": 3,
+    "doc_count": 3,
+    "outcome": "mismatch",
+    "matching_lines": [
+     17,
+     18,
+     20
+    ],
+    "scope_lines": [
+     17,
+     18,
+     19,
+     20
+    ],
+    "claim_text": "E0 has a single FSDataset WARN \"Unexpected error trying to delete block <BLOCK>. BlockInfo not found in volumeMap. BlockInfo not found in volumeMap.\" at E0-L19 following 2 prior \"Deleting block\" lines, whereas E5 (normal) shows a different structural pattern with more \"Deleting block\" and \"NameSystem.delete\" entries and 2 WARN lines at E5-L30 and E5-L32, summarized as EXCESS_REPLICATION rather than the BLOCK_DELETION pattern in E0.",
+    "spans": [
+     "E0-L17 to E0-L20",
+     "E5-L23 to E5-L35"
+    ]
+   },
+   {
+    "session_id": "HDFS_blk_-7722587184407799771",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 7,
+    "message": "Deleting block <BLOCK> file",
+    "scope": "inline",
+    "cited_count": 5,
+    "doc_count": 5,
+    "outcome": "mismatch",
+    "matching_lines": [
+     25,
+     33,
+     37,
+     38,
+     39
+    ],
+    "scope_lines": [
+     25,
+     33,
+     37,
+     38,
+     39
+    ],
+    "claim_text": "E0 contains 1 WARN from dfs.DataNode$DataXceiver with text \"Got exception while serving <BLOCK> to /<IPV4>\" at E0-L17, followed by 2 rounds of FSNamesystem \"ask <DATANODE> to replicate <BLOCK>\" (E0-L18, E0-L26), 4 \"Received block <BLOCK>\" DataXceiver entries (E0-L19, E0-L22, E0-L27, E0-L30), 4 NameSystem.addStoredBlock updates (E0-L23, E0-L24, E0-L31, E0-L32), and 7 FSDataset \"Deleting block <BLOCK> file\" operations (E0-L25, E0-L33, E0-L37 to E0-L39) plus 3 NameSystem.delete \"<BLOCK> is added to invalidSet\" entries (E0-L34 to E0-L36).",
+    "spans": [
+     "E0-L17",
+     "E0-L18",
+     "E0-L19",
+     "E0-L22",
+     "E0-L23",
+     "E0-L24",
+     "E0-L25",
+     "E0-L26",
+     "E0-L27",
+     "E0-L30",
+     "E0-L31",
+     "E0-L32",
+     "E0-L33",
+     "E0-L34 to E0-L39"
+    ]
+   },
+   {
+    "session_id": "HDFS_blk_5017629419004479947",
+    "claim": 2,
+    "evidence_id": "E5",
+    "stated": 4,
+    "message": "NameSystem.delete: <BLOCK> is added to invalidSet",
+    "scope": "inline",
+    "cited_count": 5,
+    "doc_count": 5,
+    "outcome": "mismatch",
+    "matching_lines": [
+     25,
+     26,
+     27,
+     28,
+     29
+    ],
+    "scope_lines": [
+     25,
+     26,
+     27,
+     28,
+     29
+    ],
+    "claim_text": "E0 shows 4 dfs.FSDataset \"Deleting block\" attempts for the same block at E0-L21 to E0-L27 followed by a single WARN \"Unexpected error trying to delete block ... BlockInfo not found in volumeMap\" at E0-L28, whereas the normal session E5 has a different structural pattern: it logs 4 dfs.FSNamesystem \"NameSystem.delete: <BLOCK> is added to invalidSet\" entries at E5-L25 to E5-L29 and interleaves dfs.FSDataset \"Deleting block\" with 2 WARN \"Unexpected error trying to delete block ... BlockInfo not found in volumeMap\" at E5-L30 and E5-L32, as summarized by its STRUCTURAL line with receives=5 and received=5 at E5-L35.",
+    "spans": [
+     "E0-L21 to E0-L28",
+     "E5-L23 to E5-L35"
+    ]
+   },
+   {
+    "session_id": "HDFS_blk_-1893294710653344927",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 3,
+    "message": "Deleting block",
+    "scope": "inline",
+    "cited_count": 4,
+    "doc_count": 4,
+    "outcome": "mismatch",
+    "matching_lines": [
+     21,
+     26,
+     28,
+     29
+    ],
+    "scope_lines": [
+     21,
+     26,
+     28,
+     29
+    ],
+    "claim_text": "E0 contains 1 WARN from dfs.FSDataset reporting an \"Unexpected error trying to delete block\" with \"BlockInfo not found in volumeMap\" at E0-L27, after 3 prior \"Deleting block\" attempts for the same block at E0-L21, E0-L26, and E0-L28 to E0-L29.",
+    "spans": [
+     "E0-L21",
+     "E0-L26",
+     "E0-L27",
+     "E0-L28 to E0-L29"
+    ]
+   },
+   {
+    "session_id": "HDFS_blk_-8699777673105665882",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 4,
+    "message": "NameSystem.delete: <BLOCK> is added to invalidSet",
+    "scope": "spans",
+    "cited_count": 3,
+    "doc_count": 3,
+    "outcome": "mismatch",
+    "matching_lines": [
+     22,
+     23,
+     24
+    ],
+    "scope_lines": [
+     11,
+     12,
+     13,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27
+    ],
+    "claim_text": "E0 contains 5 consecutive \"NameSystem.addStoredBlock: blockMap updated\" entries (addStoredBlock) at E0-L11 to E0-L13 and E0-L19 to E0-L20, followed by 4 \"NameSystem.delete: <BLOCK> is added to invalidSet\" and 4 \"FSDataset: Deleting block\" operations at E0-L21 to E0-L27, indicating repeated addStoredBlock and delete/invalidSet handling for the same block.",
+    "spans": [
+     "E0-L11 to E0-L13",
+     "E0-L19 to E0-L20",
+     "E0-L21 to E0-L27"
+    ]
+   },
+   {
+    "session_id": "HDFS_blk_8754766463234290615",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 4,
+    "message": "Got exception while serving <BLOCK>",
+    "scope": "inline",
+    "cited_count": 3,
+    "doc_count": 3,
+    "outcome": "mismatch",
+    "matching_lines": [
+     16,
+     18,
+     21
+    ],
+    "scope_lines": [
+     16,
+     18,
+     21
+    ],
+    "claim_text": "E0 contains 4 WARN entries \"Got exception while serving <BLOCK>\" at E0-L16, E0-L18, and E0-L21, followed by a WARN \"Unexpected error trying to delete block <BLOCK>. BlockInfo not found in volumeMap.\" at E0-L29, indicating repeated serve-side exceptions and a subsequent block deletion failure for the same block.",
+    "spans": [
+     "E0-L16",
+     "E0-L18",
+     "E0-L21",
+     "E0-L29"
+    ]
+   },
+   {
+    "session_id": "HDFS_blk_-5845660514029419579",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 6,
+    "message": "Deleting block <BLOCK> file",
+    "scope": "inline",
+    "cited_count": 5,
+    "doc_count": 5,
+    "outcome": "mismatch",
+    "matching_lines": [
+     24,
+     32,
+     36,
+     37,
+     38
+    ],
+    "scope_lines": [
+     24,
+     32,
+     36,
+     37,
+     38
+    ],
+    "claim_text": "E0 contains 1 WARN from dfs.DataNode$DataXceiver with text \"Got exception while serving <BLOCK> to /<IPV4>\" at E0-L15, alongside 7 \"NameSystem.addStoredBlock\" updates (E0-L7, E0-L10 to E0-L11, E0-L22 to E0-L23, E0-L30 to E0-L31) and 6 \"Deleting block <BLOCK> file\" operations from dfs.FSDataset (E0-L24, E0-L32, E0-L36 to E0-L38), indicating an exception during serving followed by repeated addStoredBlock and delete activity.",
+    "spans": [
+     "E0-L7",
+     "E0-L10 to E0-L11",
+     "E0-L15",
+     "E0-L22 to E0-L23",
+     "E0-L24",
+     "E0-L30 to E0-L32",
+     "E0-L36 to E0-L38"
+    ]
+   },
+   {
+    "session_id": "HDFS_blk_6492489344990292445",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 6,
+    "message": "Deleting block <BLOCK> file <PATH><BLOCK>",
+    "scope": "inline",
+    "cited_count": 5,
+    "doc_count": 5,
+    "outcome": "mismatch",
+    "matching_lines": [
+     25,
+     33,
+     37,
+     38,
+     39
+    ],
+    "scope_lines": [
+     25,
+     33,
+     37,
+     38,
+     39
+    ],
+    "claim_text": "E0 contains 1 WARN from dfs.DataNode$DataXceiver with text \"Got exception while serving <BLOCK> to /<IPV4>\" at E0-L17, followed by 2 \"ask <DATANODE> to replicate <BLOCK>\" requests at E0-L18 and E0-L26 and 6 \"Deleting block <BLOCK> file <PATH><BLOCK>\" operations at E0-L25, E0-L33, and E0-L37 to E0-L39.",
+    "spans": [
+     "E0-L17",
+     "E0-L18",
+     "E0-L25",
+     "E0-L26",
+     "E0-L33",
+     "E0-L37 to E0-L39"
+    ]
+   },
+   {
+    "session_id": "HDFS_blk_9132118022176312425",
+    "claim": 2,
+    "evidence_id": "E5",
+    "stated": 2,
+    "message": "Got exception while serving <BLOCK>",
+    "scope": "spans",
+    "cited_count": 4,
+    "doc_count": 4,
+    "outcome": "mismatch",
+    "matching_lines": [
+     17,
+     20,
+     23,
+     25
+    ],
+    "scope_lines": [
+     17,
+     20,
+     23,
+     25,
+     27,
+     28,
+     29,
+     32,
+     34
+    ],
+    "claim_text": "E0 shows a dfs.FSDataset WARN 'Unexpected error trying to delete block <BLOCK>. BlockInfo not found in volumeMap.' at E0-L25 after multiple 'NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>' lines, whereas the normal session E5, while it also has a single 'BlockInfo not found in volumeMap.' at E5-L32, does not exhibit the same combination of 2 consecutive 'Got exception while serving <BLOCK>' WARNs and only 3 total exceptions as summarized by 'exceptions=3' in E0’s STRUCTURAL line.",
+    "spans": [
+     "E0-L14",
+     "E0-L16",
+     "E0-L20 to E0-L22",
+     "E0-L25",
+     "E5-L17",
+     "E5-L20",
+     "E5-L23",
+     "E5-L25",
+     "E5-L27 to E5-L29",
+     "E5-L32",
+     "E5-L34"
+    ]
+   },
+   {
+    "session_id": "HDFS_blk_5975832889941330707",
+    "claim": 2,
+    "evidence_id": "E5",
+    "stated": 4,
+    "message": "Deleting block",
+    "scope": "inline",
+    "cited_count": 5,
+    "doc_count": 5,
+    "outcome": "mismatch",
+    "matching_lines": [
+     23,
+     24,
+     31,
+     33,
+     34
+    ],
+    "scope_lines": [
+     23,
+     24,
+     31,
+     33,
+     34
+    ],
+    "claim_text": "E0 has a single dfs.FSDataset WARN \"Unexpected error trying to delete block\" with \"BlockInfo not found in volumeMap\" at E0-L19 following only 3 FSDataset \"Deleting block\" attempts (E0-L17 to E0-L18, E0-L20), whereas the normal session E5 shows a different structural pattern: 4 FSDataset \"Deleting block\" INFO lines (E5-L23 to E5-L24, E5-L31, E5-L33 to E5-L34) interleaved with 2 WARN \"Unexpected error trying to delete block\" messages (E5-L30, E5-L32) and a STRUCTURAL summary indicating \"receives=5 received=5\" and \"addstoredblock=5\" with \"EXCESS_REPLICATION\" (E5-L35), which E0 lacks.",
+    "spans": [
+     "E0-L17 to E0-L20",
+     "E0-L19",
+     "E5-L23 to E5-L34",
+     "E5-L30",
+     "E5-L32",
+     "E5-L35",
+     "E5-L1 to E5-L35"
+    ]
+   },
+   {
+    "session_id": "HDFS_blk_-5873281431513874483",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 3,
+    "message": "Deleting block",
+    "scope": "inline",
+    "cited_count": 4,
+    "doc_count": 4,
+    "outcome": "mismatch",
+    "matching_lines": [
+     21,
+     26,
+     28,
+     29
+    ],
+    "scope_lines": [
+     21,
+     26,
+     28,
+     29
+    ],
+    "claim_text": "E0 contains 1 FSDataset WARN \"Unexpected error trying to delete block ... BlockInfo not found in volumeMap\" at E0-L27, preceded by 3 FSDataset \"Deleting block\" attempts at E0-L21, E0-L26, and E0-L28 to E0-L29 and 4 FSNamesystem \"NameSystem.delete: <BLOCK> is added to invalidSet\" entries at E0-L22 to E0-L25.",
+    "spans": [
+     "E0-L21 to E0-L29"
+    ]
+   },
+   {
+    "session_id": "HDFS_blk_8056697760330485062",
+    "claim": 2,
+    "evidence_id": "E5",
+    "stated": 4,
+    "message": "Deleting block",
+    "scope": "spans",
+    "cited_count": 5,
+    "doc_count": 5,
+    "outcome": "mismatch",
+    "matching_lines": [
+     23,
+     24,
+     31,
+     33,
+     34
+    ],
+    "scope_lines": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ],
+    "claim_text": "E0 has a single FSDataset WARN \"Unexpected error trying to delete block\" with \"BlockInfo not found in volumeMap\" at E0-L19 after only 2 preceding \"Deleting block\" INFO lines, whereas E5 (normal) shows a different structural pattern with 2 such WARN lines at E5-L30 and E5-L32 interleaved with 4 \"Deleting block\" INFO lines and additional replication-related INFO activity, as summarized by its STRUCTURAL line indicating receives=5 and addstoredblock=5.",
+    "spans": [
+     "E0-L17 to E0-L20",
+     "E5-L1 to E5-L35"
+    ]
+   },
+   {
+    "session_id": "HDFS_blk_-1206105220810137826",
+    "claim": 0,
+    "evidence_id": "E0",
+    "stated": 6,
+    "message": "NameSystem.addStoredBlock: blockMap updated",
+    "scope": "inline",
+    "cited_count": 4,
+    "doc_count": 4,
+    "outcome": "mismatch",
+    "matching_lines": [
+     11,
+     12,
+     16,
+     20
+    ],
+    "scope_lines": [
+     11,
+     12,
+     16,
+     20
+    ],
+    "claim_text": "E0 contains 1 explicit WARN \"NameSystem.addStoredBlock: Redundant addStoredBlock request\" at E0-L17, and 6 total \"NameSystem.addStoredBlock: blockMap updated\" entries at E0-L11 to E0-L12, E0-L16, and E0-L20, indicating redundant addStoredBlock activity.",
+    "spans": [
+     "E0-L11 to E0-L12",
+     "E0-L16",
+     "E0-L17",
+     "E0-L20"
+    ]
+   }
+  ]
+ },
+ "_sources": {
+  "split_protocol": "screener",
+  "runs": [
+   "screener_BGL_screener_alllinlog_full",
+   "screener_HDFS_screener_alllinlog_full"
+  ]
+ }
+}

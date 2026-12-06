@@ -1,0 +1,868 @@
+{
+  "hdfs_01": {
+    "name": "DATANODE__BLOCK_VERIFICATION_FAILED",
+    "description": "Block info or volume map errors detected (2481 sessions)",
+    "keywords": [
+      "ask",
+      "blockinfo",
+      "error",
+      "found",
+      "not",
+      "trying",
+      "unexpected",
+      "volumemap",
+      "warn"
+    ],
+    "patterns": [
+      "ask",
+      "blockinfo",
+      "error",
+      "found",
+      "not",
+      "trying",
+      "unexpected",
+      "volumemap",
+      "warn"
+    ],
+    "frequency": 2481,
+    "merge_key": "ask+blockinfo+error+found+not+trying+unexpected+volumemap+warn",
+    "typically_missing": []
+  },
+  "hdfs_02": {
+    "name": "DATANODE__BLOCK_RECEIVE_INCOMPLETE",
+    "description": "Block receive started but pipeline incomplete (2405 sessions)",
+    "keywords": [
+      "ask"
+    ],
+    "patterns": [
+      "ask"
+    ],
+    "frequency": 2405,
+    "merge_key": "ask",
+    "typically_missing": [
+      "updated",
+      "blockmap",
+      "size",
+      "added",
+      "addstoredblock",
+      "packetresponder",
+      "for",
+      "terminating",
+      "invalidset",
+      "delete",
+      "mnt",
+      "current",
+      "file",
+      "deleting",
+      "fsdataset",
+      "hadoop",
+      "subdir",
+      "from",
+      "received"
+    ]
+  },
+  "hdfs_03": {
+    "name": "DATANODE__WRITE_PIPELINE_FAILURE",
+    "description": "Write pipeline failures with exceptions (2288 sessions)",
+    "keywords": [
+      "ask",
+      "could",
+      "exception",
+      "ioexception",
+      "java",
+      "not",
+      "read",
+      "stream",
+      "writeblock"
+    ],
+    "patterns": [
+      "ask",
+      "could",
+      "exception",
+      "ioexception",
+      "java",
+      "not",
+      "read",
+      "stream",
+      "writeblock"
+    ],
+    "frequency": 2288,
+    "merge_key": "ask+could+exception+ioexception+java+not+read+stream+writeblock",
+    "typically_missing": [
+      "updated",
+      "blockmap",
+      "size",
+      "added",
+      "addstoredblock",
+      "packetresponder",
+      "for",
+      "terminating",
+      "invalidset",
+      "delete",
+      "mnt",
+      "current",
+      "file",
+      "deleting",
+      "fsdataset",
+      "hadoop",
+      "subdir"
+    ]
+  },
+  "hdfs_04": {
+    "name": "NAMENODE__REPLICATION_INCOMPLETE",
+    "description": "Block replication incomplete or triggered re-replication (1086 sessions)",
+    "keywords": [
+      "ask",
+      "datatransfer",
+      "read",
+      "replicate",
+      "starting",
+      "thread",
+      "transfer",
+      "transmitted"
+    ],
+    "patterns": [
+      "ask",
+      "datatransfer",
+      "read",
+      "replicate",
+      "starting",
+      "thread",
+      "transfer",
+      "transmitted"
+    ],
+    "frequency": 1086,
+    "merge_key": "ask+datatransfer+read+replicate+starting+thread+transfer+transmitted",
+    "typically_missing": []
+  },
+  "hdfs_05": {
+    "name": "DATANODE__REPLICATION_EXCEPTION",
+    "description": "Replication with exceptions detected (822 sessions)",
+    "keywords": [
+      "ask",
+      "datatransfer",
+      "exception",
+      "read",
+      "replicate",
+      "starting",
+      "thread",
+      "transfer",
+      "transmitted",
+      "warn"
+    ],
+    "patterns": [
+      "ask",
+      "datatransfer",
+      "exception",
+      "read",
+      "replicate",
+      "starting",
+      "thread",
+      "transfer",
+      "transmitted",
+      "warn"
+    ],
+    "frequency": 822,
+    "merge_key": "ask+datatransfer+exception+read+replicate+starting+thread+transfer+transmitted+warn",
+    "typically_missing": []
+  },
+  "hdfs_06": {
+    "name": "DATANODE__BLOCK_VERIFICATION_FAILED",
+    "description": "Block verification/volume map errors with exceptions (686 sessions)",
+    "keywords": [
+      "ask",
+      "blockinfo",
+      "error",
+      "exception",
+      "found",
+      "not",
+      "trying",
+      "unexpected",
+      "volumemap",
+      "warn"
+    ],
+    "patterns": [
+      "ask",
+      "blockinfo",
+      "error",
+      "exception",
+      "found",
+      "not",
+      "trying",
+      "unexpected",
+      "volumemap",
+      "warn"
+    ],
+    "frequency": 686,
+    "merge_key": "ask+blockinfo+error+exception+found+not+trying+unexpected+volumemap+warn",
+    "typically_missing": []
+  },
+  "hdfs_07": {
+    "name": "DATANODE__PACKET_RESPONDER_EXCEPTION",
+    "description": "Exception in DataNode packet handling (548 sessions)",
+    "keywords": [
+      "any",
+      "ask",
+      "belong",
+      "but",
+      "does",
+      "exception",
+      "not",
+      "request",
+      "warn"
+    ],
+    "patterns": [
+      "any",
+      "ask",
+      "belong",
+      "but",
+      "does",
+      "exception",
+      "not",
+      "request",
+      "warn"
+    ],
+    "frequency": 548,
+    "merge_key": "any+ask+belong+but+does+exception+not+request+warn",
+    "typically_missing": []
+  },
+  "hdfs_08": {
+    "name": "NAMENODE__REDUNDANT_STORED_BLOCK",
+    "description": "Redundant addStoredBlock requests for already-known blocks (504 sessions)",
+    "keywords": [
+      "ask",
+      "redundant",
+      "request",
+      "warn"
+    ],
+    "patterns": [
+      "ask",
+      "redundant",
+      "request",
+      "warn"
+    ],
+    "frequency": 504,
+    "merge_key": "ask+redundant+request+warn",
+    "typically_missing": []
+  },
+  "hdfs_09": {
+    "name": "NAMENODE__REPLICATION_INCOMPLETE",
+    "description": "Block replication incomplete or triggered re-replication (413 sessions)",
+    "keywords": [
+      "ask",
+      "blockinfo",
+      "datatransfer",
+      "error",
+      "found",
+      "not",
+      "read",
+      "replicate",
+      "starting",
+      "thread",
+      "transfer",
+      "transmitted",
+      "trying",
+      "unexpected",
+      "volumemap",
+      "warn"
+    ],
+    "patterns": [
+      "ask",
+      "blockinfo",
+      "datatransfer",
+      "error",
+      "found",
+      "not",
+      "read",
+      "replicate",
+      "starting",
+      "thread",
+      "transfer",
+      "transmitted",
+      "trying",
+      "unexpected",
+      "volumemap",
+      "warn"
+    ],
+    "frequency": 413,
+    "merge_key": "ask+blockinfo+datatransfer+error+found+not+read+replicate+starting+thread+transfer+transmitted+trying+unexpected+volumemap+warn",
+    "typically_missing": []
+  },
+  "hdfs_10": {
+    "name": "NAMENODE__ORPHAN_BLOCK",
+    "description": "addStoredBlock for blocks not belonging to any file (298 sessions)",
+    "keywords": [
+      "any",
+      "ask",
+      "belong",
+      "but",
+      "does",
+      "not",
+      "request"
+    ],
+    "patterns": [
+      "any",
+      "ask",
+      "belong",
+      "but",
+      "does",
+      "not",
+      "request"
+    ],
+    "frequency": 298,
+    "merge_key": "any+ask+belong+but+does+not+request",
+    "typically_missing": []
+  },
+  "hdfs_11": {
+    "name": "NAMENODE__REDUNDANT_STORED_BLOCK",
+    "description": "Redundant addStoredBlock requests for already-known blocks (120 sessions)",
+    "keywords": [
+      "ask",
+      "exception",
+      "redundant",
+      "request",
+      "warn"
+    ],
+    "patterns": [
+      "ask",
+      "exception",
+      "redundant",
+      "request",
+      "warn"
+    ],
+    "frequency": 120,
+    "merge_key": "ask+exception+redundant+request+warn",
+    "typically_missing": []
+  },
+  "hdfs_12": {
+    "name": "NAMENODE__REPLICATION_INCOMPLETE",
+    "description": "Block replication incomplete or triggered re-replication (23 sessions)",
+    "keywords": [
+      "ask",
+      "datatransfer",
+      "read",
+      "redundant",
+      "replicate",
+      "request",
+      "starting",
+      "thread",
+      "transfer",
+      "transmitted",
+      "warn"
+    ],
+    "patterns": [
+      "ask",
+      "datatransfer",
+      "read",
+      "redundant",
+      "replicate",
+      "request",
+      "starting",
+      "thread",
+      "transfer",
+      "transmitted",
+      "warn"
+    ],
+    "frequency": 23,
+    "merge_key": "ask+datatransfer+read+redundant+replicate+request+starting+thread+transfer+transmitted+warn",
+    "typically_missing": []
+  },
+  "hdfs_13": {
+    "name": "DATANODE__WRITE_PIPELINE_FAILURE",
+    "description": "Write pipeline failures with exceptions (14 sessions)",
+    "keywords": [
+      "ask",
+      "datatransfer",
+      "exception",
+      "ioexception",
+      "java",
+      "read",
+      "replicate",
+      "starting",
+      "thread",
+      "transfer",
+      "transmitted",
+      "writeblock"
+    ],
+    "patterns": [
+      "ask",
+      "datatransfer",
+      "exception",
+      "ioexception",
+      "java",
+      "read",
+      "replicate",
+      "starting",
+      "thread",
+      "transfer",
+      "transmitted",
+      "writeblock"
+    ],
+    "frequency": 14,
+    "merge_key": "ask+datatransfer+exception+ioexception+java+read+replicate+starting+thread+transfer+transmitted+writeblock",
+    "typically_missing": []
+  },
+  "hdfs_14": {
+    "name": "DATANODE__WRITE_PIPELINE_FAILURE",
+    "description": "Write pipeline failures with exceptions (13 sessions)",
+    "keywords": [
+      "ask",
+      "exception",
+      "ioexception",
+      "java",
+      "writeblock"
+    ],
+    "patterns": [
+      "ask",
+      "exception",
+      "ioexception",
+      "java",
+      "writeblock"
+    ],
+    "frequency": 13,
+    "merge_key": "ask+exception+ioexception+java+writeblock",
+    "typically_missing": [
+      "updated",
+      "blockmap",
+      "size",
+      "added",
+      "addstoredblock",
+      "invalidset",
+      "delete",
+      "mnt",
+      "current",
+      "file",
+      "deleting",
+      "fsdataset",
+      "hadoop",
+      "subdir",
+      "from"
+    ]
+  },
+  "hdfs_15": {
+    "name": "NAMENODE__REPLICATION_INCOMPLETE",
+    "description": "Block replication incomplete or triggered re-replication (10 sessions)",
+    "keywords": [
+      "ask",
+      "datatransfer",
+      "read",
+      "replicate",
+      "starting",
+      "thread",
+      "transfer",
+      "transmitted",
+      "warn"
+    ],
+    "patterns": [
+      "ask",
+      "datatransfer",
+      "read",
+      "replicate",
+      "starting",
+      "thread",
+      "transfer",
+      "transmitted",
+      "warn"
+    ],
+    "frequency": 10,
+    "merge_key": "ask+datatransfer+read+replicate+starting+thread+transfer+transmitted+warn",
+    "typically_missing": [
+      "invalidset",
+      "delete"
+    ]
+  },
+  "hdfs_16": {
+    "name": "NAMENODE__REPLICATION_INCOMPLETE",
+    "description": "Block replication incomplete or triggered re-replication (8 sessions)",
+    "keywords": [
+      "ask",
+      "blockinfo",
+      "datatransfer",
+      "error",
+      "found",
+      "not",
+      "read",
+      "redundant",
+      "replicate",
+      "request",
+      "starting",
+      "thread",
+      "transfer",
+      "transmitted",
+      "trying",
+      "unexpected",
+      "volumemap",
+      "warn"
+    ],
+    "patterns": [
+      "ask",
+      "blockinfo",
+      "datatransfer",
+      "error",
+      "found",
+      "not",
+      "read",
+      "redundant",
+      "replicate",
+      "request",
+      "starting",
+      "thread",
+      "transfer",
+      "transmitted",
+      "trying",
+      "unexpected",
+      "volumemap",
+      "warn"
+    ],
+    "frequency": 8,
+    "merge_key": "ask+blockinfo+datatransfer+error+found+not+read+redundant+replicate+request+starting+thread+transfer+transmitted+trying+unexpected+volumemap+warn",
+    "typically_missing": []
+  },
+  "hdfs_17": {
+    "name": "DATANODE__WRITE_PIPELINE_FAILURE",
+    "description": "Write pipeline failures with exceptions (7 sessions)",
+    "keywords": [
+      "ask",
+      "exception",
+      "ioexception",
+      "java",
+      "read",
+      "writeblock"
+    ],
+    "patterns": [
+      "ask",
+      "exception",
+      "ioexception",
+      "java",
+      "read",
+      "writeblock"
+    ],
+    "frequency": 7,
+    "merge_key": "ask+exception+ioexception+java+read+writeblock",
+    "typically_missing": [
+      "updated",
+      "blockmap",
+      "size",
+      "added",
+      "addstoredblock",
+      "invalidset",
+      "delete",
+      "mnt",
+      "current",
+      "file",
+      "deleting",
+      "fsdataset",
+      "hadoop",
+      "subdir",
+      "from"
+    ]
+  },
+  "hdfs_18": {
+    "name": "NAMENODE__REPLICATION_INCOMPLETE",
+    "description": "Block replication incomplete or triggered re-replication (6 sessions)",
+    "keywords": [
+      "ask",
+      "read",
+      "replicate",
+      "starting",
+      "thread",
+      "transfer",
+      "warn"
+    ],
+    "patterns": [
+      "ask",
+      "read",
+      "replicate",
+      "starting",
+      "thread",
+      "transfer",
+      "warn"
+    ],
+    "frequency": 6,
+    "merge_key": "ask+read+replicate+starting+thread+transfer+warn",
+    "typically_missing": [
+      "invalidset",
+      "delete",
+      "mnt",
+      "current",
+      "file",
+      "deleting",
+      "fsdataset",
+      "hadoop",
+      "subdir"
+    ]
+  },
+  "hdfs_19": {
+    "name": "DATANODE__PACKET_RESPONDER_EXCEPTION",
+    "description": "Exception in DataNode packet handling (6 sessions)",
+    "keywords": [
+      "ask",
+      "exception",
+      "warn"
+    ],
+    "patterns": [
+      "ask",
+      "exception",
+      "warn"
+    ],
+    "frequency": 6,
+    "merge_key": "ask+exception+warn",
+    "typically_missing": []
+  },
+  "hdfs_20": {
+    "name": "DATANODE__WRITE_PIPELINE_FAILURE",
+    "description": "Write pipeline failures with exceptions (5 sessions)",
+    "keywords": [
+      "ask",
+      "datatransfer",
+      "exception",
+      "ioexception",
+      "java",
+      "not",
+      "read",
+      "replicate",
+      "starting",
+      "thread",
+      "transfer",
+      "warn",
+      "writeblock"
+    ],
+    "patterns": [
+      "ask",
+      "datatransfer",
+      "exception",
+      "ioexception",
+      "java",
+      "not",
+      "read",
+      "replicate",
+      "starting",
+      "thread",
+      "transfer",
+      "warn",
+      "writeblock"
+    ],
+    "frequency": 5,
+    "merge_key": "ask+datatransfer+exception+ioexception+java+not+read+replicate+starting+thread+transfer+warn+writeblock",
+    "typically_missing": []
+  },
+  "hdfs_21": {
+    "name": "DATANODE__REPLICATION_EXCEPTION",
+    "description": "Replication with exceptions detected (5 sessions)",
+    "keywords": [
+      "ask",
+      "blockinfo",
+      "datatransfer",
+      "error",
+      "exception",
+      "found",
+      "not",
+      "read",
+      "replicate",
+      "starting",
+      "thread",
+      "transfer",
+      "transmitted",
+      "trying",
+      "unexpected",
+      "volumemap",
+      "warn"
+    ],
+    "patterns": [
+      "ask",
+      "blockinfo",
+      "datatransfer",
+      "error",
+      "exception",
+      "found",
+      "not",
+      "read",
+      "replicate",
+      "starting",
+      "thread",
+      "transfer",
+      "transmitted",
+      "trying",
+      "unexpected",
+      "volumemap",
+      "warn"
+    ],
+    "frequency": 5,
+    "merge_key": "ask+blockinfo+datatransfer+error+exception+found+not+read+replicate+starting+thread+transfer+transmitted+trying+unexpected+volumemap+warn",
+    "typically_missing": []
+  },
+  "hdfs_22": {
+    "name": "DATANODE__REPLICATION_EXCEPTION",
+    "description": "Replication with exceptions detected (3 sessions)",
+    "keywords": [
+      "any",
+      "ask",
+      "belong",
+      "datatransfer",
+      "does",
+      "exception",
+      "not",
+      "read",
+      "replicate",
+      "starting",
+      "thread",
+      "transfer",
+      "transmitted",
+      "warn"
+    ],
+    "patterns": [
+      "any",
+      "ask",
+      "belong",
+      "datatransfer",
+      "does",
+      "exception",
+      "not",
+      "read",
+      "replicate",
+      "starting",
+      "thread",
+      "transfer",
+      "transmitted",
+      "warn"
+    ],
+    "frequency": 3,
+    "merge_key": "any+ask+belong+datatransfer+does+exception+not+read+replicate+starting+thread+transfer+transmitted+warn",
+    "typically_missing": []
+  },
+  "hdfs_23": {
+    "name": "DATANODE__REPLICATION_EXCEPTION",
+    "description": "Replication with exceptions detected (3 sessions)",
+    "keywords": [
+      "ask",
+      "exception",
+      "read",
+      "replicate",
+      "starting",
+      "thread",
+      "transfer",
+      "warn"
+    ],
+    "patterns": [
+      "ask",
+      "exception",
+      "read",
+      "replicate",
+      "starting",
+      "thread",
+      "transfer",
+      "warn"
+    ],
+    "frequency": 3,
+    "merge_key": "ask+exception+read+replicate+starting+thread+transfer+warn",
+    "typically_missing": []
+  },
+  "hdfs_24": {
+    "name": "DATANODE__WRITE_PIPELINE_FAILURE",
+    "description": "Write pipeline failures with exceptions (3 sessions)",
+    "keywords": [
+      "ask",
+      "datatransfer",
+      "exception",
+      "ioexception",
+      "java",
+      "read",
+      "replicate",
+      "starting",
+      "thread",
+      "transfer",
+      "transmitted",
+      "warn",
+      "writeblock"
+    ],
+    "patterns": [
+      "ask",
+      "datatransfer",
+      "exception",
+      "ioexception",
+      "java",
+      "read",
+      "replicate",
+      "starting",
+      "thread",
+      "transfer",
+      "transmitted",
+      "warn",
+      "writeblock"
+    ],
+    "frequency": 3,
+    "merge_key": "ask+datatransfer+exception+ioexception+java+read+replicate+starting+thread+transfer+transmitted+warn+writeblock",
+    "typically_missing": []
+  },
+  "hdfs_25": {
+    "name": "NAMENODE__REDUNDANT_STORED_BLOCK",
+    "description": "Redundant addStoredBlock requests for already-known blocks (3 sessions)",
+    "keywords": [
+      "ask",
+      "blockinfo",
+      "error",
+      "found",
+      "not",
+      "redundant",
+      "request",
+      "trying",
+      "unexpected",
+      "volumemap",
+      "warn"
+    ],
+    "patterns": [
+      "ask",
+      "blockinfo",
+      "error",
+      "found",
+      "not",
+      "redundant",
+      "request",
+      "trying",
+      "unexpected",
+      "volumemap",
+      "warn"
+    ],
+    "frequency": 3,
+    "merge_key": "ask+blockinfo+error+found+not+redundant+request+trying+unexpected+volumemap+warn",
+    "typically_missing": []
+  },
+  "hdfs_26": {
+    "name": "DATANODE__WRITE_PIPELINE_FAILURE",
+    "description": "Write pipeline failures with exceptions (3 sessions)",
+    "keywords": [
+      "ask",
+      "exception",
+      "java",
+      "writeblock"
+    ],
+    "patterns": [
+      "ask",
+      "exception",
+      "java",
+      "writeblock"
+    ],
+    "frequency": 3,
+    "merge_key": "ask+exception+java+writeblock",
+    "typically_missing": [
+      "updated",
+      "blockmap",
+      "size",
+      "added",
+      "addstoredblock",
+      "packetresponder",
+      "for",
+      "terminating",
+      "invalidset",
+      "delete",
+      "mnt",
+      "current",
+      "file",
+      "deleting",
+      "fsdataset",
+      "hadoop",
+      "subdir",
+      "from"
+    ]
+  }
+}

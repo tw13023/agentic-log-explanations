@@ -1,0 +1,10 @@
+Table 12: Top 5 frequent anomaly signatures per dataset
+================================================================================================================
+Rank  BGL Signature                                  Count  HDFS Signature                                 Count
+----------------------------------------------------------------------------------------------------------------
+1     KERNEL__DATA_TLB_ERROR                         2,361  NAMENODE__INCOMPLETE_PIPELINE                    412
+2     KERNEL__DATA_STORAGE_INTERRUPT                   810  FSDATASET__BLOCK_DELETION_METADATA_MISMATCH       325
+3     APP__CIOD_STREAM_ERROR                           635  FSDATASET__BLOCK_DELETION_METADATA_MISS          311
+4     KERNEL__LUSTRE_MOUNT_FAILED                      483  DATANODE__BLOCK_WRITE_FAILURE                    269
+5     APP__CIOD_STREAM_LINK_SEVERED                    215  NAMENODE__EXCESS_REPLICATION                     250
+================================================================================================================

@@ -1,0 +1,80 @@
+{
+  "config": {
+    "dataset": "BGL",
+    "log_file": "./logs/BGL.log",
+    "model_path": "./best_model/best_model_20250724_072857.pth",
+    "top_k": 5,
+    "top_k_anomaly": 4,
+    "top_k_normal": 1,
+    "use_mixed_retrieval": true,
+    "retriever_method": "bm25",
+    "llm_provider": "openai",
+    "llm_model": "gpt-5.1",
+    "llm_temperature": 0.1,
+    "llm_max_tokens": 2048,
+    "patterns_dir": null,
+    "split_protocol": "screener",
+    "verifier_min_keyword_match_ratio": 0.0,
+    "mock_llm": false,
+    "max_sessions": null,
+    "gating_mode": "explain_all",
+    "gating_budget": 1.0
+  },
+  "complete": true,
+  "screener_test": {
+    "sessions": 71220,
+    "tp": 5840,
+    "fp": 10,
+    "fn": 14,
+    "tn": 65356,
+    "macro_precision": 0.9990382163856235,
+    "macro_recall": 0.9987277440534803,
+    "macro_f1": 0.9988829214701844
+  },
+  "explanations": {
+    "selected": 100,
+    "done": 100,
+    "missing_or_failed": 0,
+    "verification_passed": 100,
+    "vpr": 1.0,
+    "warning_checks": 5
+  },
+  "signatures": {
+    "unique": 21,
+    "distribution": {
+      "KERNEL__DATA_TLB_ERROR": 45,
+      "KERNEL__DATA_STORAGE_INTERRUPT": 14,
+      "APP__CIOD_STREAM_ERROR": 12,
+      "KERNEL__KERNEL_TERMINATED": 5,
+      "KERNEL__LUSTRE_MOUNT_FAILED": 4,
+      "APP__CIOD_STREAM_LINK_SEVERED": 3,
+      "KERNEL__BAD_MESSAGE_HEADER": 2,
+      "KERNEL__TREE_NETWORK_PACKET_TYPE_MISMATCH": 2,
+      "APP__CIOD_CONTROL_STREAM_READ_FAILURE": 1,
+      "KERNEL__MULTINODE_TERMINATION_REASON_100X": 1,
+      "APP__NODE_MAP_CREATION_FAILURE": 1,
+      "KERNEL__RTS_TERMINATED_REASON_1004": 1,
+      "KERNEL__REPEATED_INSTRUCTION_ADDRESS_AND_DATA_STORAGE_INTERRUPT": 1,
+      "KERNEL__LUSTRE_MOUNT_FAILURE": 1,
+      "KERNEL__DATA_STORAGE_INTERRUPT_WITH_REPEATED_INSTRUCTION_ADDRESS": 1,
+      "APP__CIOD_LOGIN_AND_SOCKET_LINK_SEVERED": 1,
+      "APP__CIOD_NODE_MAP_NO_CHILD_PROCESSES": 1,
+      "KERNEL__L2_DCACHE_WRITE_PARITY_MCHECK": 1,
+      "APP__NODE_MAP_CREATION_NO_CHILD_PROCESSES": 1,
+      "KERNEL__MASS_TERMINATION_REASON_1001": 1,
+      "KERNEL__MICROLOADER_ASSERTION": 1
+    }
+  },
+  "tokens": {
+    "prompt_mean": 5907.03,
+    "completion_mean": 564.33,
+    "prompt_total": 590703,
+    "completion_total": 56433
+  },
+  "latency_ms": {
+    "mean": 5184.041926860809,
+    "median": 4980.486750602722,
+    "p95": 6625.303089618682
+  },
+  "cost_usd_table22_price": 1.30270875
+}

@@ -1,0 +1,4 @@
+BGL - anomaly type identification vs LogHub alert categories (5840 explained sessions, 49 category sets)
+method            types  type purity  cat. purity     NMI     ARI
+llm_signature       235        0.973        0.818   0.806   0.888
+rule_template       494        0.991        0.784   0.795   0.900

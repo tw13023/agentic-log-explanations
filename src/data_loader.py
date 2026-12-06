@@ -2,13 +2,91 @@
 Session Data Loader for BGL and HDFS datasets.
 
 Provides unified Session objects for all downstream modules.
+
+Split protocols
+---------------
+- "screener" (default): the session construction and the stratified 70/15/15 split of the Screener training
+  notebooks (screener_training/allinlog_*_GPT4BPE.ipynb), i.e. two sklearn.train_test_split calls with
+  random_state=42. The Reasoner, the evidence store and gating then use exactly the Screener's train/val/test sets.
+- "legacy": the per-class random.shuffle split (and, for HDFS, the looser line grouping) that produced the
+  Round 1 and Round 2 Reasoner results. Use it only to reproduce those frozen results.
 """
 
 from dataclasses import dataclass, field
-from typing import List, Dict, Optional, Literal, Iterator
+from datetime import datetime
+from typing import List, Dict, Optional, Literal, Iterator, Sequence, Tuple, TypeVar
 from pathlib import Path
 import random
+import re
 from tqdm import tqdm
+
+SPLIT_PROTOCOLS = ("screener", "legacy")
+SplitProtocol = Literal["screener", "legacy"]
+_T = TypeVar("_T")
+
+
+def screener_split(
+    items: Sequence[_T],
+    labels: Sequence[int],
+    train_ratio: float = 0.7,
+    val_ratio: float = 0.15,
+    test_ratio: float = 0.15,
+    seed: int = 42,
+) -> Tuple[List[_T], List[_T], List[_T]]:
+    """Reproduce the Screener notebooks' stratified split; `items` must be in session-construction order."""
+    from sklearn.model_selection import train_test_split
+
+    train, temp, _, temp_labels = train_test_split(
+        list(items), list(labels), test_size=(1 - train_ratio), stratify=list(labels), random_state=seed
+    )
+    # The notebooks compute the val/test share of `temp` exactly like this (BGL writes it as the literal 0.5).
+    val_relative = val_ratio / (val_ratio + test_ratio)
+    val, test, _, _ = train_test_split(
+        temp, temp_labels, test_size=(1 - val_relative), stratify=temp_labels, random_state=seed
+    )
+    return train, val, test
+
+
+def _legacy_split(sessions: List["Session"], train_ratio: float, val_ratio: float, seed: int):
+    random.seed(seed)
+    normal = [s for s in sessions if s.label == 0]
+    anomaly = [s for s in sessions if s.label == 1]
+    random.shuffle(normal)
+    random.shuffle(anomaly)
+
+    def split_list(lst: List):
+        n = len(lst)
+        train_end = int(n * train_ratio)
+        val_end = int(n * (train_ratio + val_ratio))
+        return lst[:train_end], lst[train_end:val_end], lst[val_end:]
+
+    parts = [a + b for a, b in zip(split_list(normal), split_list(anomaly))]
+    for part in parts:
+        random.shuffle(part)
+    return parts
+
+
+def _assign_splits(
+    sessions: List["Session"],
+    protocol: str,
+    train_ratio: float,
+    val_ratio: float,
+    test_ratio: float,
+    seed: int,
+) -> Dict[str, List["Session"]]:
+    if protocol == "screener":
+        parts = screener_split(sessions, [s.label for s in sessions], train_ratio, val_ratio, test_ratio, seed)
+    elif protocol == "legacy":
+        parts = _legacy_split(sessions, train_ratio, val_ratio, seed)
+    else:
+        raise ValueError(f"Unknown split_protocol {protocol!r}; expected one of {SPLIT_PROTOCOLS}")
+    out = {}
+    for name, part in zip(("train", "val", "test"), parts):
+        for s in part:
+            s.split = name
+            s.metadata["split_protocol"] = protocol
+        out[name] = list(part)
+    return out
 
 
 @dataclass
@@ -42,15 +120,19 @@ class BGLDataLoader:
         windows_size: int = 10,
         step_size: int = 10,
         train_ratio: float = 0.7,
-        val_ratio: float = 0.15,  # test_ratio = 1 - train_ratio - val_ratio
-        seed: int = 42
+        val_ratio: float = 0.15,
+        seed: int = 42,
+        split_protocol: SplitProtocol = "screener",
+        test_ratio: float = 0.15,
     ):
         self.log_file = Path(log_file)
         self.windows_size = windows_size
         self.step_size = step_size
         self.train_ratio = train_ratio
         self.val_ratio = val_ratio
+        self.test_ratio = test_ratio
         self.seed = seed
+        self.split_protocol = split_protocol
         
         self._sessions: Dict[str, List[Session]] = {
             "train": [], "val": [], "test": []
@@ -97,54 +179,12 @@ class BGLDataLoader:
             )
             all_sessions.append(session)
         
-        # Stratified split
-        self._split_sessions(all_sessions)
+        self._sessions = _assign_splits(
+            all_sessions, self.split_protocol, self.train_ratio, self.val_ratio, self.test_ratio, self.seed
+        )
         self._loaded = True
         
         return self
-    
-    def _split_sessions(self, sessions: List[Session]) -> None:
-        """Perform stratified train/val/test split."""
-        random.seed(self.seed)
-        
-        # Separate by label for stratification
-        normal = [s for s in sessions if s.label == 0]
-        anomaly = [s for s in sessions if s.label == 1]
-        
-        # Shuffle
-        random.shuffle(normal)
-        random.shuffle(anomaly)
-        
-        # Calculate split indices
-        def split_list(lst: List, train_r: float, val_r: float):
-            n = len(lst)
-            train_end = int(n * train_r)
-            val_end = int(n * (train_r + val_r))
-            return lst[:train_end], lst[train_end:val_end], lst[val_end:]
-        
-        normal_train, normal_val, normal_test = split_list(
-            normal, self.train_ratio, self.val_ratio
-        )
-        anomaly_train, anomaly_val, anomaly_test = split_list(
-            anomaly, self.train_ratio, self.val_ratio
-        )
-        
-        # Assign splits and update session objects
-        for s in normal_train + anomaly_train:
-            s.split = "train"
-            self._sessions["train"].append(s)
-        
-        for s in normal_val + anomaly_val:
-            s.split = "val"
-            self._sessions["val"].append(s)
-        
-        for s in normal_test + anomaly_test:
-            s.split = "test"
-            self._sessions["test"].append(s)
-        
-        # Shuffle each split
-        for split in self._sessions.values():
-            random.shuffle(split)
     
     def get_sessions(self, split: Optional[str] = None) -> List[Session]:
         """Get sessions for a specific split or all sessions."""
@@ -218,13 +258,17 @@ class HDFSDataLoader:
         label_file: str,
         train_ratio: float = 0.7,
         val_ratio: float = 0.15,
-        seed: int = 42
+        seed: int = 42,
+        split_protocol: SplitProtocol = "screener",
+        test_ratio: float = 0.15,
     ):
         self.log_file = Path(log_file)
         self.label_file = Path(label_file)
         self.train_ratio = train_ratio
         self.val_ratio = val_ratio
+        self.test_ratio = test_ratio
         self.seed = seed
+        self.split_protocol = split_protocol
         
         self._sessions: Dict[str, List[Session]] = {
             "train": [], "val": [], "test": []
@@ -237,7 +281,6 @@ class HDFSDataLoader:
             return self
         
         import pandas as pd
-        import re
         
         print(f"Loading HDFS logs from: {self.log_file}")
         print(f"Loading labels from: {self.label_file}")
@@ -246,19 +289,10 @@ class HDFSDataLoader:
         labels_df = pd.read_csv(self.label_file)
         block_labels = dict(zip(labels_df["BlockId"], labels_df["Label"]))
         
-        # Read logs and group by block_id
-        block_logs: Dict[str, List[str]] = {}
-        block_pattern = re.compile(r"(blk_-?\d+)")
-        
-        with open(self.log_file, mode="r", encoding="utf8") as f:
-            for line in tqdm(f, desc="Reading HDFS logs"):
-                line = line.strip()
-                match = block_pattern.search(line)
-                if match:
-                    block_id = match.group(1)
-                    if block_id not in block_logs:
-                        block_logs[block_id] = []
-                    block_logs[block_id].append(line)
+        if self.split_protocol == "screener":
+            block_logs = self._group_lines_screener()
+        else:
+            block_logs = self._group_lines_legacy()
         
         print(f"Found {len(block_logs)} unique blocks")
         
@@ -279,49 +313,47 @@ class HDFSDataLoader:
             )
             all_sessions.append(session)
         
-        # Stratified split
-        self._split_sessions(all_sessions)
+        self._sessions = _assign_splits(
+            all_sessions, self.split_protocol, self.train_ratio, self.val_ratio, self.test_ratio, self.seed
+        )
         self._loaded = True
         
         return self
-    
-    def _split_sessions(self, sessions: List[Session]) -> None:
-        """Perform stratified train/val/test split (same as BGL)."""
-        random.seed(self.seed)
-        
-        normal = [s for s in sessions if s.label == 0]
-        anomaly = [s for s in sessions if s.label == 1]
-        
-        random.shuffle(normal)
-        random.shuffle(anomaly)
-        
-        def split_list(lst: List, train_r: float, val_r: float):
-            n = len(lst)
-            train_end = int(n * train_r)
-            val_end = int(n * (train_r + val_r))
-            return lst[:train_end], lst[train_end:val_end], lst[val_end:]
-        
-        normal_train, normal_val, normal_test = split_list(
-            normal, self.train_ratio, self.val_ratio
-        )
-        anomaly_train, anomaly_val, anomaly_test = split_list(
-            anomaly, self.train_ratio, self.val_ratio
-        )
-        
-        for s in normal_train + anomaly_train:
-            s.split = "train"
-            self._sessions["train"].append(s)
-        
-        for s in normal_val + anomaly_val:
-            s.split = "val"
-            self._sessions["val"].append(s)
-        
-        for s in normal_test + anomaly_test:
-            s.split = "test"
-            self._sessions["test"].append(s)
-        
-        for split in self._sessions.values():
-            random.shuffle(split)
+
+    def _group_lines_screener(self) -> Dict[str, List[str]]:
+        """Group lines exactly as the Screener notebook: parseable timestamp, one block id, sorted by time."""
+        block_events: Dict[str, List[Tuple[float, str]]] = {}
+        block_pattern = re.compile(r"(blk_-?\d+)")
+        with open(self.log_file, mode="r", encoding="utf8") as f:
+            for line in tqdm(f, desc="Reading HDFS logs"):
+                line = line.strip()
+                tokens = line.split()
+                if len(tokens) < 2:
+                    continue
+                try:
+                    timestamp = datetime.strptime(" ".join(tokens[:2]), "%y%m%d %H%M%S").timestamp()
+                except ValueError:
+                    continue
+                blk_ids = set(block_pattern.findall(line))
+                if len(blk_ids) != 1:
+                    continue
+                block_events.setdefault(blk_ids.pop(), []).append((timestamp, line))
+        out = {}
+        for block_id, events in block_events.items():
+            events.sort(key=lambda x: x[0])
+            out[block_id] = [line for _, line in events]
+        return out
+
+    def _group_lines_legacy(self) -> Dict[str, List[str]]:
+        block_logs: Dict[str, List[str]] = {}
+        block_pattern = re.compile(r"(blk_-?\d+)")
+        with open(self.log_file, mode="r", encoding="utf8") as f:
+            for line in tqdm(f, desc="Reading HDFS logs"):
+                line = line.strip()
+                match = block_pattern.search(line)
+                if match:
+                    block_logs.setdefault(match.group(1), []).append(line)
+        return block_logs
     
     def get_sessions(self, split: Optional[str] = None) -> List[Session]:
         if not self._loaded:

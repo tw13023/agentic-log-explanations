@@ -1,0 +1,535 @@
+{
+  "n_sessions": 100,
+  "raters": [
+    "author",
+    "raterB",
+    "raterC"
+  ],
+  "independent_raters": [
+    "raterB",
+    "raterC"
+  ],
+  "bootstrap": {
+    "n": 2000,
+    "seed": 42
+  },
+  "scores": {
+    "BGL": {
+      "correctness": {
+        "author": [
+          4.94,
+          4.86,
+          5.0
+        ],
+        "raterB": [
+          4.88,
+          4.78,
+          4.96
+        ],
+        "raterC": [
+          4.82,
+          4.72,
+          4.92
+        ],
+        "pooled_3_raters": [
+          4.879999999999999,
+          4.799833333333333,
+          4.953333333333334
+        ],
+        "pooled_independent": [
+          4.85,
+          4.75,
+          4.93
+        ]
+      },
+      "completeness": {
+        "author": [
+          4.98,
+          4.94,
+          5.0
+        ],
+        "raterB": [
+          4.94,
+          4.86,
+          5.0
+        ],
+        "raterC": [
+          4.94,
+          4.86,
+          5.0
+        ],
+        "pooled_3_raters": [
+          4.953333333333333,
+          4.906499999999999,
+          4.993333333333334
+        ],
+        "pooled_independent": [
+          4.94,
+          4.88,
+          5.0
+        ]
+      },
+      "evidence_grounding": {
+        "author": [
+          4.8,
+          4.68,
+          4.9
+        ],
+        "raterB": [
+          4.7,
+          4.54,
+          4.84
+        ],
+        "raterC": [
+          4.56,
+          4.42,
+          4.7
+        ],
+        "pooled_3_raters": [
+          4.6866666666666665,
+          4.573333333333333,
+          4.793333333333334
+        ],
+        "pooled_independent": [
+          4.63,
+          4.5,
+          4.75
+        ]
+      },
+      "actionable": {
+        "author": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "raterB": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "raterC": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pooled_3_raters": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pooled_independent": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "HDFS": {
+      "correctness": {
+        "author": [
+          4.92,
+          4.84,
+          4.98
+        ],
+        "raterB": [
+          4.52,
+          4.34,
+          4.68
+        ],
+        "raterC": [
+          4.02,
+          3.84,
+          4.2
+        ],
+        "pooled_3_raters": [
+          4.486666666666666,
+          4.373333333333333,
+          4.593333333333334
+        ],
+        "pooled_independent": [
+          4.27,
+          4.11,
+          4.41
+        ]
+      },
+      "completeness": {
+        "author": [
+          4.96,
+          4.9,
+          5.0
+        ],
+        "raterB": [
+          4.72,
+          4.54,
+          4.88
+        ],
+        "raterC": [
+          5.0,
+          5.0,
+          5.0
+        ],
+        "pooled_3_raters": [
+          4.8933333333333335,
+          4.8133333333333335,
+          4.953333333333334
+        ],
+        "pooled_independent": [
+          4.86,
+          4.76,
+          4.94
+        ]
+      },
+      "evidence_grounding": {
+        "author": [
+          4.64,
+          4.5,
+          4.78
+        ],
+        "raterB": [
+          4.12,
+          3.94,
+          4.3
+        ],
+        "raterC": [
+          3.86,
+          3.72,
+          4.0
+        ],
+        "pooled_3_raters": [
+          4.206666666666667,
+          4.08,
+          4.326666666666667
+        ],
+        "pooled_independent": [
+          3.99,
+          3.85,
+          4.12
+        ]
+      },
+      "actionable": {
+        "author": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "raterB": [
+          0.94,
+          0.86,
+          1.0
+        ],
+        "raterC": [
+          0.82,
+          0.7,
+          0.92
+        ],
+        "pooled_3_raters": [
+          0.92,
+          0.8666666666666666,
+          0.9666666666666666
+        ],
+        "pooled_independent": [
+          0.88,
+          0.8,
+          0.95
+        ]
+      }
+    },
+    "Overall": {
+      "correctness": {
+        "author": [
+          4.93,
+          4.88,
+          4.970249999999998
+        ],
+        "raterB": [
+          4.7,
+          4.59,
+          4.8
+        ],
+        "raterC": [
+          4.42,
+          4.29,
+          4.55
+        ],
+        "pooled_3_raters": [
+          4.683333333333333,
+          4.6066666666666665,
+          4.756666666666666
+        ],
+        "pooled_independent": [
+          4.56,
+          4.454875,
+          4.66
+        ]
+      },
+      "completeness": {
+        "author": [
+          4.97,
+          4.93,
+          5.0
+        ],
+        "raterB": [
+          4.83,
+          4.73,
+          4.91
+        ],
+        "raterC": [
+          4.97,
+          4.93,
+          5.0
+        ],
+        "pooled_3_raters": [
+          4.923333333333333,
+          4.876666666666667,
+          4.963333333333333
+        ],
+        "pooled_independent": [
+          4.9,
+          4.84,
+          4.95
+        ]
+      },
+      "evidence_grounding": {
+        "author": [
+          4.72,
+          4.62,
+          4.81
+        ],
+        "raterB": [
+          4.41,
+          4.28975,
+          4.53
+        ],
+        "raterC": [
+          4.21,
+          4.09,
+          4.33
+        ],
+        "pooled_3_raters": [
+          4.446666666666666,
+          4.346666666666668,
+          4.543416666666666
+        ],
+        "pooled_independent": [
+          4.31,
+          4.19,
+          4.415
+        ]
+      },
+      "actionable": {
+        "author": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "raterB": [
+          0.97,
+          0.93,
+          1.0
+        ],
+        "raterC": [
+          0.91,
+          0.85,
+          0.96
+        ],
+        "pooled_3_raters": [
+          0.96,
+          0.93,
+          0.9833333333333334
+        ],
+        "pooled_independent": [
+          0.94,
+          0.895,
+          0.975
+        ]
+      }
+    }
+  },
+  "agreement": {
+    "BGL": {
+      "correctness": {
+        "all_3_raters": {
+          "exact_agreement": 0.88,
+          "within_1_agreement": 1.0,
+          "krippendorff_alpha_ordinal": 0.6237373737373737,
+          "gwet_ac2_linear": 0.976235741444867
+        },
+        "independent_only": {
+          "exact_agreement": 0.94,
+          "within_1_agreement": 1.0,
+          "krippendorff_alpha_ordinal": 0.7670588235294118,
+          "gwet_ac2_linear": 0.98145285935085
+        }
+      },
+      "completeness": {
+        "all_3_raters": {
+          "exact_agreement": 0.92,
+          "within_1_agreement": 1.0,
+          "krippendorff_alpha_ordinal": 0.40459540459540455,
+          "gwet_ac2_linear": 0.9857132652332309
+        },
+        "independent_only": {
+          "exact_agreement": 1.0,
+          "within_1_agreement": 1.0,
+          "krippendorff_alpha_ordinal": 1.0,
+          "gwet_ac2_linear": 1.0
+        }
+      },
+      "evidence_grounding": {
+        "all_3_raters": {
+          "exact_agreement": 0.68,
+          "within_1_agreement": 1.0,
+          "krippendorff_alpha_ordinal": 0.537431331953071,
+          "gwet_ac2_linear": 0.9213450004915938
+        },
+        "independent_only": {
+          "exact_agreement": 0.78,
+          "within_1_agreement": 1.0,
+          "krippendorff_alpha_ordinal": 0.5756153846153846,
+          "gwet_ac2_linear": 0.9152738196102594
+        }
+      },
+      "actionable": {
+        "all_3_raters": {
+          "exact_agreement": 1.0,
+          "krippendorff_alpha_nominal": NaN,
+          "gwet_ac1": 1.0
+        },
+        "independent_only": {
+          "exact_agreement": 1.0,
+          "krippendorff_alpha_nominal": NaN,
+          "gwet_ac1": 1.0
+        }
+      }
+    },
+    "HDFS": {
+      "correctness": {
+        "all_3_raters": {
+          "exact_agreement": 0.3,
+          "within_1_agreement": 0.78,
+          "krippendorff_alpha_ordinal": 0.03960261222200645,
+          "gwet_ac2_linear": 0.7396128155779462
+        },
+        "independent_only": {
+          "exact_agreement": 0.52,
+          "within_1_agreement": 0.94,
+          "krippendorff_alpha_ordinal": 0.29470082774931017,
+          "gwet_ac2_linear": 0.7512208605915415
+        }
+      },
+      "completeness": {
+        "all_3_raters": {
+          "exact_agreement": 0.8,
+          "within_1_agreement": 0.94,
+          "krippendorff_alpha_ordinal": 0.10121963574960802,
+          "gwet_ac2_linear": 0.9474277131055202
+        },
+        "independent_only": {
+          "exact_agreement": 0.8,
+          "within_1_agreement": 0.94,
+          "krippendorff_alpha_ordinal": -0.09973663208300088,
+          "gwet_ac2_linear": 0.9187510881550695
+        }
+      },
+      "evidence_grounding": {
+        "all_3_raters": {
+          "exact_agreement": 0.14,
+          "within_1_agreement": 0.92,
+          "krippendorff_alpha_ordinal": 0.17408822509864652,
+          "gwet_ac2_linear": 0.722255052594256
+        },
+        "independent_only": {
+          "exact_agreement": 0.58,
+          "within_1_agreement": 1.0,
+          "krippendorff_alpha_ordinal": 0.4062992317702867,
+          "gwet_ac2_linear": 0.828669331810394
+        }
+      },
+      "actionable": {
+        "all_3_raters": {
+          "exact_agreement": 0.82,
+          "krippendorff_alpha_nominal": 0.1902173913043479,
+          "gwet_ac1": 0.8592870544090057
+        },
+        "independent_only": {
+          "exact_agreement": 0.88,
+          "krippendorff_alpha_nominal": 0.4375,
+          "gwet_ac1": 0.8478701825557811
+        }
+      }
+    },
+    "Overall": {
+      "correctness": {
+        "all_3_raters": {
+          "exact_agreement": 0.59,
+          "within_1_agreement": 0.89,
+          "krippendorff_alpha_ordinal": 0.294715819777813,
+          "gwet_ac2_linear": 0.8741620889093241
+        },
+        "independent_only": {
+          "exact_agreement": 0.73,
+          "within_1_agreement": 0.97,
+          "krippendorff_alpha_ordinal": 0.5417307676339935,
+          "gwet_ac2_linear": 0.8788074654601278
+        }
+      },
+      "completeness": {
+        "all_3_raters": {
+          "exact_agreement": 0.86,
+          "within_1_agreement": 0.97,
+          "krippendorff_alpha_ordinal": 0.21414592872412508,
+          "gwet_ac2_linear": 0.9670396074051015
+        },
+        "independent_only": {
+          "exact_agreement": 0.9,
+          "within_1_agreement": 0.97,
+          "krippendorff_alpha_ordinal": 0.31164494511646845,
+          "gwet_ac2_linear": 0.9605883594904637
+        }
+      },
+      "evidence_grounding": {
+        "all_3_raters": {
+          "exact_agreement": 0.41,
+          "within_1_agreement": 0.96,
+          "krippendorff_alpha_ordinal": 0.4129985978960944,
+          "gwet_ac2_linear": 0.8199794262201393
+        },
+        "independent_only": {
+          "exact_agreement": 0.68,
+          "within_1_agreement": 1.0,
+          "krippendorff_alpha_ordinal": 0.6102264543386415,
+          "gwet_ac2_linear": 0.8589780314214575
+        }
+      },
+      "actionable": {
+        "all_3_raters": {
+          "exact_agreement": 0.91,
+          "krippendorff_alpha_nominal": 0.22135416666666663,
+          "gwet_ac1": 0.9350086655112652
+        },
+        "independent_only": {
+          "exact_agreement": 0.94,
+          "krippendorff_alpha_nominal": 0.4707446808510638,
+          "gwet_ac1": 0.9323715058611362
+        }
+      }
+    }
+  },
+  "pairwise_kappa": {
+    "correctness": {
+      "author-raterB": 0.24019607843137258,
+      "author-raterC": 0.07648283038501569,
+      "raterB-raterC": 0.5566502463054188
+    },
+    "completeness": {
+      "author-raterB": 0.24085576259489294,
+      "author-raterC": -0.030927835051546282,
+      "raterB-raterC": 0.17184265010351973
+    },
+    "evidence_grounding": {
+      "author-raterB": 0.4186046511627908,
+      "author-raterC": 0.30391694195375185,
+      "raterB-raterC": 0.6134331964242571
+    }
+  }
+}

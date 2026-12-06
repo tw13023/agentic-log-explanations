@@ -1,0 +1,13 @@
+RQ2 retrieval checks (Table 15 and train-only vs full-corpus retrieval)
+
+== BGL
+  sessions 5,850; VPR 100.0%; Context Precision@4 0.992 (sd 0.054); evidence utilization 0.623
+  corpus: train-only 332,357 docs, whole 474,796 docs; compared 100 test anomalies
+  E1-E4 overlap 89.00% (changed 11.00%); top-1 match 86%; E5 match 53%; new docs in top-4 0.43
+  overlap distribution (k/4: sessions) {'0': 0, '1': 2, '2': 11, '3': 16, '4': 71}
+
+== HDFS
+  sessions 2,515; VPR 100.0%; Context Precision@4 0.951 (sd 0.133); evidence utilization 0.508
+  corpus: train-only 402,542 docs, whole 575,061 docs; compared 100 test anomalies
+  E1-E4 overlap 92.75% (changed 7.25%); top-1 match 95%; E5 match 98%; new docs in top-4 0.10
+  overlap distribution (k/4: sessions) {'0': 0, '1': 5, '2': 3, '3': 8, '4': 84}

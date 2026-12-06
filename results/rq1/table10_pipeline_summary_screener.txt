@@ -1,0 +1,11 @@
+Table 10: Reasoner pipeline results on BGL and HDFS
+====================================================================
+Metric                               BGL        HDFS
+--------------------------------------------------------------------
+Anomalies Explained                5,850       2,515
+Verification pass rate              100%        100%
+Unique signatures                    244          95
+Avg tokens/session                 6,494       8,201
+Mean latency (seconds)               5.7         6.5
+P95 latency (seconds)                8.2         9.7
+====================================================================

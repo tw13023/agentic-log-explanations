@@ -1,0 +1,133 @@
+{
+ "BGL": {
+  "reasoner": {
+   "sessions": 5850,
+   "prompt_tokens_mean": 5933.01264957265,
+   "completion_tokens_mean": 562.7181196581197,
+   "total_tokens_mean": 6495.7307692307695,
+   "latency_s_mean": 7.601497966163179,
+   "latency_s_median": 6.921054840087891,
+   "latency_s_p95": 13.184940814971924,
+   "usd_per_session": 0.013043447008547008,
+   "usd_per_1000_sessions": 13.043447008547009,
+   "usd_full_run": 76.304165,
+   "sequential_hours_full_run": 12.352434195015165
+  },
+  "training": {
+   "epochs": 50,
+   "minutes_per_epoch": 8.48678681699435,
+   "hours_total": 7.072322347495291,
+   "peak_gpu_mb": 412.18
+  },
+  "gating": [
+   {
+    "budget": 0.1,
+    "sessions": 585,
+    "usd": 7.6304165,
+    "hours_sequential": 1.2352434195015167,
+    "signature_coverage_random": 0.27165400843881854,
+    "signature_coverage_uncertainty": 0.4978902953586498,
+    "category_coverage_random": 0.5916875,
+    "category_coverage_uncertainty": 0.53125
+   },
+   {
+    "budget": 0.2,
+    "sessions": 1170,
+    "usd": 15.260833,
+    "hours_sequential": 2.4704868390030335,
+    "signature_coverage_random": 0.4078649789029536,
+    "signature_coverage_uncertainty": 0.6624472573839663,
+    "category_coverage_random": 0.68840625,
+    "category_coverage_uncertainty": 0.6875
+   },
+   {
+    "budget": 0.5,
+    "sessions": 2925,
+    "usd": 38.1520825,
+    "hours_sequential": 6.176217097507583,
+    "signature_coverage_random": 0.6832151898734178,
+    "signature_coverage_uncertainty": 0.729957805907173,
+    "category_coverage_random": 0.83953125,
+    "category_coverage_uncertainty": 0.71875
+   },
+   {
+    "budget": 1.0,
+    "sessions": 5850,
+    "usd": 76.304165,
+    "hours_sequential": 12.352434195015165,
+    "signature_coverage_random": 1.0,
+    "signature_coverage_uncertainty": 1.0,
+    "category_coverage_random": 1.0,
+    "category_coverage_uncertainty": 1.0
+   }
+  ]
+ },
+ "HDFS": {
+  "reasoner": {
+   "sessions": 2527,
+   "prompt_tokens_mean": 7484.570241392956,
+   "completion_tokens_mean": 635.4705184012663,
+   "total_tokens_mean": 8120.040759794222,
+   "latency_s_mean": 8.148245766363834,
+   "latency_s_median": 7.277735710144043,
+   "latency_s_p95": 14.380291938781738,
+   "usd_per_session": 0.015710417985753858,
+   "usd_per_1000_sessions": 15.710417985753859,
+   "usd_full_run": 39.70022625,
+   "sequential_hours_full_run": 5.719615847667058
+  },
+  "training": {
+   "epochs": 33,
+   "minutes_per_epoch": 13.243584423595005,
+   "hours_total": 7.2839714329772525,
+   "peak_gpu_mb": 1566.75
+  },
+  "gating": [
+   {
+    "budget": 0.1,
+    "sessions": 252,
+    "usd": 3.959025332409972,
+    "hours_sequential": 0.5703772036454684,
+    "signature_coverage_random": 0.3962857142857143,
+    "signature_coverage_uncertainty": 0.5510204081632653
+   },
+   {
+    "budget": 0.2,
+    "sessions": 505,
+    "usd": 7.933761082805698,
+    "hours_sequential": 1.1430178088927045,
+    "signature_coverage_random": 0.5360918367346938,
+    "signature_coverage_uncertainty": 0.7346938775510204
+   },
+   {
+    "budget": 0.5,
+    "sessions": 1263,
+    "usd": 19.84225791600712,
+    "hours_sequential": 2.858676223032645,
+    "signature_coverage_random": 0.7702551020408164,
+    "signature_coverage_uncertainty": 0.9387755102040817
+   },
+   {
+    "budget": 1.0,
+    "sessions": 2527,
+    "usd": 39.70022625,
+    "hours_sequential": 5.719615847667058,
+    "signature_coverage_random": 1.0,
+    "signature_coverage_uncertainty": 1.0
+   }
+  ]
+ },
+ "screener_inference_table5": {
+  "batch1_ms": 0.8143,
+  "batch1_per_s": 1228.07,
+  "batch16_ms": 3.9677,
+  "batch16_per_s": 4032.52,
+  "peak_mem_mb_batch1": 709.09,
+  "peak_mem_mb_batch16": 911.7
+ },
+ "price_usd_per_1m": {
+  "input": 1.25,
+  "output": 10.0,
+  "checked": "2026-10-29"
+ }
+}

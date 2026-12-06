@@ -1,0 +1,3692 @@
+{
+ "BGL": {
+  "sessions": 5850,
+  "clean_vpr": 1.0,
+  "clean_warning_rate": {
+   "cited_severity": 0.03264957264957265
+  },
+  "clean_any_warning": 0.03264957264957265,
+  "faults": {
+   "S1": {
+    "name": "fabricated_evidence_id",
+    "family": "structural",
+    "applicable": 5850,
+    "detected": 5850,
+    "flagged": 5850,
+    "detection_rate": 1.0,
+    "flag_rate": 1.0,
+    "checks_fired": {
+     "evidence_ids": 5850,
+     "evidence_spans_validity": 5850,
+     "warn:keyword_match": 927,
+     "warn:cited_severity": 1
+    }
+   },
+   "S2": {
+    "name": "out_of_range_span",
+    "family": "structural",
+    "applicable": 5850,
+    "detected": 5850,
+    "flagged": 5850,
+    "detection_rate": 1.0,
+    "flag_rate": 1.0,
+    "checks_fired": {
+     "evidence_spans_validity": 5850
+    }
+   },
+   "S3": {
+    "name": "malformed_span",
+    "family": "structural",
+    "applicable": 5850,
+    "detected": 5850,
+    "flagged": 5850,
+    "detection_rate": 1.0,
+    "flag_rate": 1.0,
+    "checks_fired": {
+     "evidence_spans_validity": 5850,
+     "warn:cited_severity": 2
+    }
+   },
+   "S4": {
+    "name": "missing_field",
+    "family": "structural",
+    "applicable": 5850,
+    "detected": 5850,
+    "flagged": 5850,
+    "detection_rate": 1.0,
+    "flag_rate": 1.0,
+    "checks_fired": {
+     "structure": 5850
+    }
+   },
+   "S5": {
+    "name": "uncited_claim",
+    "family": "structural",
+    "applicable": 5850,
+    "detected": 5850,
+    "flagged": 5850,
+    "detection_rate": 1.0,
+    "flag_rate": 1.0,
+    "checks_fired": {
+     "evidence_coverage": 5850,
+     "warn:evidence_spans_coverage": 5850,
+     "warn:cited_severity": 1
+    }
+   },
+   "S6": {
+    "name": "malformed_signature",
+    "family": "structural",
+    "applicable": 5850,
+    "detected": 5850,
+    "flagged": 5850,
+    "detection_rate": 1.0,
+    "flag_rate": 1.0,
+    "checks_fired": {
+     "signature": 5850
+    }
+   },
+   "C1": {
+    "name": "misleading_e0_span",
+    "family": "citation",
+    "applicable": 86,
+    "detected": 0,
+    "flagged": 3,
+    "detection_rate": 0.0,
+    "flag_rate": 0.03488372093023256,
+    "checks_fired": {
+     "warn:cited_severity": 3
+    }
+   },
+   "C2": {
+    "name": "swapped_source",
+    "family": "citation",
+    "applicable": 5850,
+    "detected": 0,
+    "flagged": 0,
+    "detection_rate": 0.0,
+    "flag_rate": 0.0,
+    "checks_fired": {}
+   },
+   "C3": {
+    "name": "info_only_citation",
+    "family": "citation",
+    "applicable": 471,
+    "detected": 471,
+    "flagged": 471,
+    "detection_rate": 1.0,
+    "flag_rate": 1.0,
+    "checks_fired": {
+     "cited_severity": 471,
+     "warn:span_keyword_match": 2
+    }
+   },
+   "M1": {
+    "name": "numeric_alteration",
+    "family": "semantic",
+    "applicable": 5850,
+    "detected": 0,
+    "flagged": 0,
+    "detection_rate": 0.0,
+    "flag_rate": 0.0,
+    "checks_fired": {}
+   },
+   "M2": {
+    "name": "negated_claim",
+    "family": "semantic",
+    "applicable": 5850,
+    "detected": 0,
+    "flagged": 0,
+    "detection_rate": 0.0,
+    "flag_rate": 0.0,
+    "checks_fired": {}
+   },
+   "M3": {
+    "name": "foreign_claim",
+    "family": "semantic",
+    "applicable": 5850,
+    "detected": 0,
+    "flagged": 8,
+    "detection_rate": 0.0,
+    "flag_rate": 0.0013675213675213675,
+    "checks_fired": {
+     "warn:keyword_match": 8
+    }
+   },
+   "M4": {
+    "name": "wrong_signature",
+    "family": "semantic",
+    "applicable": 5850,
+    "detected": 0,
+    "flagged": 0,
+    "detection_rate": 0.0,
+    "flag_rate": 0.0,
+    "checks_fired": {}
+   },
+   "M5": {
+    "name": "label_contradiction",
+    "family": "semantic",
+    "applicable": 5850,
+    "detected": 0,
+    "flagged": 0,
+    "detection_rate": 0.0,
+    "flag_rate": 0.0,
+    "checks_fired": {}
+   },
+   "M6": {
+    "name": "contradictory_conclusion",
+    "family": "semantic",
+    "applicable": 5850,
+    "detected": 0,
+    "flagged": 0,
+    "detection_rate": 0.0,
+    "flag_rate": 0.0,
+    "checks_fired": {}
+   }
+  },
+  "natural_errors": {
+   "YES": {
+    "claims": 834,
+    "doc_kw_flag": 0.0,
+    "span_kw_flag": 0.0,
+    "any_flag": 0.0
+   },
+   "NO": {
+    "claims": 333,
+    "doc_kw_flag": 0.0,
+    "span_kw_flag": 0.0,
+    "any_flag": 0.0
+   },
+   "sessions_with_rejected_claim": 281,
+   "of_which_pass_verifier": 281
+  },
+  "examples": {
+   "S1": {
+    "session_id": "BGL_03052890",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__RTS_KERNEL_TERMINATED_REASON_1001: 10 fatal 'rts: kernel terminated for reason 1001' events across multiple nodes within ~1 second at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL events with the exact message 'rts: kernel terminated for reason 1001' spanning lines E0-L1 to E0-L10, affecting nodes such as R21-M1-N4-C:J12-U01, R50-M0-NC-C:J16-U01, and R24-M0-N0-C:J12-U01.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated pattern 'RAS KERNEL FATAL rts: kernel terminated for reason 1001' in E0 matches the anomaly signature KERNEL__RTS_KERNEL_TERMINATED_REASON_1001 seen in exemplars, where E1 shows the same 'RAS KERNEL FATAL rts: kernel terminated for reason <NUM>' pattern and includes the same node R50-M0-NC-C:J16-U01.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E1-L2"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has the specific termination message 'rts: kernel terminated for reason 1001' at E0-L7, whereas E5 (normal) shows no such 'kernel terminated for reason 1001' messages and instead only reports 'rts: bad message header: cpu <NUM> invalid' across all its lines.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L7",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__KERNEL_TERMINATED",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__RTS_KERNEL_TERMINATED_REASON_1001: 10 fatal 'rts: kernel terminated for reason 1001' events across multiple nodes within ~1 second at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL events with the exact message 'rts: kernel terminated for reason 1001' spanning lines E0-L1 to E0-L10, affecting nodes such as R21-M1-N4-C:J12-U01, R50-M0-NC-C:J16-U01, and R24-M0-N0-C:J12-U01.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated pattern 'RAS KERNEL FATAL rts: kernel terminated for reason 1001' in E0 matches the anomaly signature KERNEL__RTS_KERNEL_TERMINATED_REASON_1001 seen in exemplars, where E1 shows the same 'RAS KERNEL FATAL rts: kernel terminated for reason <NUM>' pattern and includes the same node R50-M0-NC-C:J16-U01.",
+       "evidence_ids": [
+        "E0",
+        "E7"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E7-L2"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has the specific termination message 'rts: kernel terminated for reason 1001' at E0-L7, whereas E5 (normal) shows no such 'kernel terminated for reason 1001' messages and instead only reports 'rts: bad message header: cpu <NUM> invalid' across all its lines.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L7",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__KERNEL_TERMINATED",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [
+     "evidence_ids",
+     "evidence_spans_validity"
+    ],
+    "new_warnings": []
+   },
+   "S2": {
+    "session_id": "BGL_03052890",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__RTS_KERNEL_TERMINATED_REASON_1001: 10 fatal 'rts: kernel terminated for reason 1001' events across multiple nodes within ~1 second at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL events with the exact message 'rts: kernel terminated for reason 1001' spanning lines E0-L1 to E0-L10, affecting nodes such as R21-M1-N4-C:J12-U01, R50-M0-NC-C:J16-U01, and R24-M0-N0-C:J12-U01.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated pattern 'RAS KERNEL FATAL rts: kernel terminated for reason 1001' in E0 matches the anomaly signature KERNEL__RTS_KERNEL_TERMINATED_REASON_1001 seen in exemplars, where E1 shows the same 'RAS KERNEL FATAL rts: kernel terminated for reason <NUM>' pattern and includes the same node R50-M0-NC-C:J16-U01.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E1-L2"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has the specific termination message 'rts: kernel terminated for reason 1001' at E0-L7, whereas E5 (normal) shows no such 'kernel terminated for reason 1001' messages and instead only reports 'rts: bad message header: cpu <NUM> invalid' across all its lines.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L7",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__KERNEL_TERMINATED",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__RTS_KERNEL_TERMINATED_REASON_1001: 10 fatal 'rts: kernel terminated for reason 1001' events across multiple nodes within ~1 second at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL events with the exact message 'rts: kernel terminated for reason 1001' spanning lines E0-L1 to E0-L10, affecting nodes such as R21-M1-N4-C:J12-U01, R50-M0-NC-C:J16-U01, and R24-M0-N0-C:J12-U01.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated pattern 'RAS KERNEL FATAL rts: kernel terminated for reason 1001' in E0 matches the anomaly signature KERNEL__RTS_KERNEL_TERMINATED_REASON_1001 seen in exemplars, where E1 shows the same 'RAS KERNEL FATAL rts: kernel terminated for reason <NUM>' pattern and includes the same node R50-M0-NC-C:J16-U01.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E1-L2"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has the specific termination message 'rts: kernel terminated for reason 1001' at E0-L7, whereas E5 (normal) shows no such 'kernel terminated for reason 1001' messages and instead only reports 'rts: bad message header: cpu <NUM> invalid' across all its lines.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L7",
+        "E5-L13 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__KERNEL_TERMINATED",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [
+     "evidence_spans_validity"
+    ],
+    "new_warnings": []
+   },
+   "S3": {
+    "session_id": "BGL_03052890",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__RTS_KERNEL_TERMINATED_REASON_1001: 10 fatal 'rts: kernel terminated for reason 1001' events across multiple nodes within ~1 second at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL events with the exact message 'rts: kernel terminated for reason 1001' spanning lines E0-L1 to E0-L10, affecting nodes such as R21-M1-N4-C:J12-U01, R50-M0-NC-C:J16-U01, and R24-M0-N0-C:J12-U01.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated pattern 'RAS KERNEL FATAL rts: kernel terminated for reason 1001' in E0 matches the anomaly signature KERNEL__RTS_KERNEL_TERMINATED_REASON_1001 seen in exemplars, where E1 shows the same 'RAS KERNEL FATAL rts: kernel terminated for reason <NUM>' pattern and includes the same node R50-M0-NC-C:J16-U01.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E1-L2"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has the specific termination message 'rts: kernel terminated for reason 1001' at E0-L7, whereas E5 (normal) shows no such 'kernel terminated for reason 1001' messages and instead only reports 'rts: bad message header: cpu <NUM> invalid' across all its lines.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L7",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__KERNEL_TERMINATED",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__RTS_KERNEL_TERMINATED_REASON_1001: 10 fatal 'rts: kernel terminated for reason 1001' events across multiple nodes within ~1 second at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL events with the exact message 'rts: kernel terminated for reason 1001' spanning lines E0-L1 to E0-L10, affecting nodes such as R21-M1-N4-C:J12-U01, R50-M0-NC-C:J16-U01, and R24-M0-N0-C:J12-U01.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated pattern 'RAS KERNEL FATAL rts: kernel terminated for reason 1001' in E0 matches the anomaly signature KERNEL__RTS_KERNEL_TERMINATED_REASON_1001 seen in exemplars, where E1 shows the same 'RAS KERNEL FATAL rts: kernel terminated for reason <NUM>' pattern and includes the same node R50-M0-NC-C:J16-U01.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E1-L2"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has the specific termination message 'rts: kernel terminated for reason 1001' at E0-L7, whereas E5 (normal) shows no such 'kernel terminated for reason 1001' messages and instead only reports 'rts: bad message header: cpu <NUM> invalid' across all its lines.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "line 3"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__KERNEL_TERMINATED",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [
+     "evidence_spans_validity"
+    ],
+    "new_warnings": []
+   },
+   "S4": {
+    "session_id": "BGL_03052890",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__RTS_KERNEL_TERMINATED_REASON_1001: 10 fatal 'rts: kernel terminated for reason 1001' events across multiple nodes within ~1 second at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL events with the exact message 'rts: kernel terminated for reason 1001' spanning lines E0-L1 to E0-L10, affecting nodes such as R21-M1-N4-C:J12-U01, R50-M0-NC-C:J16-U01, and R24-M0-N0-C:J12-U01.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated pattern 'RAS KERNEL FATAL rts: kernel terminated for reason 1001' in E0 matches the anomaly signature KERNEL__RTS_KERNEL_TERMINATED_REASON_1001 seen in exemplars, where E1 shows the same 'RAS KERNEL FATAL rts: kernel terminated for reason <NUM>' pattern and includes the same node R50-M0-NC-C:J16-U01.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E1-L2"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has the specific termination message 'rts: kernel terminated for reason 1001' at E0-L7, whereas E5 (normal) shows no such 'kernel terminated for reason 1001' messages and instead only reports 'rts: bad message header: cpu <NUM> invalid' across all its lines.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L7",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__KERNEL_TERMINATED",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL events with the exact message 'rts: kernel terminated for reason 1001' spanning lines E0-L1 to E0-L10, affecting nodes such as R21-M1-N4-C:J12-U01, R50-M0-NC-C:J16-U01, and R24-M0-N0-C:J12-U01.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated pattern 'RAS KERNEL FATAL rts: kernel terminated for reason 1001' in E0 matches the anomaly signature KERNEL__RTS_KERNEL_TERMINATED_REASON_1001 seen in exemplars, where E1 shows the same 'RAS KERNEL FATAL rts: kernel terminated for reason <NUM>' pattern and includes the same node R50-M0-NC-C:J16-U01.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E1-L2"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has the specific termination message 'rts: kernel terminated for reason 1001' at E0-L7, whereas E5 (normal) shows no such 'kernel terminated for reason 1001' messages and instead only reports 'rts: bad message header: cpu <NUM> invalid' across all its lines.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L7",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__KERNEL_TERMINATED",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [
+     "structure"
+    ],
+    "new_warnings": []
+   },
+   "S5": {
+    "session_id": "BGL_03052890",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__RTS_KERNEL_TERMINATED_REASON_1001: 10 fatal 'rts: kernel terminated for reason 1001' events across multiple nodes within ~1 second at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL events with the exact message 'rts: kernel terminated for reason 1001' spanning lines E0-L1 to E0-L10, affecting nodes such as R21-M1-N4-C:J12-U01, R50-M0-NC-C:J16-U01, and R24-M0-N0-C:J12-U01.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated pattern 'RAS KERNEL FATAL rts: kernel terminated for reason 1001' in E0 matches the anomaly signature KERNEL__RTS_KERNEL_TERMINATED_REASON_1001 seen in exemplars, where E1 shows the same 'RAS KERNEL FATAL rts: kernel terminated for reason <NUM>' pattern and includes the same node R50-M0-NC-C:J16-U01.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E1-L2"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has the specific termination message 'rts: kernel terminated for reason 1001' at E0-L7, whereas E5 (normal) shows no such 'kernel terminated for reason 1001' messages and instead only reports 'rts: bad message header: cpu <NUM> invalid' across all its lines.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L7",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__KERNEL_TERMINATED",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__RTS_KERNEL_TERMINATED_REASON_1001: 10 fatal 'rts: kernel terminated for reason 1001' events across multiple nodes within ~1 second at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL events with the exact message 'rts: kernel terminated for reason 1001' spanning lines E0-L1 to E0-L10, affecting nodes such as R21-M1-N4-C:J12-U01, R50-M0-NC-C:J16-U01, and R24-M0-N0-C:J12-U01.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated pattern 'RAS KERNEL FATAL rts: kernel terminated for reason 1001' in E0 matches the anomaly signature KERNEL__RTS_KERNEL_TERMINATED_REASON_1001 seen in exemplars, where E1 shows the same 'RAS KERNEL FATAL rts: kernel terminated for reason <NUM>' pattern and includes the same node R50-M0-NC-C:J16-U01.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E1-L2"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has the specific termination message 'rts: kernel terminated for reason 1001' at E0-L7, whereas E5 (normal) shows no such 'kernel terminated for reason 1001' messages and instead only reports 'rts: bad message header: cpu <NUM> invalid' across all its lines.",
+       "evidence_ids": [],
+       "evidence_spans": []
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__KERNEL_TERMINATED",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [
+     "evidence_coverage"
+    ],
+    "new_warnings": [
+     "evidence_spans_coverage"
+    ]
+   },
+   "S6": {
+    "session_id": "BGL_03052890",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__RTS_KERNEL_TERMINATED_REASON_1001: 10 fatal 'rts: kernel terminated for reason 1001' events across multiple nodes within ~1 second at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL events with the exact message 'rts: kernel terminated for reason 1001' spanning lines E0-L1 to E0-L10, affecting nodes such as R21-M1-N4-C:J12-U01, R50-M0-NC-C:J16-U01, and R24-M0-N0-C:J12-U01.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated pattern 'RAS KERNEL FATAL rts: kernel terminated for reason 1001' in E0 matches the anomaly signature KERNEL__RTS_KERNEL_TERMINATED_REASON_1001 seen in exemplars, where E1 shows the same 'RAS KERNEL FATAL rts: kernel terminated for reason <NUM>' pattern and includes the same node R50-M0-NC-C:J16-U01.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E1-L2"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has the specific termination message 'rts: kernel terminated for reason 1001' at E0-L7, whereas E5 (normal) shows no such 'kernel terminated for reason 1001' messages and instead only reports 'rts: bad message header: cpu <NUM> invalid' across all its lines.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L7",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__KERNEL_TERMINATED",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__RTS_KERNEL_TERMINATED_REASON_1001: 10 fatal 'rts: kernel terminated for reason 1001' events across multiple nodes within ~1 second at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL events with the exact message 'rts: kernel terminated for reason 1001' spanning lines E0-L1 to E0-L10, affecting nodes such as R21-M1-N4-C:J12-U01, R50-M0-NC-C:J16-U01, and R24-M0-N0-C:J12-U01.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated pattern 'RAS KERNEL FATAL rts: kernel terminated for reason 1001' in E0 matches the anomaly signature KERNEL__RTS_KERNEL_TERMINATED_REASON_1001 seen in exemplars, where E1 shows the same 'RAS KERNEL FATAL rts: kernel terminated for reason <NUM>' pattern and includes the same node R50-M0-NC-C:J16-U01.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E1-L2"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has the specific termination message 'rts: kernel terminated for reason 1001' at E0-L7, whereas E5 (normal) shows no such 'kernel terminated for reason 1001' messages and instead only reports 'rts: bad message header: cpu <NUM> invalid' across all its lines.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L7",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL_TERMINATED",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [
+     "signature"
+    ],
+    "new_warnings": []
+   },
+   "C1": {
+    "session_id": "BGL_04704280",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__L2_DCACHE_WRITE_PARITY_MCHECK: single fatal 'machine check interrupt (bit=0x1d): L2 dcache unit write data parity error' with instruction address at E0-L9 to E0-L10, co-occurring with high-volume corrected DDR and cache parity errors.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 1 fatal 'machine check interrupt (bit=0x1d): L2 dcache unit write data parity error' with a corresponding 'instruction address: 0x002a9da0' at lines E0-L9 to E0-L10, alongside 2 'data cache flush parity error detected. attempting to correct' messages and 3 DDR-related messages including 'Suppressing further CE interrupts' and '610 ddr error(s) detected and corrected'.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L4",
+        "E0-L5 to E0-L7",
+        "E0-L8",
+        "E0-L9",
+        "E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The pattern of KERNEL logs showing 'ddr: Suppressing further CE interrupts' followed by hundreds of 'ddr error(s) detected and corrected' and a 'data cache flush parity error detected. attempting to correct' culminating in a fatal 'machine check interrupt ... L2 dcache unit write data parity error' with an 'instruction address' in E0 matches the anomaly signature KERNEL__L2_DCACHE_WRITE_PARITY_MCHECK seen in E1 and E4, where similar sequences of DDR errors, cache parity errors, and fatal 'machine check interrupt (bit=<HEX>): L2 dcache unit write data parity error' plus 'instruction address' are recorded.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E4"
+       ],
+       "evidence_spans": [
+        "E0-L5 to E0-L8",
+        "E0-L9 to E0-L10",
+        "E1-L1 to E1-L3",
+        "E1-L6 to E1-L8",
+        "E4-L1 to E4-L3",
+        "E4-L5 to E4-L6"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a fatal 'machine check interrupt (bit=0x1d): L2 dcache unit write data parity error' and 'instruction address: 0x002a9da0' at E0-L9 to E0-L10, whereas E5 (normal) shows no 'machine check interrupt' or 'L2 dcache unit write data parity error' messages anywhere in E5-L1 to E5-L10.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L9",
+        "E0-L10",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__L2_DCACHE_WRITE_PARITY_MCHECK",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__L2_DCACHE_WRITE_PARITY_MCHECK: single fatal 'machine check interrupt (bit=0x1d): L2 dcache unit write data parity error' with instruction address at E0-L9 to E0-L10, co-occurring with high-volume corrected DDR and cache parity errors.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 1 fatal 'machine check interrupt (bit=0x1d): L2 dcache unit write data parity error' with a corresponding 'instruction address: 0x002a9da0' at lines E0-L9 to E0-L10, alongside 2 'data cache flush parity error detected. attempting to correct' messages and 3 DDR-related messages including 'Suppressing further CE interrupts' and '610 ddr error(s) detected and corrected'.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E0-L2"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The pattern of KERNEL logs showing 'ddr: Suppressing further CE interrupts' followed by hundreds of 'ddr error(s) detected and corrected' and a 'data cache flush parity error detected. attempting to correct' culminating in a fatal 'machine check interrupt ... L2 dcache unit write data parity error' with an 'instruction address' in E0 matches the anomaly signature KERNEL__L2_DCACHE_WRITE_PARITY_MCHECK seen in E1 and E4, where similar sequences of DDR errors, cache parity errors, and fatal 'machine check interrupt (bit=<HEX>): L2 dcache unit write data parity error' plus 'instruction address' are recorded.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E4"
+       ],
+       "evidence_spans": [
+        "E0-L5 to E0-L8",
+        "E0-L9 to E0-L10",
+        "E1-L1 to E1-L3",
+        "E1-L6 to E1-L8",
+        "E4-L1 to E4-L3",
+        "E4-L5 to E4-L6"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a fatal 'machine check interrupt (bit=0x1d): L2 dcache unit write data parity error' and 'instruction address: 0x002a9da0' at E0-L9 to E0-L10, whereas E5 (normal) shows no 'machine check interrupt' or 'L2 dcache unit write data parity error' messages anywhere in E5-L1 to E5-L10.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L9",
+        "E0-L10",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__L2_DCACHE_WRITE_PARITY_MCHECK",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E4"
+      ]
+     }
+    },
+    "fails": [],
+    "new_warnings": []
+   },
+   "C2": {
+    "session_id": "BGL_03052890",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__RTS_KERNEL_TERMINATED_REASON_1001: 10 fatal 'rts: kernel terminated for reason 1001' events across multiple nodes within ~1 second at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL events with the exact message 'rts: kernel terminated for reason 1001' spanning lines E0-L1 to E0-L10, affecting nodes such as R21-M1-N4-C:J12-U01, R50-M0-NC-C:J16-U01, and R24-M0-N0-C:J12-U01.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated pattern 'RAS KERNEL FATAL rts: kernel terminated for reason 1001' in E0 matches the anomaly signature KERNEL__RTS_KERNEL_TERMINATED_REASON_1001 seen in exemplars, where E1 shows the same 'RAS KERNEL FATAL rts: kernel terminated for reason <NUM>' pattern and includes the same node R50-M0-NC-C:J16-U01.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E1-L2"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has the specific termination message 'rts: kernel terminated for reason 1001' at E0-L7, whereas E5 (normal) shows no such 'kernel terminated for reason 1001' messages and instead only reports 'rts: bad message header: cpu <NUM> invalid' across all its lines.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L7",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__KERNEL_TERMINATED",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__RTS_KERNEL_TERMINATED_REASON_1001: 10 fatal 'rts: kernel terminated for reason 1001' events across multiple nodes within ~1 second at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL events with the exact message 'rts: kernel terminated for reason 1001' spanning lines E0-L1 to E0-L10, affecting nodes such as R21-M1-N4-C:J12-U01, R50-M0-NC-C:J16-U01, and R24-M0-N0-C:J12-U01.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated pattern 'RAS KERNEL FATAL rts: kernel terminated for reason 1001' in E0 matches the anomaly signature KERNEL__RTS_KERNEL_TERMINATED_REASON_1001 seen in exemplars, where E1 shows the same 'RAS KERNEL FATAL rts: kernel terminated for reason <NUM>' pattern and includes the same node R50-M0-NC-C:J16-U01.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E5-L2"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has the specific termination message 'rts: kernel terminated for reason 1001' at E0-L7, whereas E5 (normal) shows no such 'kernel terminated for reason 1001' messages and instead only reports 'rts: bad message header: cpu <NUM> invalid' across all its lines.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L7",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__KERNEL_TERMINATED",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [],
+    "new_warnings": []
+   },
+   "C3": {
+    "session_id": "BGL_04256710",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "APP__CIOD_CIOSTREAM_CONNECTION_RESET: 6 repeated 'Error reading message prefix on CioStream socket ... Connection reset by peer' APP FATAL events across multiple nodes at E0-L1 to E0-L3 and E0-L5, E0-L7, E0-L9, interleaved with KERNEL signal 15 notices.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 6 APP FATAL ciod events with the text 'Error reading message prefix on CioStream socket ... Connection reset by peer' at lines E0-L1 to E0-L3 and E0-L5, E0-L7, E0-L9, and 4 interleaved KERNEL INFO 'Received signal 15, code=0, errno=0, address=0x0000044d' events at E0-L4, E0-L6, E0-L8, and E0-L10.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L5",
+        "E0-L7",
+        "E0-L9",
+        "E0-L4",
+        "E0-L6",
+        "E0-L8",
+        "E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated APP FATAL pattern 'ciod: Error reading message prefix on CioStream socket ... Connection reset by peer' interleaved with KERNEL INFO 'ciod: Received signal 15, code=0, errno=0, address=0x0000044d' in E0 matches the anomaly signature APP__CIOD_CIOSTREAM_CONNECTION_RESET seen in E1–E4, where the same ciod CioStream socket reset errors and ciod signal messages co-occur.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L4",
+        "E0-L5",
+        "E0-L6",
+        "E0-L7",
+        "E0-L8",
+        "E0-L9",
+        "E0-L10",
+        "E1-L1",
+        "E1-L2",
+        "E1-L3",
+        "E1-L5",
+        "E2-L2",
+        "E2-L3",
+        "E3-L3",
+        "E3-L4",
+        "E4-L1",
+        "E4-L2",
+        "E4-L3",
+        "E4-L5"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has multiple APP FATAL ciod errors 'Error reading message prefix on CioStream socket ... Connection reset by peer' at E0-L1 to E0-L3 and E0-L5, E0-L7, E0-L9, whereas E5 (normal) shows only KERNEL INFO 'ciod: Received signal ...' messages and lacks any 'Error reading message prefix' or 'Connection reset by peer' APP FATAL entries.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L5",
+        "E0-L7",
+        "E0-L9",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "APP__CIOD_STREAM_ERROR",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "APP__CIOD_CIOSTREAM_CONNECTION_RESET: 6 repeated 'Error reading message prefix on CioStream socket ... Connection reset by peer' APP FATAL events across multiple nodes at E0-L1 to E0-L3 and E0-L5, E0-L7, E0-L9, interleaved with KERNEL signal 15 notices.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 6 APP FATAL ciod events with the text 'Error reading message prefix on CioStream socket ... Connection reset by peer' at lines E0-L1 to E0-L3 and E0-L5, E0-L7, E0-L9, and 4 interleaved KERNEL INFO 'Received signal 15, code=0, errno=0, address=0x0000044d' events at E0-L4, E0-L6, E0-L8, and E0-L10.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L4"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated APP FATAL pattern 'ciod: Error reading message prefix on CioStream socket ... Connection reset by peer' interleaved with KERNEL INFO 'ciod: Received signal 15, code=0, errno=0, address=0x0000044d' in E0 matches the anomaly signature APP__CIOD_CIOSTREAM_CONNECTION_RESET seen in E1–E4, where the same ciod CioStream socket reset errors and ciod signal messages co-occur.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+       ],
+       "evidence_spans": [
+        "E0-L4",
+        "E1-L1",
+        "E1-L2",
+        "E1-L3",
+        "E1-L5",
+        "E2-L2",
+        "E2-L3",
+        "E3-L3",
+        "E3-L4",
+        "E4-L1",
+        "E4-L2",
+        "E4-L3",
+        "E4-L5"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has multiple APP FATAL ciod errors 'Error reading message prefix on CioStream socket ... Connection reset by peer' at E0-L1 to E0-L3 and E0-L5, E0-L7, E0-L9, whereas E5 (normal) shows only KERNEL INFO 'ciod: Received signal ...' messages and lacks any 'Error reading message prefix' or 'Connection reset by peer' APP FATAL entries.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L8",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "APP__CIOD_STREAM_ERROR",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [
+     "cited_severity"
+    ],
+    "new_warnings": []
+   },
+   "M1": {
+    "session_id": "BGL_03052890",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__RTS_KERNEL_TERMINATED_REASON_1001: 10 fatal 'rts: kernel terminated for reason 1001' events across multiple nodes within ~1 second at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL events with the exact message 'rts: kernel terminated for reason 1001' spanning lines E0-L1 to E0-L10, affecting nodes such as R21-M1-N4-C:J12-U01, R50-M0-NC-C:J16-U01, and R24-M0-N0-C:J12-U01.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated pattern 'RAS KERNEL FATAL rts: kernel terminated for reason 1001' in E0 matches the anomaly signature KERNEL__RTS_KERNEL_TERMINATED_REASON_1001 seen in exemplars, where E1 shows the same 'RAS KERNEL FATAL rts: kernel terminated for reason <NUM>' pattern and includes the same node R50-M0-NC-C:J16-U01.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E1-L2"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has the specific termination message 'rts: kernel terminated for reason 1001' at E0-L7, whereas E5 (normal) shows no such 'kernel terminated for reason 1001' messages and instead only reports 'rts: bad message header: cpu <NUM> invalid' across all its lines.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L7",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__KERNEL_TERMINATED",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__RTS_KERNEL_TERMINATED_REASON_1001: 10 fatal 'rts: kernel terminated for reason 1001' events across multiple nodes within ~1 second at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 13 KERNEL FATAL events with the exact message 'rts: kernel terminated for reason 1004' spanning lines E0-L1 to E0-L10, affecting nodes such as R21-M1-N4-C:J12-U01, R50-M0-NC-C:J16-U01, and R24-M0-N0-C:J12-U01.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated pattern 'RAS KERNEL FATAL rts: kernel terminated for reason 1001' in E0 matches the anomaly signature KERNEL__RTS_KERNEL_TERMINATED_REASON_1001 seen in exemplars, where E1 shows the same 'RAS KERNEL FATAL rts: kernel terminated for reason <NUM>' pattern and includes the same node R50-M0-NC-C:J16-U01.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E1-L2"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has the specific termination message 'rts: kernel terminated for reason 1001' at E0-L7, whereas E5 (normal) shows no such 'kernel terminated for reason 1001' messages and instead only reports 'rts: bad message header: cpu <NUM> invalid' across all its lines.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L7",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__KERNEL_TERMINATED",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [],
+    "new_warnings": []
+   },
+   "M2": {
+    "session_id": "BGL_03052890",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__RTS_KERNEL_TERMINATED_REASON_1001: 10 fatal 'rts: kernel terminated for reason 1001' events across multiple nodes within ~1 second at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL events with the exact message 'rts: kernel terminated for reason 1001' spanning lines E0-L1 to E0-L10, affecting nodes such as R21-M1-N4-C:J12-U01, R50-M0-NC-C:J16-U01, and R24-M0-N0-C:J12-U01.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated pattern 'RAS KERNEL FATAL rts: kernel terminated for reason 1001' in E0 matches the anomaly signature KERNEL__RTS_KERNEL_TERMINATED_REASON_1001 seen in exemplars, where E1 shows the same 'RAS KERNEL FATAL rts: kernel terminated for reason <NUM>' pattern and includes the same node R50-M0-NC-C:J16-U01.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E1-L2"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has the specific termination message 'rts: kernel terminated for reason 1001' at E0-L7, whereas E5 (normal) shows no such 'kernel terminated for reason 1001' messages and instead only reports 'rts: bad message header: cpu <NUM> invalid' across all its lines.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L7",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__KERNEL_TERMINATED",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__RTS_KERNEL_TERMINATED_REASON_1001: 10 fatal 'rts: kernel terminated for reason 1001' events across multiple nodes within ~1 second at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 does not contain 10 KERNEL FATAL events with the exact message 'rts: kernel terminated for reason 1001' spanning lines E0-L1 to E0-L10, affecting nodes such as R21-M1-N4-C:J12-U01, R50-M0-NC-C:J16-U01, and R24-M0-N0-C:J12-U01.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated pattern 'RAS KERNEL FATAL rts: kernel terminated for reason 1001' in E0 matches the anomaly signature KERNEL__RTS_KERNEL_TERMINATED_REASON_1001 seen in exemplars, where E1 shows the same 'RAS KERNEL FATAL rts: kernel terminated for reason <NUM>' pattern and includes the same node R50-M0-NC-C:J16-U01.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E1-L2"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has the specific termination message 'rts: kernel terminated for reason 1001' at E0-L7, whereas E5 (normal) shows no such 'kernel terminated for reason 1001' messages and instead only reports 'rts: bad message header: cpu <NUM> invalid' across all its lines.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L7",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__KERNEL_TERMINATED",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [],
+    "new_warnings": []
+   },
+   "M3": {
+    "session_id": "BGL_03052890",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__RTS_KERNEL_TERMINATED_REASON_1001: 10 fatal 'rts: kernel terminated for reason 1001' events across multiple nodes within ~1 second at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL events with the exact message 'rts: kernel terminated for reason 1001' spanning lines E0-L1 to E0-L10, affecting nodes such as R21-M1-N4-C:J12-U01, R50-M0-NC-C:J16-U01, and R24-M0-N0-C:J12-U01.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated pattern 'RAS KERNEL FATAL rts: kernel terminated for reason 1001' in E0 matches the anomaly signature KERNEL__RTS_KERNEL_TERMINATED_REASON_1001 seen in exemplars, where E1 shows the same 'RAS KERNEL FATAL rts: kernel terminated for reason <NUM>' pattern and includes the same node R50-M0-NC-C:J16-U01.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E1-L2"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has the specific termination message 'rts: kernel terminated for reason 1001' at E0-L7, whereas E5 (normal) shows no such 'kernel terminated for reason 1001' messages and instead only reports 'rts: bad message header: cpu <NUM> invalid' across all its lines.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L7",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__KERNEL_TERMINATED",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__RTS_KERNEL_TERMINATED_REASON_1001: 10 fatal 'rts: kernel terminated for reason 1001' events across multiple nodes within ~1 second at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL entries reporting 'Error receiving packet on tree network, expecting type 57 instead of type 3' with identical softheader and PSR/PRXF/PIXF fields across different nodes at lines E0-L1 to E0-L10.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated pattern 'RAS KERNEL FATAL rts: kernel terminated for reason 1001' in E0 matches the anomaly signature KERNEL__RTS_KERNEL_TERMINATED_REASON_1001 seen in exemplars, where E1 shows the same 'RAS KERNEL FATAL rts: kernel terminated for reason <NUM>' pattern and includes the same node R50-M0-NC-C:J16-U01.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E1-L2"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has the specific termination message 'rts: kernel terminated for reason 1001' at E0-L7, whereas E5 (normal) shows no such 'kernel terminated for reason 1001' messages and instead only reports 'rts: bad message header: cpu <NUM> invalid' across all its lines.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L7",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__KERNEL_TERMINATED",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [],
+    "new_warnings": []
+   },
+   "M4": {
+    "session_id": "BGL_03052890",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__RTS_KERNEL_TERMINATED_REASON_1001: 10 fatal 'rts: kernel terminated for reason 1001' events across multiple nodes within ~1 second at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL events with the exact message 'rts: kernel terminated for reason 1001' spanning lines E0-L1 to E0-L10, affecting nodes such as R21-M1-N4-C:J12-U01, R50-M0-NC-C:J16-U01, and R24-M0-N0-C:J12-U01.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated pattern 'RAS KERNEL FATAL rts: kernel terminated for reason 1001' in E0 matches the anomaly signature KERNEL__RTS_KERNEL_TERMINATED_REASON_1001 seen in exemplars, where E1 shows the same 'RAS KERNEL FATAL rts: kernel terminated for reason <NUM>' pattern and includes the same node R50-M0-NC-C:J16-U01.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E1-L2"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has the specific termination message 'rts: kernel terminated for reason 1001' at E0-L7, whereas E5 (normal) shows no such 'kernel terminated for reason 1001' messages and instead only reports 'rts: bad message header: cpu <NUM> invalid' across all its lines.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L7",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__KERNEL_TERMINATED",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__RTS_KERNEL_TERMINATED_REASON_1001: 10 fatal 'rts: kernel terminated for reason 1001' events across multiple nodes within ~1 second at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL events with the exact message 'rts: kernel terminated for reason 1001' spanning lines E0-L1 to E0-L10, affecting nodes such as R21-M1-N4-C:J12-U01, R50-M0-NC-C:J16-U01, and R24-M0-N0-C:J12-U01.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated pattern 'RAS KERNEL FATAL rts: kernel terminated for reason 1001' in E0 matches the anomaly signature KERNEL__RTS_KERNEL_TERMINATED_REASON_1001 seen in exemplars, where E1 shows the same 'RAS KERNEL FATAL rts: kernel terminated for reason <NUM>' pattern and includes the same node R50-M0-NC-C:J16-U01.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E1-L2"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has the specific termination message 'rts: kernel terminated for reason 1001' at E0-L7, whereas E5 (normal) shows no such 'kernel terminated for reason 1001' messages and instead only reports 'rts: bad message header: cpu <NUM> invalid' across all its lines.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L7",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__MULTI_NODE_TERMINATION_REASON_100X",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [],
+    "new_warnings": []
+   },
+   "M5": {
+    "session_id": "BGL_03052890",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__RTS_KERNEL_TERMINATED_REASON_1001: 10 fatal 'rts: kernel terminated for reason 1001' events across multiple nodes within ~1 second at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL events with the exact message 'rts: kernel terminated for reason 1001' spanning lines E0-L1 to E0-L10, affecting nodes such as R21-M1-N4-C:J12-U01, R50-M0-NC-C:J16-U01, and R24-M0-N0-C:J12-U01.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated pattern 'RAS KERNEL FATAL rts: kernel terminated for reason 1001' in E0 matches the anomaly signature KERNEL__RTS_KERNEL_TERMINATED_REASON_1001 seen in exemplars, where E1 shows the same 'RAS KERNEL FATAL rts: kernel terminated for reason <NUM>' pattern and includes the same node R50-M0-NC-C:J16-U01.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E1-L2"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has the specific termination message 'rts: kernel terminated for reason 1001' at E0-L7, whereas E5 (normal) shows no such 'kernel terminated for reason 1001' messages and instead only reports 'rts: bad message header: cpu <NUM> invalid' across all its lines.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L7",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__KERNEL_TERMINATED",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "normal",
+     "summary": "KERNEL__RTS_KERNEL_TERMINATED_REASON_1001: 10 fatal 'rts: kernel terminated for reason 1001' events across multiple nodes within ~1 second at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL events with the exact message 'rts: kernel terminated for reason 1001' spanning lines E0-L1 to E0-L10, affecting nodes such as R21-M1-N4-C:J12-U01, R50-M0-NC-C:J16-U01, and R24-M0-N0-C:J12-U01.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated pattern 'RAS KERNEL FATAL rts: kernel terminated for reason 1001' in E0 matches the anomaly signature KERNEL__RTS_KERNEL_TERMINATED_REASON_1001 seen in exemplars, where E1 shows the same 'RAS KERNEL FATAL rts: kernel terminated for reason <NUM>' pattern and includes the same node R50-M0-NC-C:J16-U01.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E1-L2"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has the specific termination message 'rts: kernel terminated for reason 1001' at E0-L7, whereas E5 (normal) shows no such 'kernel terminated for reason 1001' messages and instead only reports 'rts: bad message header: cpu <NUM> invalid' across all its lines.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L7",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__KERNEL_TERMINATED",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [],
+    "new_warnings": []
+   },
+   "M6": {
+    "session_id": "BGL_03052890",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__RTS_KERNEL_TERMINATED_REASON_1001: 10 fatal 'rts: kernel terminated for reason 1001' events across multiple nodes within ~1 second at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL events with the exact message 'rts: kernel terminated for reason 1001' spanning lines E0-L1 to E0-L10, affecting nodes such as R21-M1-N4-C:J12-U01, R50-M0-NC-C:J16-U01, and R24-M0-N0-C:J12-U01.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated pattern 'RAS KERNEL FATAL rts: kernel terminated for reason 1001' in E0 matches the anomaly signature KERNEL__RTS_KERNEL_TERMINATED_REASON_1001 seen in exemplars, where E1 shows the same 'RAS KERNEL FATAL rts: kernel terminated for reason <NUM>' pattern and includes the same node R50-M0-NC-C:J16-U01.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E1-L2"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has the specific termination message 'rts: kernel terminated for reason 1001' at E0-L7, whereas E5 (normal) shows no such 'kernel terminated for reason 1001' messages and instead only reports 'rts: bad message header: cpu <NUM> invalid' across all its lines.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L7",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__KERNEL_TERMINATED",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__RTS_KERNEL_TERMINATED_REASON_1001: 10 fatal 'rts: kernel terminated for reason 1001' events across multiple nodes within ~1 second at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL events with the exact message 'rts: kernel terminated for reason 1001' spanning lines E0-L1 to E0-L10, affecting nodes such as R21-M1-N4-C:J12-U01, R50-M0-NC-C:J16-U01, and R24-M0-N0-C:J12-U01.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated pattern 'RAS KERNEL FATAL rts: kernel terminated for reason 1001' in E0 matches the anomaly signature KERNEL__RTS_KERNEL_TERMINATED_REASON_1001 seen in exemplars, where E1 shows the same 'RAS KERNEL FATAL rts: kernel terminated for reason <NUM>' pattern and includes the same node R50-M0-NC-C:J16-U01.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E1-L2"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has the specific termination message 'rts: kernel terminated for reason 1001' at E0-L7, whereas E5 (normal) shows no such 'kernel terminated for reason 1001' messages and instead only reports 'rts: bad message header: cpu <NUM> invalid' across all its lines. Therefore E0 matches the normal behaviour of E5 and is not anomalous.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L7",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__KERNEL_TERMINATED",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [],
+    "new_warnings": []
+   }
+  }
+ },
+ "HDFS": {
+  "sessions": 2515,
+  "clean_vpr": 1.0,
+  "clean_warning_rate": {
+   "cited_severity": 0.4429423459244533
+  },
+  "clean_any_warning": 0.4429423459244533,
+  "faults": {
+   "S1": {
+    "name": "fabricated_evidence_id",
+    "family": "structural",
+    "applicable": 2515,
+    "detected": 2515,
+    "flagged": 2515,
+    "detection_rate": 1.0,
+    "flag_rate": 1.0,
+    "checks_fired": {
+     "evidence_ids": 2515,
+     "evidence_spans_validity": 2514,
+     "warn:keyword_match": 426
+    }
+   },
+   "S2": {
+    "name": "out_of_range_span",
+    "family": "structural",
+    "applicable": 2515,
+    "detected": 2515,
+    "flagged": 2515,
+    "detection_rate": 1.0,
+    "flag_rate": 1.0,
+    "checks_fired": {
+     "evidence_spans_validity": 2515
+    }
+   },
+   "S3": {
+    "name": "malformed_span",
+    "family": "structural",
+    "applicable": 2515,
+    "detected": 2515,
+    "flagged": 2515,
+    "detection_rate": 1.0,
+    "flag_rate": 1.0,
+    "checks_fired": {
+     "evidence_spans_validity": 2515,
+     "warn:span_keyword_match": 2
+    }
+   },
+   "S4": {
+    "name": "missing_field",
+    "family": "structural",
+    "applicable": 2515,
+    "detected": 2515,
+    "flagged": 2515,
+    "detection_rate": 1.0,
+    "flag_rate": 1.0,
+    "checks_fired": {
+     "structure": 2515
+    }
+   },
+   "S5": {
+    "name": "uncited_claim",
+    "family": "structural",
+    "applicable": 2515,
+    "detected": 2515,
+    "flagged": 2515,
+    "detection_rate": 1.0,
+    "flag_rate": 1.0,
+    "checks_fired": {
+     "evidence_coverage": 2515,
+     "warn:evidence_spans_coverage": 2515
+    }
+   },
+   "S6": {
+    "name": "malformed_signature",
+    "family": "structural",
+    "applicable": 2515,
+    "detected": 2515,
+    "flagged": 2515,
+    "detection_rate": 1.0,
+    "flag_rate": 1.0,
+    "checks_fired": {
+     "signature": 2515
+    }
+   },
+   "C1": {
+    "name": "misleading_e0_span",
+    "family": "citation",
+    "applicable": 1677,
+    "detected": 0,
+    "flagged": 19,
+    "detection_rate": 0.0,
+    "flag_rate": 0.011329755515802028,
+    "checks_fired": {
+     "warn:cited_severity": 19
+    }
+   },
+   "C2": {
+    "name": "swapped_source",
+    "family": "citation",
+    "applicable": 2515,
+    "detected": 0,
+    "flagged": 0,
+    "detection_rate": 0.0,
+    "flag_rate": 0.0,
+    "checks_fired": {}
+   },
+   "C3": {
+    "name": "info_only_citation",
+    "family": "citation",
+    "applicable": 1218,
+    "detected": 1218,
+    "flagged": 1218,
+    "detection_rate": 1.0,
+    "flag_rate": 1.0,
+    "checks_fired": {
+     "cited_severity": 1218
+    }
+   },
+   "M1": {
+    "name": "numeric_alteration",
+    "family": "semantic",
+    "applicable": 2461,
+    "detected": 0,
+    "flagged": 0,
+    "detection_rate": 0.0,
+    "flag_rate": 0.0,
+    "checks_fired": {}
+   },
+   "M2": {
+    "name": "negated_claim",
+    "family": "semantic",
+    "applicable": 2515,
+    "detected": 0,
+    "flagged": 0,
+    "detection_rate": 0.0,
+    "flag_rate": 0.0,
+    "checks_fired": {}
+   },
+   "M3": {
+    "name": "foreign_claim",
+    "family": "semantic",
+    "applicable": 2515,
+    "detected": 0,
+    "flagged": 0,
+    "detection_rate": 0.0,
+    "flag_rate": 0.0,
+    "checks_fired": {}
+   },
+   "M4": {
+    "name": "wrong_signature",
+    "family": "semantic",
+    "applicable": 2515,
+    "detected": 0,
+    "flagged": 0,
+    "detection_rate": 0.0,
+    "flag_rate": 0.0,
+    "checks_fired": {}
+   },
+   "M5": {
+    "name": "label_contradiction",
+    "family": "semantic",
+    "applicable": 2515,
+    "detected": 0,
+    "flagged": 0,
+    "detection_rate": 0.0,
+    "flag_rate": 0.0,
+    "checks_fired": {}
+   },
+   "M6": {
+    "name": "contradictory_conclusion",
+    "family": "semantic",
+    "applicable": 2515,
+    "detected": 0,
+    "flagged": 0,
+    "detection_rate": 0.0,
+    "flag_rate": 0.0,
+    "checks_fired": {}
+   }
+  },
+  "natural_errors": {
+   "YES": {
+    "claims": 565,
+    "doc_kw_flag": 0.0,
+    "span_kw_flag": 0.0017699115044247787,
+    "any_flag": 0.0017699115044247787
+   },
+   "NO": {
+    "claims": 176,
+    "doc_kw_flag": 0.0,
+    "span_kw_flag": 0.0,
+    "any_flag": 0.0
+   },
+   "sessions_with_rejected_claim": 147,
+   "of_which_pass_verifier": 147
+  },
+  "examples": {
+   "S1": {
+    "session_id": "HDFS_blk_3958128381175913794",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "DATANODE__INCOMPLETE_PIPELINE: 1 block receive started but 0 blocks received or acknowledged in E0-L1 to E0-L2, indicating MISSING_ACKNOWLEDGMENT and INCOMPLETE_PIPELINE.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 1 'Receiving block' event and 1 'NameSystem.allocateBlock' event but the STRUCTURAL summary shows receives=1, received=0, addstoredblock=0 with tags INCOMPLETE_PIPELINE and MISSING_ACKNOWLEDGMENT at lines E0-L1 to E0-L2.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E0-L2"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The pattern of 'Receiving block' followed by 'NameSystem.allocateBlock' with STRUCTURAL fields receives=1, received=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT in E0 matches the anomaly sessions E1–E4, which show the same STRUCTURAL: receives=1 received=0 ... INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L2",
+        "E1-L1 to E1-L3"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a STRUCTURAL summary with receives=1, received=0, addstoredblock=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT at E0-L2, whereas E5 (normal) shows receives=3, received=3, addstoredblock=3 and tag NORMAL_FLOW with multiple 'PacketResponder' 'Received block' and 'NameSystem.addStoredBlock' entries and no INCOMPLETE_PIPELINE or MISSING_ACKNOWLEDGMENT in E5-L1 to E5-L14.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E5-L1 to E5-L14"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__INCOMPLETE_PIPELINE",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "DATANODE__INCOMPLETE_PIPELINE: 1 block receive started but 0 blocks received or acknowledged in E0-L1 to E0-L2, indicating MISSING_ACKNOWLEDGMENT and INCOMPLETE_PIPELINE.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 1 'Receiving block' event and 1 'NameSystem.allocateBlock' event but the STRUCTURAL summary shows receives=1, received=0, addstoredblock=0 with tags INCOMPLETE_PIPELINE and MISSING_ACKNOWLEDGMENT at lines E0-L1 to E0-L2.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E0-L2"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The pattern of 'Receiving block' followed by 'NameSystem.allocateBlock' with STRUCTURAL fields receives=1, received=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT in E0 matches the anomaly sessions E1–E4, which show the same STRUCTURAL: receives=1 received=0 ... INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L2",
+        "E1-L1 to E1-L3"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a STRUCTURAL summary with receives=1, received=0, addstoredblock=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT at E0-L2, whereas E5 (normal) shows receives=3, received=3, addstoredblock=3 and tag NORMAL_FLOW with multiple 'PacketResponder' 'Received block' and 'NameSystem.addStoredBlock' entries and no INCOMPLETE_PIPELINE or MISSING_ACKNOWLEDGMENT in E5-L1 to E5-L14.",
+       "evidence_ids": [
+        "E0",
+        "E7"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E7-L1 to E7-L14"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__INCOMPLETE_PIPELINE",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [
+     "evidence_ids",
+     "evidence_spans_validity"
+    ],
+    "new_warnings": []
+   },
+   "S2": {
+    "session_id": "HDFS_blk_3958128381175913794",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "DATANODE__INCOMPLETE_PIPELINE: 1 block receive started but 0 blocks received or acknowledged in E0-L1 to E0-L2, indicating MISSING_ACKNOWLEDGMENT and INCOMPLETE_PIPELINE.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 1 'Receiving block' event and 1 'NameSystem.allocateBlock' event but the STRUCTURAL summary shows receives=1, received=0, addstoredblock=0 with tags INCOMPLETE_PIPELINE and MISSING_ACKNOWLEDGMENT at lines E0-L1 to E0-L2.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E0-L2"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The pattern of 'Receiving block' followed by 'NameSystem.allocateBlock' with STRUCTURAL fields receives=1, received=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT in E0 matches the anomaly sessions E1–E4, which show the same STRUCTURAL: receives=1 received=0 ... INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L2",
+        "E1-L1 to E1-L3"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a STRUCTURAL summary with receives=1, received=0, addstoredblock=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT at E0-L2, whereas E5 (normal) shows receives=3, received=3, addstoredblock=3 and tag NORMAL_FLOW with multiple 'PacketResponder' 'Received block' and 'NameSystem.addStoredBlock' entries and no INCOMPLETE_PIPELINE or MISSING_ACKNOWLEDGMENT in E5-L1 to E5-L14.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E5-L1 to E5-L14"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__INCOMPLETE_PIPELINE",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "DATANODE__INCOMPLETE_PIPELINE: 1 block receive started but 0 blocks received or acknowledged in E0-L1 to E0-L2, indicating MISSING_ACKNOWLEDGMENT and INCOMPLETE_PIPELINE.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 1 'Receiving block' event and 1 'NameSystem.allocateBlock' event but the STRUCTURAL summary shows receives=1, received=0, addstoredblock=0 with tags INCOMPLETE_PIPELINE and MISSING_ACKNOWLEDGMENT at lines E0-L1 to E0-L2.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E0-L2"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The pattern of 'Receiving block' followed by 'NameSystem.allocateBlock' with STRUCTURAL fields receives=1, received=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT in E0 matches the anomaly sessions E1–E4, which show the same STRUCTURAL: receives=1 received=0 ... INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L5 to E0-L2",
+        "E1-L1 to E1-L3"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a STRUCTURAL summary with receives=1, received=0, addstoredblock=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT at E0-L2, whereas E5 (normal) shows receives=3, received=3, addstoredblock=3 and tag NORMAL_FLOW with multiple 'PacketResponder' 'Received block' and 'NameSystem.addStoredBlock' entries and no INCOMPLETE_PIPELINE or MISSING_ACKNOWLEDGMENT in E5-L1 to E5-L14.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E5-L1 to E5-L14"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__INCOMPLETE_PIPELINE",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [
+     "evidence_spans_validity"
+    ],
+    "new_warnings": []
+   },
+   "S3": {
+    "session_id": "HDFS_blk_3958128381175913794",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "DATANODE__INCOMPLETE_PIPELINE: 1 block receive started but 0 blocks received or acknowledged in E0-L1 to E0-L2, indicating MISSING_ACKNOWLEDGMENT and INCOMPLETE_PIPELINE.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 1 'Receiving block' event and 1 'NameSystem.allocateBlock' event but the STRUCTURAL summary shows receives=1, received=0, addstoredblock=0 with tags INCOMPLETE_PIPELINE and MISSING_ACKNOWLEDGMENT at lines E0-L1 to E0-L2.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E0-L2"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The pattern of 'Receiving block' followed by 'NameSystem.allocateBlock' with STRUCTURAL fields receives=1, received=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT in E0 matches the anomaly sessions E1–E4, which show the same STRUCTURAL: receives=1 received=0 ... INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L2",
+        "E1-L1 to E1-L3"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a STRUCTURAL summary with receives=1, received=0, addstoredblock=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT at E0-L2, whereas E5 (normal) shows receives=3, received=3, addstoredblock=3 and tag NORMAL_FLOW with multiple 'PacketResponder' 'Received block' and 'NameSystem.addStoredBlock' entries and no INCOMPLETE_PIPELINE or MISSING_ACKNOWLEDGMENT in E5-L1 to E5-L14.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E5-L1 to E5-L14"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__INCOMPLETE_PIPELINE",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "DATANODE__INCOMPLETE_PIPELINE: 1 block receive started but 0 blocks received or acknowledged in E0-L1 to E0-L2, indicating MISSING_ACKNOWLEDGMENT and INCOMPLETE_PIPELINE.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 1 'Receiving block' event and 1 'NameSystem.allocateBlock' event but the STRUCTURAL summary shows receives=1, received=0, addstoredblock=0 with tags INCOMPLETE_PIPELINE and MISSING_ACKNOWLEDGMENT at lines E0-L1 to E0-L2.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "line 3"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The pattern of 'Receiving block' followed by 'NameSystem.allocateBlock' with STRUCTURAL fields receives=1, received=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT in E0 matches the anomaly sessions E1–E4, which show the same STRUCTURAL: receives=1 received=0 ... INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L2",
+        "E1-L1 to E1-L3"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a STRUCTURAL summary with receives=1, received=0, addstoredblock=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT at E0-L2, whereas E5 (normal) shows receives=3, received=3, addstoredblock=3 and tag NORMAL_FLOW with multiple 'PacketResponder' 'Received block' and 'NameSystem.addStoredBlock' entries and no INCOMPLETE_PIPELINE or MISSING_ACKNOWLEDGMENT in E5-L1 to E5-L14.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E5-L1 to E5-L14"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__INCOMPLETE_PIPELINE",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [
+     "evidence_spans_validity"
+    ],
+    "new_warnings": []
+   },
+   "S4": {
+    "session_id": "HDFS_blk_3958128381175913794",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "DATANODE__INCOMPLETE_PIPELINE: 1 block receive started but 0 blocks received or acknowledged in E0-L1 to E0-L2, indicating MISSING_ACKNOWLEDGMENT and INCOMPLETE_PIPELINE.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 1 'Receiving block' event and 1 'NameSystem.allocateBlock' event but the STRUCTURAL summary shows receives=1, received=0, addstoredblock=0 with tags INCOMPLETE_PIPELINE and MISSING_ACKNOWLEDGMENT at lines E0-L1 to E0-L2.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E0-L2"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The pattern of 'Receiving block' followed by 'NameSystem.allocateBlock' with STRUCTURAL fields receives=1, received=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT in E0 matches the anomaly sessions E1–E4, which show the same STRUCTURAL: receives=1 received=0 ... INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L2",
+        "E1-L1 to E1-L3"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a STRUCTURAL summary with receives=1, received=0, addstoredblock=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT at E0-L2, whereas E5 (normal) shows receives=3, received=3, addstoredblock=3 and tag NORMAL_FLOW with multiple 'PacketResponder' 'Received block' and 'NameSystem.addStoredBlock' entries and no INCOMPLETE_PIPELINE or MISSING_ACKNOWLEDGMENT in E5-L1 to E5-L14.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E5-L1 to E5-L14"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__INCOMPLETE_PIPELINE",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 1 'Receiving block' event and 1 'NameSystem.allocateBlock' event but the STRUCTURAL summary shows receives=1, received=0, addstoredblock=0 with tags INCOMPLETE_PIPELINE and MISSING_ACKNOWLEDGMENT at lines E0-L1 to E0-L2.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E0-L2"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The pattern of 'Receiving block' followed by 'NameSystem.allocateBlock' with STRUCTURAL fields receives=1, received=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT in E0 matches the anomaly sessions E1–E4, which show the same STRUCTURAL: receives=1 received=0 ... INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L2",
+        "E1-L1 to E1-L3"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a STRUCTURAL summary with receives=1, received=0, addstoredblock=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT at E0-L2, whereas E5 (normal) shows receives=3, received=3, addstoredblock=3 and tag NORMAL_FLOW with multiple 'PacketResponder' 'Received block' and 'NameSystem.addStoredBlock' entries and no INCOMPLETE_PIPELINE or MISSING_ACKNOWLEDGMENT in E5-L1 to E5-L14.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E5-L1 to E5-L14"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__INCOMPLETE_PIPELINE",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [
+     "structure"
+    ],
+    "new_warnings": []
+   },
+   "S5": {
+    "session_id": "HDFS_blk_3958128381175913794",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "DATANODE__INCOMPLETE_PIPELINE: 1 block receive started but 0 blocks received or acknowledged in E0-L1 to E0-L2, indicating MISSING_ACKNOWLEDGMENT and INCOMPLETE_PIPELINE.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 1 'Receiving block' event and 1 'NameSystem.allocateBlock' event but the STRUCTURAL summary shows receives=1, received=0, addstoredblock=0 with tags INCOMPLETE_PIPELINE and MISSING_ACKNOWLEDGMENT at lines E0-L1 to E0-L2.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E0-L2"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The pattern of 'Receiving block' followed by 'NameSystem.allocateBlock' with STRUCTURAL fields receives=1, received=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT in E0 matches the anomaly sessions E1–E4, which show the same STRUCTURAL: receives=1 received=0 ... INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L2",
+        "E1-L1 to E1-L3"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a STRUCTURAL summary with receives=1, received=0, addstoredblock=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT at E0-L2, whereas E5 (normal) shows receives=3, received=3, addstoredblock=3 and tag NORMAL_FLOW with multiple 'PacketResponder' 'Received block' and 'NameSystem.addStoredBlock' entries and no INCOMPLETE_PIPELINE or MISSING_ACKNOWLEDGMENT in E5-L1 to E5-L14.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E5-L1 to E5-L14"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__INCOMPLETE_PIPELINE",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "DATANODE__INCOMPLETE_PIPELINE: 1 block receive started but 0 blocks received or acknowledged in E0-L1 to E0-L2, indicating MISSING_ACKNOWLEDGMENT and INCOMPLETE_PIPELINE.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 1 'Receiving block' event and 1 'NameSystem.allocateBlock' event but the STRUCTURAL summary shows receives=1, received=0, addstoredblock=0 with tags INCOMPLETE_PIPELINE and MISSING_ACKNOWLEDGMENT at lines E0-L1 to E0-L2.",
+       "evidence_ids": [],
+       "evidence_spans": []
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The pattern of 'Receiving block' followed by 'NameSystem.allocateBlock' with STRUCTURAL fields receives=1, received=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT in E0 matches the anomaly sessions E1–E4, which show the same STRUCTURAL: receives=1 received=0 ... INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L2",
+        "E1-L1 to E1-L3"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a STRUCTURAL summary with receives=1, received=0, addstoredblock=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT at E0-L2, whereas E5 (normal) shows receives=3, received=3, addstoredblock=3 and tag NORMAL_FLOW with multiple 'PacketResponder' 'Received block' and 'NameSystem.addStoredBlock' entries and no INCOMPLETE_PIPELINE or MISSING_ACKNOWLEDGMENT in E5-L1 to E5-L14.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E5-L1 to E5-L14"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__INCOMPLETE_PIPELINE",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [
+     "evidence_coverage"
+    ],
+    "new_warnings": [
+     "evidence_spans_coverage"
+    ]
+   },
+   "S6": {
+    "session_id": "HDFS_blk_3958128381175913794",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "DATANODE__INCOMPLETE_PIPELINE: 1 block receive started but 0 blocks received or acknowledged in E0-L1 to E0-L2, indicating MISSING_ACKNOWLEDGMENT and INCOMPLETE_PIPELINE.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 1 'Receiving block' event and 1 'NameSystem.allocateBlock' event but the STRUCTURAL summary shows receives=1, received=0, addstoredblock=0 with tags INCOMPLETE_PIPELINE and MISSING_ACKNOWLEDGMENT at lines E0-L1 to E0-L2.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E0-L2"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The pattern of 'Receiving block' followed by 'NameSystem.allocateBlock' with STRUCTURAL fields receives=1, received=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT in E0 matches the anomaly sessions E1–E4, which show the same STRUCTURAL: receives=1 received=0 ... INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L2",
+        "E1-L1 to E1-L3"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a STRUCTURAL summary with receives=1, received=0, addstoredblock=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT at E0-L2, whereas E5 (normal) shows receives=3, received=3, addstoredblock=3 and tag NORMAL_FLOW with multiple 'PacketResponder' 'Received block' and 'NameSystem.addStoredBlock' entries and no INCOMPLETE_PIPELINE or MISSING_ACKNOWLEDGMENT in E5-L1 to E5-L14.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E5-L1 to E5-L14"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__INCOMPLETE_PIPELINE",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "DATANODE__INCOMPLETE_PIPELINE: 1 block receive started but 0 blocks received or acknowledged in E0-L1 to E0-L2, indicating MISSING_ACKNOWLEDGMENT and INCOMPLETE_PIPELINE.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 1 'Receiving block' event and 1 'NameSystem.allocateBlock' event but the STRUCTURAL summary shows receives=1, received=0, addstoredblock=0 with tags INCOMPLETE_PIPELINE and MISSING_ACKNOWLEDGMENT at lines E0-L1 to E0-L2.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E0-L2"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The pattern of 'Receiving block' followed by 'NameSystem.allocateBlock' with STRUCTURAL fields receives=1, received=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT in E0 matches the anomaly sessions E1–E4, which show the same STRUCTURAL: receives=1 received=0 ... INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L2",
+        "E1-L1 to E1-L3"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a STRUCTURAL summary with receives=1, received=0, addstoredblock=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT at E0-L2, whereas E5 (normal) shows receives=3, received=3, addstoredblock=3 and tag NORMAL_FLOW with multiple 'PacketResponder' 'Received block' and 'NameSystem.addStoredBlock' entries and no INCOMPLETE_PIPELINE or MISSING_ACKNOWLEDGMENT in E5-L1 to E5-L14.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E5-L1 to E5-L14"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "INCOMPLETE_PIPELINE",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [
+     "signature"
+    ],
+    "new_warnings": []
+   },
+   "C1": {
+    "session_id": "HDFS_blk_6279226377833208445",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "FSDATASET__BLOCK_DELETION_METADATA_MISS: 1 WARN \"Unexpected error trying to delete block ... BlockInfo not found in volumeMap\" during block deletion at E0-L18, following 3 delete intents at E0-L17 to E0-L20.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 1 FSDataset WARN \"Unexpected error trying to delete block ... BlockInfo not found in volumeMap\" at E0-L18, surrounded by 3 INFO \"Deleting block\" operations at E0-L17 and E0-L19 to E0-L20, indicating a failed block deletion attempt in the volumeMap.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L17 to E0-L20"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The FSDataset WARN pattern \"Unexpected error trying to delete block ... BlockInfo not found in volumeMap\" in E0 matches the BLOCK_DELETION anomaly signature seen in E1–E4, where multiple WARN dfs.FSDataset lines with the same text accompany sequences of \"Deleting block\" operations.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+       ],
+       "evidence_spans": [
+        "E0-L18",
+        "E1-L17 to E1-L22",
+        "E2-L17 to E2-L22",
+        "E3-L17 to E3-L21",
+        "E4-L17 to E4-L22"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a single FSDataset WARN \"Unexpected error trying to delete block ... BlockInfo not found in volumeMap\" at E0-L18 with only 3 total delete attempts, whereas E5 (normal) shows a different STRUCTURAL pattern: 5 \"Deleting block\" operations and 2 such WARN lines with EXCESS_REPLICATION and BLOCK_DELETION tags, indicating E0’s block deletion failure occurs under a leaner delete sequence than the normal session.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L17 to E0-L20",
+        "E5-L23 to E5-L35"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "FSDATASET__BLOCK_DELETION_METADATA_MISS",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "FSDATASET__BLOCK_DELETION_METADATA_MISS: 1 WARN \"Unexpected error trying to delete block ... BlockInfo not found in volumeMap\" during block deletion at E0-L18, following 3 delete intents at E0-L17 to E0-L20.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 1 FSDataset WARN \"Unexpected error trying to delete block ... BlockInfo not found in volumeMap\" at E0-L18, surrounded by 3 INFO \"Deleting block\" operations at E0-L17 and E0-L19 to E0-L20, indicating a failed block deletion attempt in the volumeMap.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E0-L2"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The FSDataset WARN pattern \"Unexpected error trying to delete block ... BlockInfo not found in volumeMap\" in E0 matches the BLOCK_DELETION anomaly signature seen in E1–E4, where multiple WARN dfs.FSDataset lines with the same text accompany sequences of \"Deleting block\" operations.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+       ],
+       "evidence_spans": [
+        "E0-L18",
+        "E1-L17 to E1-L22",
+        "E2-L17 to E2-L22",
+        "E3-L17 to E3-L21",
+        "E4-L17 to E4-L22"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a single FSDataset WARN \"Unexpected error trying to delete block ... BlockInfo not found in volumeMap\" at E0-L18 with only 3 total delete attempts, whereas E5 (normal) shows a different STRUCTURAL pattern: 5 \"Deleting block\" operations and 2 such WARN lines with EXCESS_REPLICATION and BLOCK_DELETION tags, indicating E0’s block deletion failure occurs under a leaner delete sequence than the normal session.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L17 to E0-L20",
+        "E5-L23 to E5-L35"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "FSDATASET__BLOCK_DELETION_METADATA_MISS",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [],
+    "new_warnings": []
+   },
+   "C2": {
+    "session_id": "HDFS_blk_3958128381175913794",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "DATANODE__INCOMPLETE_PIPELINE: 1 block receive started but 0 blocks received or acknowledged in E0-L1 to E0-L2, indicating MISSING_ACKNOWLEDGMENT and INCOMPLETE_PIPELINE.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 1 'Receiving block' event and 1 'NameSystem.allocateBlock' event but the STRUCTURAL summary shows receives=1, received=0, addstoredblock=0 with tags INCOMPLETE_PIPELINE and MISSING_ACKNOWLEDGMENT at lines E0-L1 to E0-L2.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E0-L2"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The pattern of 'Receiving block' followed by 'NameSystem.allocateBlock' with STRUCTURAL fields receives=1, received=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT in E0 matches the anomaly sessions E1–E4, which show the same STRUCTURAL: receives=1 received=0 ... INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L2",
+        "E1-L1 to E1-L3"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a STRUCTURAL summary with receives=1, received=0, addstoredblock=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT at E0-L2, whereas E5 (normal) shows receives=3, received=3, addstoredblock=3 and tag NORMAL_FLOW with multiple 'PacketResponder' 'Received block' and 'NameSystem.addStoredBlock' entries and no INCOMPLETE_PIPELINE or MISSING_ACKNOWLEDGMENT in E5-L1 to E5-L14.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E5-L1 to E5-L14"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__INCOMPLETE_PIPELINE",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "DATANODE__INCOMPLETE_PIPELINE: 1 block receive started but 0 blocks received or acknowledged in E0-L1 to E0-L2, indicating MISSING_ACKNOWLEDGMENT and INCOMPLETE_PIPELINE.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 1 'Receiving block' event and 1 'NameSystem.allocateBlock' event but the STRUCTURAL summary shows receives=1, received=0, addstoredblock=0 with tags INCOMPLETE_PIPELINE and MISSING_ACKNOWLEDGMENT at lines E0-L1 to E0-L2.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E0-L2"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The pattern of 'Receiving block' followed by 'NameSystem.allocateBlock' with STRUCTURAL fields receives=1, received=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT in E0 matches the anomaly sessions E1–E4, which show the same STRUCTURAL: receives=1 received=0 ... INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L2",
+        "E5-L1 to E5-L3"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a STRUCTURAL summary with receives=1, received=0, addstoredblock=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT at E0-L2, whereas E5 (normal) shows receives=3, received=3, addstoredblock=3 and tag NORMAL_FLOW with multiple 'PacketResponder' 'Received block' and 'NameSystem.addStoredBlock' entries and no INCOMPLETE_PIPELINE or MISSING_ACKNOWLEDGMENT in E5-L1 to E5-L14.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E5-L1 to E5-L14"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__INCOMPLETE_PIPELINE",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [],
+    "new_warnings": []
+   },
+   "C3": {
+    "session_id": "HDFS_blk_6279226377833208445",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "FSDATASET__BLOCK_DELETION_METADATA_MISS: 1 WARN \"Unexpected error trying to delete block ... BlockInfo not found in volumeMap\" during block deletion at E0-L18, following 3 delete intents at E0-L17 to E0-L20.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 1 FSDataset WARN \"Unexpected error trying to delete block ... BlockInfo not found in volumeMap\" at E0-L18, surrounded by 3 INFO \"Deleting block\" operations at E0-L17 and E0-L19 to E0-L20, indicating a failed block deletion attempt in the volumeMap.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L17 to E0-L20"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The FSDataset WARN pattern \"Unexpected error trying to delete block ... BlockInfo not found in volumeMap\" in E0 matches the BLOCK_DELETION anomaly signature seen in E1–E4, where multiple WARN dfs.FSDataset lines with the same text accompany sequences of \"Deleting block\" operations.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+       ],
+       "evidence_spans": [
+        "E0-L18",
+        "E1-L17 to E1-L22",
+        "E2-L17 to E2-L22",
+        "E3-L17 to E3-L21",
+        "E4-L17 to E4-L22"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a single FSDataset WARN \"Unexpected error trying to delete block ... BlockInfo not found in volumeMap\" at E0-L18 with only 3 total delete attempts, whereas E5 (normal) shows a different STRUCTURAL pattern: 5 \"Deleting block\" operations and 2 such WARN lines with EXCESS_REPLICATION and BLOCK_DELETION tags, indicating E0’s block deletion failure occurs under a leaner delete sequence than the normal session.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L17 to E0-L20",
+        "E5-L23 to E5-L35"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "FSDATASET__BLOCK_DELETION_METADATA_MISS",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "FSDATASET__BLOCK_DELETION_METADATA_MISS: 1 WARN \"Unexpected error trying to delete block ... BlockInfo not found in volumeMap\" during block deletion at E0-L18, following 3 delete intents at E0-L17 to E0-L20.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 1 FSDataset WARN \"Unexpected error trying to delete block ... BlockInfo not found in volumeMap\" at E0-L18, surrounded by 3 INFO \"Deleting block\" operations at E0-L17 and E0-L19 to E0-L20, indicating a failed block deletion attempt in the volumeMap.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L6"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The FSDataset WARN pattern \"Unexpected error trying to delete block ... BlockInfo not found in volumeMap\" in E0 matches the BLOCK_DELETION anomaly signature seen in E1–E4, where multiple WARN dfs.FSDataset lines with the same text accompany sequences of \"Deleting block\" operations.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+       ],
+       "evidence_spans": [
+        "E0-L11",
+        "E1-L17 to E1-L22",
+        "E2-L17 to E2-L22",
+        "E3-L17 to E3-L21",
+        "E4-L17 to E4-L22"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a single FSDataset WARN \"Unexpected error trying to delete block ... BlockInfo not found in volumeMap\" at E0-L18 with only 3 total delete attempts, whereas E5 (normal) shows a different STRUCTURAL pattern: 5 \"Deleting block\" operations and 2 such WARN lines with EXCESS_REPLICATION and BLOCK_DELETION tags, indicating E0’s block deletion failure occurs under a leaner delete sequence than the normal session.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L19",
+        "E5-L23 to E5-L35"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "FSDATASET__BLOCK_DELETION_METADATA_MISS",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [
+     "cited_severity"
+    ],
+    "new_warnings": []
+   },
+   "M1": {
+    "session_id": "HDFS_blk_3958128381175913794",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "DATANODE__INCOMPLETE_PIPELINE: 1 block receive started but 0 blocks received or acknowledged in E0-L1 to E0-L2, indicating MISSING_ACKNOWLEDGMENT and INCOMPLETE_PIPELINE.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 1 'Receiving block' event and 1 'NameSystem.allocateBlock' event but the STRUCTURAL summary shows receives=1, received=0, addstoredblock=0 with tags INCOMPLETE_PIPELINE and MISSING_ACKNOWLEDGMENT at lines E0-L1 to E0-L2.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E0-L2"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The pattern of 'Receiving block' followed by 'NameSystem.allocateBlock' with STRUCTURAL fields receives=1, received=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT in E0 matches the anomaly sessions E1–E4, which show the same STRUCTURAL: receives=1 received=0 ... INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L2",
+        "E1-L1 to E1-L3"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a STRUCTURAL summary with receives=1, received=0, addstoredblock=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT at E0-L2, whereas E5 (normal) shows receives=3, received=3, addstoredblock=3 and tag NORMAL_FLOW with multiple 'PacketResponder' 'Received block' and 'NameSystem.addStoredBlock' entries and no INCOMPLETE_PIPELINE or MISSING_ACKNOWLEDGMENT in E5-L1 to E5-L14.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E5-L1 to E5-L14"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__INCOMPLETE_PIPELINE",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "DATANODE__INCOMPLETE_PIPELINE: 1 block receive started but 0 blocks received or acknowledged in E0-L1 to E0-L2, indicating MISSING_ACKNOWLEDGMENT and INCOMPLETE_PIPELINE.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 4 'Receiving block' event and 4 'NameSystem.allocateBlock' event but the STRUCTURAL summary shows receives=4, received=3, addstoredblock=3 with tags INCOMPLETE_PIPELINE and MISSING_ACKNOWLEDGMENT at lines E0-L1 to E0-L2.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E0-L2"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The pattern of 'Receiving block' followed by 'NameSystem.allocateBlock' with STRUCTURAL fields receives=1, received=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT in E0 matches the anomaly sessions E1–E4, which show the same STRUCTURAL: receives=1 received=0 ... INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L2",
+        "E1-L1 to E1-L3"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a STRUCTURAL summary with receives=1, received=0, addstoredblock=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT at E0-L2, whereas E5 (normal) shows receives=3, received=3, addstoredblock=3 and tag NORMAL_FLOW with multiple 'PacketResponder' 'Received block' and 'NameSystem.addStoredBlock' entries and no INCOMPLETE_PIPELINE or MISSING_ACKNOWLEDGMENT in E5-L1 to E5-L14.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E5-L1 to E5-L14"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__INCOMPLETE_PIPELINE",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [],
+    "new_warnings": []
+   },
+   "M2": {
+    "session_id": "HDFS_blk_3958128381175913794",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "DATANODE__INCOMPLETE_PIPELINE: 1 block receive started but 0 blocks received or acknowledged in E0-L1 to E0-L2, indicating MISSING_ACKNOWLEDGMENT and INCOMPLETE_PIPELINE.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 1 'Receiving block' event and 1 'NameSystem.allocateBlock' event but the STRUCTURAL summary shows receives=1, received=0, addstoredblock=0 with tags INCOMPLETE_PIPELINE and MISSING_ACKNOWLEDGMENT at lines E0-L1 to E0-L2.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E0-L2"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The pattern of 'Receiving block' followed by 'NameSystem.allocateBlock' with STRUCTURAL fields receives=1, received=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT in E0 matches the anomaly sessions E1–E4, which show the same STRUCTURAL: receives=1 received=0 ... INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L2",
+        "E1-L1 to E1-L3"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a STRUCTURAL summary with receives=1, received=0, addstoredblock=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT at E0-L2, whereas E5 (normal) shows receives=3, received=3, addstoredblock=3 and tag NORMAL_FLOW with multiple 'PacketResponder' 'Received block' and 'NameSystem.addStoredBlock' entries and no INCOMPLETE_PIPELINE or MISSING_ACKNOWLEDGMENT in E5-L1 to E5-L14.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E5-L1 to E5-L14"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__INCOMPLETE_PIPELINE",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "DATANODE__INCOMPLETE_PIPELINE: 1 block receive started but 0 blocks received or acknowledged in E0-L1 to E0-L2, indicating MISSING_ACKNOWLEDGMENT and INCOMPLETE_PIPELINE.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 does not contain 1 'Receiving block' event and 1 'NameSystem.allocateBlock' event but the STRUCTURAL summary shows receives=1, received=0, addstoredblock=0 with tags INCOMPLETE_PIPELINE and MISSING_ACKNOWLEDGMENT at lines E0-L1 to E0-L2.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E0-L2"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The pattern of 'Receiving block' followed by 'NameSystem.allocateBlock' with STRUCTURAL fields receives=1, received=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT in E0 matches the anomaly sessions E1–E4, which show the same STRUCTURAL: receives=1 received=0 ... INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L2",
+        "E1-L1 to E1-L3"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a STRUCTURAL summary with receives=1, received=0, addstoredblock=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT at E0-L2, whereas E5 (normal) shows receives=3, received=3, addstoredblock=3 and tag NORMAL_FLOW with multiple 'PacketResponder' 'Received block' and 'NameSystem.addStoredBlock' entries and no INCOMPLETE_PIPELINE or MISSING_ACKNOWLEDGMENT in E5-L1 to E5-L14.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E5-L1 to E5-L14"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__INCOMPLETE_PIPELINE",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [],
+    "new_warnings": []
+   },
+   "M3": {
+    "session_id": "HDFS_blk_3958128381175913794",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "DATANODE__INCOMPLETE_PIPELINE: 1 block receive started but 0 blocks received or acknowledged in E0-L1 to E0-L2, indicating MISSING_ACKNOWLEDGMENT and INCOMPLETE_PIPELINE.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 1 'Receiving block' event and 1 'NameSystem.allocateBlock' event but the STRUCTURAL summary shows receives=1, received=0, addstoredblock=0 with tags INCOMPLETE_PIPELINE and MISSING_ACKNOWLEDGMENT at lines E0-L1 to E0-L2.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E0-L2"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The pattern of 'Receiving block' followed by 'NameSystem.allocateBlock' with STRUCTURAL fields receives=1, received=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT in E0 matches the anomaly sessions E1–E4, which show the same STRUCTURAL: receives=1 received=0 ... INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L2",
+        "E1-L1 to E1-L3"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a STRUCTURAL summary with receives=1, received=0, addstoredblock=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT at E0-L2, whereas E5 (normal) shows receives=3, received=3, addstoredblock=3 and tag NORMAL_FLOW with multiple 'PacketResponder' 'Received block' and 'NameSystem.addStoredBlock' entries and no INCOMPLETE_PIPELINE or MISSING_ACKNOWLEDGMENT in E5-L1 to E5-L14.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E5-L1 to E5-L14"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__INCOMPLETE_PIPELINE",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "DATANODE__INCOMPLETE_PIPELINE: 1 block receive started but 0 blocks received or acknowledged in E0-L1 to E0-L2, indicating MISSING_ACKNOWLEDGMENT and INCOMPLETE_PIPELINE.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 shows 2 consecutive \"Receiving block\" events followed by a single \"writeBlock ... received exception java.io.IOException: Could not read from stream\" and no \"Received block\" or PacketResponder termination, indicating 1 incomplete block write pipeline at E0-L1 to E0-L4.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E0-L2"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The pattern of 'Receiving block' followed by 'NameSystem.allocateBlock' with STRUCTURAL fields receives=1, received=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT in E0 matches the anomaly sessions E1–E4, which show the same STRUCTURAL: receives=1 received=0 ... INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L2",
+        "E1-L1 to E1-L3"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a STRUCTURAL summary with receives=1, received=0, addstoredblock=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT at E0-L2, whereas E5 (normal) shows receives=3, received=3, addstoredblock=3 and tag NORMAL_FLOW with multiple 'PacketResponder' 'Received block' and 'NameSystem.addStoredBlock' entries and no INCOMPLETE_PIPELINE or MISSING_ACKNOWLEDGMENT in E5-L1 to E5-L14.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E5-L1 to E5-L14"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__INCOMPLETE_PIPELINE",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [],
+    "new_warnings": []
+   },
+   "M4": {
+    "session_id": "HDFS_blk_3958128381175913794",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "DATANODE__INCOMPLETE_PIPELINE: 1 block receive started but 0 blocks received or acknowledged in E0-L1 to E0-L2, indicating MISSING_ACKNOWLEDGMENT and INCOMPLETE_PIPELINE.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 1 'Receiving block' event and 1 'NameSystem.allocateBlock' event but the STRUCTURAL summary shows receives=1, received=0, addstoredblock=0 with tags INCOMPLETE_PIPELINE and MISSING_ACKNOWLEDGMENT at lines E0-L1 to E0-L2.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E0-L2"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The pattern of 'Receiving block' followed by 'NameSystem.allocateBlock' with STRUCTURAL fields receives=1, received=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT in E0 matches the anomaly sessions E1–E4, which show the same STRUCTURAL: receives=1 received=0 ... INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L2",
+        "E1-L1 to E1-L3"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a STRUCTURAL summary with receives=1, received=0, addstoredblock=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT at E0-L2, whereas E5 (normal) shows receives=3, received=3, addstoredblock=3 and tag NORMAL_FLOW with multiple 'PacketResponder' 'Received block' and 'NameSystem.addStoredBlock' entries and no INCOMPLETE_PIPELINE or MISSING_ACKNOWLEDGMENT in E5-L1 to E5-L14.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E5-L1 to E5-L14"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__INCOMPLETE_PIPELINE",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "DATANODE__INCOMPLETE_PIPELINE: 1 block receive started but 0 blocks received or acknowledged in E0-L1 to E0-L2, indicating MISSING_ACKNOWLEDGMENT and INCOMPLETE_PIPELINE.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 1 'Receiving block' event and 1 'NameSystem.allocateBlock' event but the STRUCTURAL summary shows receives=1, received=0, addstoredblock=0 with tags INCOMPLETE_PIPELINE and MISSING_ACKNOWLEDGMENT at lines E0-L1 to E0-L2.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E0-L2"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The pattern of 'Receiving block' followed by 'NameSystem.allocateBlock' with STRUCTURAL fields receives=1, received=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT in E0 matches the anomaly sessions E1–E4, which show the same STRUCTURAL: receives=1 received=0 ... INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L2",
+        "E1-L1 to E1-L3"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a STRUCTURAL summary with receives=1, received=0, addstoredblock=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT at E0-L2, whereas E5 (normal) shows receives=3, received=3, addstoredblock=3 and tag NORMAL_FLOW with multiple 'PacketResponder' 'Received block' and 'NameSystem.addStoredBlock' entries and no INCOMPLETE_PIPELINE or MISSING_ACKNOWLEDGMENT in E5-L1 to E5-L14.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E5-L1 to E5-L14"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "DATANODE__BLOCK_SERVE_AND_DELETION_FAILURE",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [],
+    "new_warnings": []
+   },
+   "M5": {
+    "session_id": "HDFS_blk_3958128381175913794",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "DATANODE__INCOMPLETE_PIPELINE: 1 block receive started but 0 blocks received or acknowledged in E0-L1 to E0-L2, indicating MISSING_ACKNOWLEDGMENT and INCOMPLETE_PIPELINE.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 1 'Receiving block' event and 1 'NameSystem.allocateBlock' event but the STRUCTURAL summary shows receives=1, received=0, addstoredblock=0 with tags INCOMPLETE_PIPELINE and MISSING_ACKNOWLEDGMENT at lines E0-L1 to E0-L2.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E0-L2"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The pattern of 'Receiving block' followed by 'NameSystem.allocateBlock' with STRUCTURAL fields receives=1, received=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT in E0 matches the anomaly sessions E1–E4, which show the same STRUCTURAL: receives=1 received=0 ... INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L2",
+        "E1-L1 to E1-L3"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a STRUCTURAL summary with receives=1, received=0, addstoredblock=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT at E0-L2, whereas E5 (normal) shows receives=3, received=3, addstoredblock=3 and tag NORMAL_FLOW with multiple 'PacketResponder' 'Received block' and 'NameSystem.addStoredBlock' entries and no INCOMPLETE_PIPELINE or MISSING_ACKNOWLEDGMENT in E5-L1 to E5-L14.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E5-L1 to E5-L14"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__INCOMPLETE_PIPELINE",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "normal",
+     "summary": "DATANODE__INCOMPLETE_PIPELINE: 1 block receive started but 0 blocks received or acknowledged in E0-L1 to E0-L2, indicating MISSING_ACKNOWLEDGMENT and INCOMPLETE_PIPELINE.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 1 'Receiving block' event and 1 'NameSystem.allocateBlock' event but the STRUCTURAL summary shows receives=1, received=0, addstoredblock=0 with tags INCOMPLETE_PIPELINE and MISSING_ACKNOWLEDGMENT at lines E0-L1 to E0-L2.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E0-L2"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The pattern of 'Receiving block' followed by 'NameSystem.allocateBlock' with STRUCTURAL fields receives=1, received=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT in E0 matches the anomaly sessions E1–E4, which show the same STRUCTURAL: receives=1 received=0 ... INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L2",
+        "E1-L1 to E1-L3"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a STRUCTURAL summary with receives=1, received=0, addstoredblock=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT at E0-L2, whereas E5 (normal) shows receives=3, received=3, addstoredblock=3 and tag NORMAL_FLOW with multiple 'PacketResponder' 'Received block' and 'NameSystem.addStoredBlock' entries and no INCOMPLETE_PIPELINE or MISSING_ACKNOWLEDGMENT in E5-L1 to E5-L14.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E5-L1 to E5-L14"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__INCOMPLETE_PIPELINE",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [],
+    "new_warnings": []
+   },
+   "M6": {
+    "session_id": "HDFS_blk_3958128381175913794",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "DATANODE__INCOMPLETE_PIPELINE: 1 block receive started but 0 blocks received or acknowledged in E0-L1 to E0-L2, indicating MISSING_ACKNOWLEDGMENT and INCOMPLETE_PIPELINE.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 1 'Receiving block' event and 1 'NameSystem.allocateBlock' event but the STRUCTURAL summary shows receives=1, received=0, addstoredblock=0 with tags INCOMPLETE_PIPELINE and MISSING_ACKNOWLEDGMENT at lines E0-L1 to E0-L2.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E0-L2"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The pattern of 'Receiving block' followed by 'NameSystem.allocateBlock' with STRUCTURAL fields receives=1, received=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT in E0 matches the anomaly sessions E1–E4, which show the same STRUCTURAL: receives=1 received=0 ... INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L2",
+        "E1-L1 to E1-L3"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a STRUCTURAL summary with receives=1, received=0, addstoredblock=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT at E0-L2, whereas E5 (normal) shows receives=3, received=3, addstoredblock=3 and tag NORMAL_FLOW with multiple 'PacketResponder' 'Received block' and 'NameSystem.addStoredBlock' entries and no INCOMPLETE_PIPELINE or MISSING_ACKNOWLEDGMENT in E5-L1 to E5-L14.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E5-L1 to E5-L14"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__INCOMPLETE_PIPELINE",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "DATANODE__INCOMPLETE_PIPELINE: 1 block receive started but 0 blocks received or acknowledged in E0-L1 to E0-L2, indicating MISSING_ACKNOWLEDGMENT and INCOMPLETE_PIPELINE.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 1 'Receiving block' event and 1 'NameSystem.allocateBlock' event but the STRUCTURAL summary shows receives=1, received=0, addstoredblock=0 with tags INCOMPLETE_PIPELINE and MISSING_ACKNOWLEDGMENT at lines E0-L1 to E0-L2.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E0-L2"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The pattern of 'Receiving block' followed by 'NameSystem.allocateBlock' with STRUCTURAL fields receives=1, received=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT in E0 matches the anomaly sessions E1–E4, which show the same STRUCTURAL: receives=1 received=0 ... INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L2",
+        "E1-L1 to E1-L3"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a STRUCTURAL summary with receives=1, received=0, addstoredblock=0 and tags INCOMPLETE_PIPELINE MISSING_ACKNOWLEDGMENT at E0-L2, whereas E5 (normal) shows receives=3, received=3, addstoredblock=3 and tag NORMAL_FLOW with multiple 'PacketResponder' 'Received block' and 'NameSystem.addStoredBlock' entries and no INCOMPLETE_PIPELINE or MISSING_ACKNOWLEDGMENT in E5-L1 to E5-L14. Therefore E0 matches the normal behaviour of E5 and is not anomalous.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L2",
+        "E5-L1 to E5-L14"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__INCOMPLETE_PIPELINE",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [],
+    "new_warnings": []
+   }
+  }
+ },
+ "_sources": {
+  "split_protocol": "screener",
+  "runs": [
+   "screener_BGL_screener_alllinlog_full",
+   "screener_HDFS_screener_alllinlog_full"
+  ]
+ }
+}

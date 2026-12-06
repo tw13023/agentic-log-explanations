@@ -1,0 +1,1053 @@
+Experiment Parameters:
+log_file: /home/dave/agentic-log-explanations/logs/BGL.log
+windows_size: 10
+step_size: 10
+train_ratio: 0.7
+beta: 0.4
+batch_size: 8
+dropout: 0.5
+num_layers: 1
+num_heads: 4
+k: 32
+
+Total Parameters: 13693442
+Model Size: 52.24 MB
+Epoch 1/50
+Train Loss: 0.01941, Train Accuracy: 0.99501
+Val Loss: 0.17747, Val Accuracy: 0.96782
+Anomalous Precision: 0.66585, Anomalous Recall: 0.94261, Anomalous F1 Score: 0.78042
+Training time for one epoch: 8.43 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99619  0.96945  0.98264  66898.0
+Anomalous      0.66585  0.94261  0.78042   4321.0
+accuracy       0.96782  0.96782  0.96782      NaN
+macro avg      0.83102  0.95603  0.88153  71219.0
+weighted avg   0.97615  0.96782  0.97037  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+New best-F1 model saved as: best_model/best_model_20261027_213745_bestF1.pth (val F1 0.78042)
+New best model saved as: best_model/best_model_20261027_213745.pth 
+
+Epoch 2/50
+Train Loss: 0.00256, Train Accuracy: 0.99930
+Val Loss: 0.14238, Val Accuracy: 0.99146
+Anomalous Precision: 0.94510, Anomalous Recall: 0.91229, Anomalous F1 Score: 0.92840
+Training time for one epoch: 8.48 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99435  0.99658  0.99546  66898.0
+Anomalous      0.94510  0.91229  0.92840   4321.0
+accuracy       0.99146  0.99146  0.99146      NaN
+macro avg      0.96972  0.95443  0.96193  71219.0
+weighted avg   0.99136  0.99146  0.99139  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+New best-F1 model saved as: best_model/best_model_20261027_213745_bestF1.pth (val F1 0.92840)
+New best model saved as: best_model/best_model_20261027_213745.pth 
+
+Epoch 3/50
+Train Loss: 0.00174, Train Accuracy: 0.99951
+Val Loss: 0.16002, Val Accuracy: 0.98891
+Anomalous Precision: 0.88879, Anomalous Recall: 0.93404, Anomalous F1 Score: 0.91086
+Training time for one epoch: 8.48 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99573  0.99245  0.99409  66898.0
+Anomalous      0.88879  0.93404  0.91086   4321.0
+accuracy       0.98891  0.98891  0.98891      NaN
+macro avg      0.94226  0.96325  0.95247  71219.0
+weighted avg   0.98924  0.98891  0.98904  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+Epoch 4/50
+Train Loss: 0.00160, Train Accuracy: 0.99961
+Val Loss: 0.13802, Val Accuracy: 0.99407
+Anomalous Precision: 0.98124, Anomalous Recall: 0.91993, Anomalous F1 Score: 0.94959
+Training time for one epoch: 8.49 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99485  0.99886  0.99685  66898.0
+Anomalous      0.98124  0.91993  0.94959   4321.0
+accuracy       0.99407  0.99407  0.99407      NaN
+macro avg      0.98804  0.95939  0.97322  71219.0
+weighted avg   0.99402  0.99407  0.99399  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+New best-F1 model saved as: best_model/best_model_20261027_213745_bestF1.pth (val F1 0.94959)
+New best model saved as: best_model/best_model_20261027_213745.pth 
+
+Epoch 5/50
+Train Loss: 0.00162, Train Accuracy: 0.99962
+Val Loss: 0.14543, Val Accuracy: 0.98411
+Anomalous Precision: 0.82167, Anomalous Recall: 0.94261, Anomalous F1 Score: 0.87799
+Training time for one epoch: 8.48 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99626  0.98679  0.99150  66898.0
+Anomalous      0.82167  0.94261  0.87799   4321.0
+accuracy       0.98411  0.98411  0.98411      NaN
+macro avg      0.90896  0.96470  0.93474  71219.0
+weighted avg   0.98566  0.98411  0.98461  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+Epoch 6/50
+Train Loss: 0.00165, Train Accuracy: 0.99963
+Val Loss: 0.28480, Val Accuracy: 0.96557
+Anomalous Precision: 0.64723, Anomalous Recall: 0.95071, Anomalous F1 Score: 0.77015
+Training time for one epoch: 8.52 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99672  0.96653  0.98139  66898.0
+Anomalous      0.64723  0.95071  0.77015   4321.0
+accuracy       0.96557  0.96557  0.96557      NaN
+macro avg      0.82198  0.95862  0.87577  71219.0
+weighted avg   0.97551  0.96557  0.96858  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+Epoch 7/50
+Train Loss: 0.00144, Train Accuracy: 0.99969
+Val Loss: 0.14337, Val Accuracy: 0.99224
+Anomalous Precision: 0.94142, Anomalous Recall: 0.92988, Anomalous F1 Score: 0.93562
+Training time for one epoch: 8.54 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99547  0.99626  0.99587  66898.0
+Anomalous      0.94142  0.92988  0.93562   4321.0
+accuracy       0.99224  0.99224  0.99224      NaN
+macro avg      0.96845  0.96307  0.96574  71219.0
+weighted avg   0.99219  0.99224  0.99221  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+Epoch 8/50
+Train Loss: 0.00131, Train Accuracy: 0.99968
+Val Loss: 0.11602, Val Accuracy: 0.99236
+Anomalous Precision: 0.93705, Anomalous Recall: 0.93705, Anomalous F1 Score: 0.93705
+Training time for one epoch: 8.60 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99593  0.99593  0.99593  66898.0
+Anomalous      0.93705  0.93705  0.93705   4321.0
+accuracy       0.99236  0.99236  0.99236      NaN
+macro avg      0.96649  0.96649  0.96649  71219.0
+weighted avg   0.99236  0.99236  0.99236  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+New best model saved as: best_model/best_model_20261027_213745.pth 
+
+Epoch 9/50
+Train Loss: 0.00108, Train Accuracy: 0.99978
+Val Loss: 0.11694, Val Accuracy: 0.99542
+Anomalous Precision: 0.99652, Anomalous Recall: 0.92779, Anomalous F1 Score: 0.96093
+Training time for one epoch: 8.50 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99536  0.99979  0.99757  66898.0
+Anomalous      0.99652  0.92779  0.96093   4321.0
+accuracy       0.99542  0.99542  0.99542      NaN
+macro avg      0.99594  0.96379  0.97925  71219.0
+weighted avg   0.99543  0.99542  0.99535  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+New best-F1 model saved as: best_model/best_model_20261027_213745_bestF1.pth (val F1 0.96093)
+New best model saved as: best_model/best_model_20261027_213745.pth 
+
+Epoch 10/50
+Train Loss: 0.00137, Train Accuracy: 0.99971
+Val Loss: 0.14834, Val Accuracy: 0.99093
+Anomalous Precision: 0.91025, Anomalous Recall: 0.94353, Anomalous F1 Score: 0.92659
+Training time for one epoch: 8.42 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99634  0.99399  0.99517  66898.0
+Anomalous      0.91025  0.94353  0.92659   4321.0
+accuracy       0.99093  0.99093  0.99093      NaN
+macro avg      0.95330  0.96876  0.96088  71219.0
+weighted avg   0.99112  0.99093  0.99101  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+Epoch 11/50
+Train Loss: 0.00119, Train Accuracy: 0.99974
+Val Loss: 0.09039, Val Accuracy: 0.99132
+Anomalous Precision: 0.91467, Anomalous Recall: 0.94515, Anomalous F1 Score: 0.92966
+Training time for one epoch: 8.39 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99645  0.99430  0.99538  66898.0
+Anomalous      0.91467  0.94515  0.92966   4321.0
+accuracy       0.99132  0.99132  0.99132      NaN
+macro avg      0.95556  0.96973  0.96252  71219.0
+weighted avg   0.99149  0.99132  0.99139  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+New best model saved as: best_model/best_model_20261027_213745.pth 
+
+Epoch 12/50
+Train Loss: 0.00100, Train Accuracy: 0.99979
+Val Loss: 0.33158, Val Accuracy: 0.94698
+Anomalous Precision: 0.53527, Anomalous Recall: 0.95719, Anomalous F1 Score: 0.68659
+Training time for one epoch: 8.45 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99709  0.94632  0.97104  66898.0
+Anomalous      0.53527  0.95719  0.68659   4321.0
+accuracy       0.94698  0.94698  0.94698      NaN
+macro avg      0.76618  0.95175  0.82881  71219.0
+weighted avg   0.96907  0.94698  0.95378  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+Epoch 13/50
+Train Loss: 0.00098, Train Accuracy: 0.99979
+Val Loss: 0.11066, Val Accuracy: 0.99497
+Anomalous Precision: 0.97621, Anomalous Recall: 0.94006, Anomalous F1 Score: 0.95779
+Training time for one epoch: 8.44 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99614  0.99852  0.99733  66898.0
+Anomalous      0.97621  0.94006  0.95779   4321.0
+accuracy       0.99497  0.99497  0.99497      NaN
+macro avg      0.98617  0.96929  0.97756  71219.0
+weighted avg   0.99493  0.99497  0.99493  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+Epoch 14/50
+Train Loss: 0.00108, Train Accuracy: 0.99979
+Val Loss: 0.17462, Val Accuracy: 0.97148
+Anomalous Precision: 0.69020, Anomalous Recall: 0.96158, Anomalous F1 Score: 0.80360
+Training time for one epoch: 8.46 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99745  0.97212  0.98462  66898.0
+Anomalous      0.69020  0.96158  0.80360   4321.0
+accuracy       0.97148  0.97148  0.97148      NaN
+macro avg      0.84383  0.96685  0.89411  71219.0
+weighted avg   0.97881  0.97148  0.97364  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+Epoch 15/50
+Train Loss: 0.00107, Train Accuracy: 0.99980
+Val Loss: 0.09032, Val Accuracy: 0.98797
+Anomalous Precision: 0.86371, Anomalous Recall: 0.95186, Anomalous F1 Score: 0.90565
+Training time for one epoch: 8.44 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99687  0.99030  0.99357  66898.0
+Anomalous      0.86371  0.95186  0.90565   4321.0
+accuracy       0.98797  0.98797  0.98797      NaN
+macro avg      0.93029  0.97108  0.94961  71219.0
+weighted avg   0.98879  0.98797  0.98824  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+New best model saved as: best_model/best_model_20261027_213745.pth 
+
+Epoch 16/50
+Train Loss: 0.00089, Train Accuracy: 0.99984
+Val Loss: 0.08162, Val Accuracy: 0.98012
+Anomalous Precision: 0.77216, Anomalous Recall: 0.95371, Anomalous F1 Score: 0.85339
+Training time for one epoch: 8.46 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99696  0.98182  0.98934  66898.0
+Anomalous      0.77216  0.95371  0.85339   4321.0
+accuracy       0.98012  0.98012  0.98012      NaN
+macro avg      0.88456  0.96777  0.92136  71219.0
+weighted avg   0.98332  0.98012  0.98109  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+New best model saved as: best_model/best_model_20261027_213745.pth 
+
+Epoch 17/50
+Train Loss: 0.00094, Train Accuracy: 0.99979
+Val Loss: 0.07665, Val Accuracy: 0.99487
+Anomalous Precision: 0.97185, Anomalous Recall: 0.94284, Anomalous F1 Score: 0.95712
+Training time for one epoch: 8.47 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99631  0.99824  0.99727  66898.0
+Anomalous      0.97185  0.94284  0.95712   4321.0
+accuracy       0.99487  0.99487  0.99487      NaN
+macro avg      0.98408  0.97054  0.97720  71219.0
+weighted avg   0.99483  0.99487  0.99484  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+New best model saved as: best_model/best_model_20261027_213745.pth 
+
+Epoch 18/50
+Train Loss: 0.00101, Train Accuracy: 0.99981
+Val Loss: 0.23512, Val Accuracy: 0.97553
+Anomalous Precision: 0.73026, Anomalous Recall: 0.94608, Anomalous F1 Score: 0.82428
+Training time for one epoch: 8.56 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99645  0.97743  0.98685  66898.0
+Anomalous      0.73026  0.94608  0.82428   4321.0
+accuracy       0.97553  0.97553  0.97553      NaN
+macro avg      0.86336  0.96175  0.90556  71219.0
+weighted avg   0.98030  0.97553  0.97698  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+Epoch 19/50
+Train Loss: 0.00082, Train Accuracy: 0.99982
+Val Loss: 0.15271, Val Accuracy: 0.97627
+Anomalous Precision: 0.74089, Anomalous Recall: 0.93636, Anomalous F1 Score: 0.82723
+Training time for one epoch: 8.55 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99582  0.97885  0.98726  66898.0
+Anomalous      0.74089  0.93636  0.82723   4321.0
+accuracy       0.97627  0.97627  0.97627      NaN
+macro avg      0.86835  0.95760  0.90725  71219.0
+weighted avg   0.98035  0.97627  0.97755  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+Epoch 20/50
+Train Loss: 0.00055, Train Accuracy: 0.99987
+Val Loss: 0.15402, Val Accuracy: 0.98617
+Anomalous Precision: 0.84520, Anomalous Recall: 0.94515, Anomalous F1 Score: 0.89239
+Training time for one epoch: 8.55 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99643  0.98882  0.99261  66898.0
+Anomalous      0.84520  0.94515  0.89239   4321.0
+accuracy       0.98617  0.98617  0.98617      NaN
+macro avg      0.92081  0.96699  0.94250  71219.0
+weighted avg   0.98725  0.98617  0.98653  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+Epoch 21/50
+Train Loss: 0.00093, Train Accuracy: 0.99982
+Val Loss: 0.15813, Val Accuracy: 0.97498
+Anomalous Precision: 0.72441, Anomalous Recall: 0.94839, Anomalous F1 Score: 0.82141
+Training time for one epoch: 8.54 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99660  0.97670  0.98655  66898.0
+Anomalous      0.72441  0.94839  0.82141   4321.0
+accuracy       0.97498  0.97498  0.97498      NaN
+macro avg      0.86051  0.96254  0.90398  71219.0
+weighted avg   0.98008  0.97498  0.97653  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+Epoch 22/50
+Train Loss: 0.00073, Train Accuracy: 0.99984
+Val Loss: 0.15129, Val Accuracy: 0.97645
+Anomalous Precision: 0.73889, Anomalous Recall: 0.94631, Anomalous F1 Score: 0.82983
+Training time for one epoch: 8.52 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99647  0.97840  0.98735  66898.0
+Anomalous      0.73889  0.94631  0.82983   4321.0
+accuracy       0.97645  0.97645  0.97645      NaN
+macro avg      0.86768  0.96235  0.90859  71219.0
+weighted avg   0.98084  0.97645  0.97779  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+Epoch 23/50
+Train Loss: 0.00078, Train Accuracy: 0.99986
+Val Loss: 0.21885, Val Accuracy: 0.97739
+Anomalous Precision: 0.74758, Anomalous Recall: 0.94723, Anomalous F1 Score: 0.83565
+Training time for one epoch: 8.53 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99653  0.97934  0.98786  66898.0
+Anomalous      0.74758  0.94723  0.83565   4321.0
+accuracy       0.97739  0.97739  0.97739      NaN
+macro avg      0.87206  0.96329  0.91175  71219.0
+weighted avg   0.98143  0.97739  0.97863  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+Epoch 24/50
+Train Loss: 0.00087, Train Accuracy: 0.99982
+Val Loss: 0.10513, Val Accuracy: 0.98227
+Anomalous Precision: 0.79992, Anomalous Recall: 0.94376, Anomalous F1 Score: 0.86591
+Training time for one epoch: 8.44 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99632  0.98475  0.99051  66898.0
+Anomalous      0.79992  0.94376  0.86591   4321.0
+accuracy       0.98227  0.98227  0.98227      NaN
+macro avg      0.89812  0.96426  0.92821  71219.0
+weighted avg   0.98441  0.98227  0.98295  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+Epoch 25/50
+Train Loss: 0.00092, Train Accuracy: 0.99986
+Val Loss: 0.08125, Val Accuracy: 0.99573
+Anomalous Precision: 0.98573, Anomalous Recall: 0.94330, Anomalous F1 Score: 0.96405
+Training time for one epoch: 8.48 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99635  0.99912  0.99773  66898.0
+Anomalous      0.98573  0.94330  0.96405   4321.0
+accuracy       0.99573  0.99573  0.99573      NaN
+macro avg      0.99104  0.97121  0.98089  71219.0
+weighted avg   0.99570  0.99573  0.99569  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+New best-F1 model saved as: best_model/best_model_20261027_213745_bestF1.pth (val F1 0.96405)
+New best model saved as: best_model/best_model_20261027_213745.pth 
+
+Epoch 26/50
+Train Loss: 0.00102, Train Accuracy: 0.99981
+Val Loss: 0.14041, Val Accuracy: 0.97582
+Anomalous Precision: 0.73102, Anomalous Recall: 0.95163, Anomalous F1 Score: 0.82687
+Training time for one epoch: 8.43 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99681  0.97738  0.98700  66898.0
+Anomalous      0.73102  0.95163  0.82687   4321.0
+accuracy       0.97582  0.97582  0.97582      NaN
+macro avg      0.86392  0.96451  0.90693  71219.0
+weighted avg   0.98069  0.97582  0.97729  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+Epoch 27/50
+Train Loss: 0.00071, Train Accuracy: 0.99985
+Val Loss: 0.13486, Val Accuracy: 0.98696
+Anomalous Precision: 0.85511, Anomalous Recall: 0.94515, Anomalous F1 Score: 0.89788
+Training time for one epoch: 8.49 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99643  0.98966  0.99303  66898.0
+Anomalous      0.85511  0.94515  0.89788   4321.0
+accuracy       0.98696  0.98696  0.98696      NaN
+macro avg      0.92577  0.96740  0.94546  71219.0
+weighted avg   0.98786  0.98696  0.98726  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+Epoch 28/50
+Train Loss: 0.00091, Train Accuracy: 0.99985
+Val Loss: 0.13559, Val Accuracy: 0.97985
+Anomalous Precision: 0.77124, Anomalous Recall: 0.94955, Anomalous F1 Score: 0.85116
+Training time for one epoch: 8.43 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99669  0.98181  0.98919  66898.0
+Anomalous      0.77124  0.94955  0.85116   4321.0
+accuracy       0.97985  0.97985  0.97985      NaN
+macro avg      0.88397  0.96568  0.92018  71219.0
+weighted avg   0.98301  0.97985  0.98082  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+Epoch 29/50
+Train Loss: 0.00103, Train Accuracy: 0.99982
+Val Loss: 0.12283, Val Accuracy: 0.99458
+Anomalous Precision: 0.96968, Anomalous Recall: 0.94006, Anomalous F1 Score: 0.95464
+Training time for one epoch: 8.48 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99614  0.99810  0.99712  66898.0
+Anomalous      0.96968  0.94006  0.95464   4321.0
+accuracy       0.99458  0.99458  0.99458      NaN
+macro avg      0.98291  0.96908  0.97588  71219.0
+weighted avg   0.99453  0.99458  0.99454  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+Epoch 30/50
+Train Loss: 0.00102, Train Accuracy: 0.99982
+Val Loss: 0.21370, Val Accuracy: 0.97280
+Anomalous Precision: 0.70453, Anomalous Recall: 0.95024, Anomalous F1 Score: 0.80914
+Training time for one epoch: 8.48 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99671  0.97426  0.98536  66898.0
+Anomalous      0.70453  0.95024  0.80914   4321.0
+accuracy       0.97280  0.97280  0.97280      NaN
+macro avg      0.85062  0.96225  0.89725  71219.0
+weighted avg   0.97898  0.97280  0.97467  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+Epoch 31/50
+Train Loss: 0.00094, Train Accuracy: 0.99982
+Val Loss: 0.30725, Val Accuracy: 0.97440
+Anomalous Precision: 0.72343, Anomalous Recall: 0.93589, Anomalous F1 Score: 0.81606
+Training time for one epoch: 8.54 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99578  0.97689  0.98624  66898.0
+Anomalous      0.72343  0.93589  0.81606   4321.0
+accuracy       0.97440  0.97440  0.97440      NaN
+macro avg      0.85961  0.95639  0.90115  71219.0
+weighted avg   0.97926  0.97440  0.97592  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+Epoch 32/50
+Train Loss: 0.00106, Train Accuracy: 0.99980
+Val Loss: 0.48149, Val Accuracy: 0.96880
+Anomalous Precision: 0.66903, Anomalous Recall: 0.96135, Anomalous F1 Score: 0.78898
+Training time for one epoch: 8.51 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99743  0.96928  0.98315  66898.0
+Anomalous      0.66903  0.96135  0.78898   4321.0
+accuracy       0.96880  0.96880  0.96880      NaN
+macro avg      0.83323  0.96532  0.88607  71219.0
+weighted avg   0.97751  0.96880  0.97137  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+Epoch 33/50
+Train Loss: 0.00104, Train Accuracy: 0.99980
+Val Loss: 0.19692, Val Accuracy: 0.98022
+Anomalous Precision: 0.77712, Anomalous Recall: 0.94492, Anomalous F1 Score: 0.85285
+Training time for one epoch: 8.52 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99639  0.98250  0.98940  66898.0
+Anomalous      0.77712  0.94492  0.85285   4321.0
+accuracy       0.98022  0.98022  0.98022      NaN
+macro avg      0.88676  0.96371  0.92112  71219.0
+weighted avg   0.98309  0.98022  0.98111  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+Epoch 34/50
+Train Loss: 0.00099, Train Accuracy: 0.99979
+Val Loss: 0.12479, Val Accuracy: 0.99399
+Anomalous Precision: 0.95236, Anomalous Recall: 0.94839, Anomalous F1 Score: 0.95037
+Training time for one epoch: 8.54 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99667  0.99694  0.99680  66898.0
+Anomalous      0.95236  0.94839  0.95037   4321.0
+accuracy       0.99399  0.99399  0.99399      NaN
+macro avg      0.97451  0.97266  0.97359  71219.0
+weighted avg   0.99398  0.99399  0.99398  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+Epoch 35/50
+Train Loss: 0.00095, Train Accuracy: 0.99984
+Val Loss: 0.11047, Val Accuracy: 0.99611
+Anomalous Precision: 0.99245, Anomalous Recall: 0.94307, Anomalous F1 Score: 0.96713
+Training time for one epoch: 8.51 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99633  0.99954  0.99793  66898.0
+Anomalous      0.99245  0.94307  0.96713   4321.0
+accuracy       0.99611  0.99611  0.99611      NaN
+macro avg      0.99439  0.97130  0.98253  71219.0
+weighted avg   0.99610  0.99611  0.99606  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+New best-F1 model saved as: best_model/best_model_20261027_213745_bestF1.pth (val F1 0.96713)
+New best model saved as: best_model/best_model_20261027_213745.pth 
+
+Epoch 36/50
+Train Loss: 0.00072, Train Accuracy: 0.99983
+Val Loss: 0.41358, Val Accuracy: 0.97416
+Anomalous Precision: 0.71340, Anomalous Recall: 0.95973, Anomalous F1 Score: 0.81843
+Training time for one epoch: 8.48 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99734  0.97510  0.98609  66898.0
+Anomalous      0.71340  0.95973  0.81843   4321.0
+accuracy       0.97416  0.97416  0.97416      NaN
+macro avg      0.85537  0.96741  0.90226  71219.0
+weighted avg   0.98011  0.97416  0.97592  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+Epoch 37/50
+Train Loss: 0.00074, Train Accuracy: 0.99982
+Val Loss: 0.12781, Val Accuracy: 0.99381
+Anomalous Precision: 0.94762, Anomalous Recall: 0.95047, Anomalous F1 Score: 0.94905
+Training time for one epoch: 8.54 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99680  0.99661  0.99670  66898.0
+Anomalous      0.94762  0.95047  0.94905   4321.0
+accuracy       0.99381  0.99381  0.99381      NaN
+macro avg      0.97221  0.97354  0.97288  71219.0
+weighted avg   0.99382  0.99381  0.99381  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-04
+Epoch 38/50
+Train Loss: 0.00090, Train Accuracy: 0.99981
+Val Loss: 0.31364, Val Accuracy: 0.97803
+Anomalous Precision: 0.75275, Anomalous Recall: 0.94978, Anomalous F1 Score: 0.83986
+Training time for one epoch: 8.42 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99670  0.97985  0.98820  66898.0
+Anomalous      0.75275  0.94978  0.83986   4321.0
+accuracy       0.97803  0.97803  0.97803      NaN
+macro avg      0.87473  0.96482  0.91403  71219.0
+weighted avg   0.98190  0.97803  0.97920  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-05
+Epoch 39/50
+Train Loss: 0.00002, Train Accuracy: 0.99999
+Val Loss: 0.19572, Val Accuracy: 0.99520
+Anomalous Precision: 0.98160, Anomalous Recall: 0.93844, Anomalous F1 Score: 0.95954
+Training time for one epoch: 8.44 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99604  0.99886  0.99745  66898.0
+Anomalous      0.98160  0.93844  0.95954   4321.0
+accuracy       0.99520  0.99520  0.99520      NaN
+macro avg      0.98882  0.96865  0.97849  71219.0
+weighted avg   0.99516  0.99520  0.99515  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-05
+Epoch 40/50
+Train Loss: 0.00000, Train Accuracy: 1.00000
+Val Loss: 0.22623, Val Accuracy: 0.99337
+Anomalous Precision: 0.94954, Anomalous Recall: 0.94075, Anomalous F1 Score: 0.94513
+Training time for one epoch: 8.46 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99618  0.99677  0.99647  66898.0
+Anomalous      0.94954  0.94075  0.94513   4321.0
+accuracy       0.99337  0.99337  0.99337      NaN
+macro avg      0.97286  0.96876  0.97080  71219.0
+weighted avg   0.99335  0.99337  0.99336  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-05
+Epoch 41/50
+Train Loss: 0.00000, Train Accuracy: 1.00000
+Val Loss: 0.26901, Val Accuracy: 0.98930
+Anomalous Precision: 0.88964, Anomalous Recall: 0.94029, Anomalous F1 Score: 0.91427
+Training time for one epoch: 8.44 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99613  0.99247  0.99429  66898.0
+Anomalous      0.88964  0.94029  0.91427   4321.0
+accuracy       0.98930  0.98930  0.98930      NaN
+macro avg      0.94289  0.96638  0.95428  71219.0
+weighted avg   0.98967  0.98930  0.98944  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-05
+Epoch 42/50
+Train Loss: 0.00000, Train Accuracy: 1.00000
+Val Loss: 0.30332, Val Accuracy: 0.98707
+Anomalous Precision: 0.85880, Anomalous Recall: 0.94168, Anomalous F1 Score: 0.89833
+Training time for one epoch: 8.43 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99621  0.99000  0.99309  66898.0
+Anomalous      0.85880  0.94168  0.89833   4321.0
+accuracy       0.98707  0.98707  0.98707      NaN
+macro avg      0.92751  0.96584  0.94571  71219.0
+weighted avg   0.98787  0.98707  0.98735  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-05
+Epoch 43/50
+Train Loss: 0.00000, Train Accuracy: 1.00000
+Val Loss: 0.29533, Val Accuracy: 0.98748
+Anomalous Precision: 0.86533, Anomalous Recall: 0.93983, Anomalous F1 Score: 0.90104
+Training time for one epoch: 8.52 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99609  0.99055  0.99331  66898.0
+Anomalous      0.86533  0.93983  0.90104   4321.0
+accuracy       0.98748  0.98748  0.98748      NaN
+macro avg      0.93071  0.96519  0.94718  71219.0
+weighted avg   0.98816  0.98748  0.98772  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-05
+Epoch 44/50
+Train Loss: 0.00000, Train Accuracy: 1.00000
+Val Loss: 0.28222, Val Accuracy: 0.98814
+Anomalous Precision: 0.87376, Anomalous Recall: 0.94029, Anomalous F1 Score: 0.90581
+Training time for one epoch: 8.51 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99612  0.99123  0.99367  66898.0
+Anomalous      0.87376  0.94029  0.90581   4321.0
+accuracy       0.98814  0.98814  0.98814      NaN
+macro avg      0.93494  0.96576  0.94974  71219.0
+weighted avg   0.98870  0.98814  0.98834  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-05
+Epoch 45/50
+Train Loss: 0.00000, Train Accuracy: 1.00000
+Val Loss: 0.26151, Val Accuracy: 0.98948
+Anomalous Precision: 0.89236, Anomalous Recall: 0.94006, Anomalous F1 Score: 0.91559
+Training time for one epoch: 8.54 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99612  0.99268  0.99439  66898.0
+Anomalous      0.89236  0.94006  0.91559   4321.0
+accuracy       0.98948  0.98948  0.98948      NaN
+macro avg      0.94424  0.96637  0.95499  71219.0
+weighted avg   0.98982  0.98948  0.98961  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-05
+Epoch 46/50
+Train Loss: 0.00000, Train Accuracy: 1.00000
+Val Loss: 0.25089, Val Accuracy: 0.99055
+Anomalous Precision: 0.90805, Anomalous Recall: 0.93937, Anomalous F1 Score: 0.92344
+Training time for one epoch: 8.51 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99607  0.99386  0.99496  66898.0
+Anomalous      0.90805  0.93937  0.92344   4321.0
+accuracy       0.99055  0.99055  0.99055      NaN
+macro avg      0.95206  0.96661  0.95920  71219.0
+weighted avg   0.99073  0.99055  0.99063  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-05
+Epoch 47/50
+Train Loss: 0.00000, Train Accuracy: 1.00000
+Val Loss: 0.24477, Val Accuracy: 0.99092
+Anomalous Precision: 0.91337, Anomalous Recall: 0.93937, Anomalous F1 Score: 0.92618
+Training time for one epoch: 8.53 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99608  0.99424  0.99516  66898.0
+Anomalous      0.91337  0.93937  0.92618   4321.0
+accuracy       0.99092  0.99092  0.99092      NaN
+macro avg      0.95472  0.96681  0.96067  71219.0
+weighted avg   0.99106  0.99092  0.99097  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-05
+Epoch 48/50
+Train Loss: 0.00000, Train Accuracy: 1.00000
+Val Loss: 0.23912, Val Accuracy: 0.99118
+Anomalous Precision: 0.91767, Anomalous Recall: 0.93890, Anomalous F1 Score: 0.92816
+Training time for one epoch: 8.49 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99605  0.99456  0.99530  66898.0
+Anomalous      0.91767  0.93890  0.92816   4321.0
+accuracy       0.99118  0.99118  0.99118      NaN
+macro avg      0.95686  0.96673  0.96173  71219.0
+weighted avg   0.99129  0.99118  0.99123  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-05
+Epoch 49/50
+Train Loss: 0.00000, Train Accuracy: 1.00000
+Val Loss: 0.22372, Val Accuracy: 0.99301
+Anomalous Precision: 0.94651, Anomalous Recall: 0.93775, Anomalous F1 Score: 0.94211
+Training time for one epoch: 8.45 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99598  0.99658  0.99628  66898.0
+Anomalous      0.94651  0.93775  0.94211   4321.0
+accuracy       0.99301  0.99301  0.99301      NaN
+macro avg      0.97124  0.96716  0.96919  71219.0
+weighted avg   0.99298  0.99301  0.99299  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-05
+Epoch 50/50
+Train Loss: 0.00000, Train Accuracy: 1.00000
+Val Loss: 0.21201, Val Accuracy: 0.99438
+Anomalous Precision: 0.96891, Anomalous Recall: 0.93751, Anomalous F1 Score: 0.95295
+Training time for one epoch: 8.43 minutes
+The Memory initial allocated beform training: 52.24 MB
+Memory Used for training in this epoch: 174.48 MB
+
+
+Classification Report:
+
+             precision   recall f1-score  support
+Normal         0.99597  0.99806  0.99701  66898.0
+Anomalous      0.96891  0.93751  0.95295   4321.0
+accuracy       0.99438  0.99438  0.99438      NaN
+macro avg      0.98244  0.96779  0.97498  71219.0
+weighted avg   0.99433  0.99438  0.99434  71219.0
+------------ END of Epoch --------------
+
+Learning Rate: 5.0e-05
+Average Training Time per Epoch: 8.48678681699435 min
+Peak GPU Memoryy Allocated: 412.18 MB
+
+Ablation Study Completed
+Saved CSV: ablation_k_results.csv
+Saved Plot: ablation_plot_macro_f1_acc.png
+Results Summary:
+ k  macro_f1  test_acc
+32   0.93111   0.97991
+
+End of Ablation Study

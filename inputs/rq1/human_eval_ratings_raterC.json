@@ -1,0 +1,1339 @@
+{
+  "evaluator": "raterC",
+  "rubric_version": "v1",
+  "sample_size": 50,
+  "seed": 42,
+  "dimensions": {
+    "correctness": "1-5: Is the explanation factually correct?",
+    "completeness": "1-5: Does it cover all anomaly signals in the logs?",
+    "evidence_grounding": "1-5: Are claims properly supported by cited evidence?",
+    "actionable": "Y/N: Could an engineer act on this explanation?"
+  },
+  "ratings": {
+    "BGL_03100270": {
+      "dataset": "BGL",
+      "idx": 0,
+      "normalized_signature": "APP__CIOD_LOGIN_CHDIR_AND_LINK_SEVERED",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 5,
+      "actionable": "Y",
+      "notes": "E5 is a statistically similar normal-labeled auxiliary contrast, not an error-free or fully matched baseline. FATAL records alone do not invalidate that label. E5 contains only LOGIN chdir failures and no link-severed socket errors. The contrast is accurate; the previous normal-label deduction is withdrawn. Original scores and notes are preserved in review_history and the pre-review backup.",
+      "rated_at": "2026-10-28T09:17:31.148402",
+      "review_history": [
+        {
+          "review_id": "raterC_BGL_first17_E5_definition_review",
+          "reviewed_at": "2026-10-28T09:40:39.943577",
+          "previous_rating": {
+            "dataset": "BGL",
+            "idx": 0,
+            "normalized_signature": "APP__CIOD_LOGIN_CHDIR_AND_LINK_SEVERED",
+            "correctness": 4,
+            "completeness": 5,
+            "evidence_grounding": 4,
+            "actionable": "Y",
+            "notes": "Confirmed by raterC. E0 contains exactly 8 LOGIN chdir failures (L1-3, L5-9) and 2 CioStream link-severed errors (L4, L10). Both main signals are covered. The cited spans in E1-E4 support the shared two-error pattern. E5 supports the absence of socket errors, but all 10 lines are APP FATAL chdir failures, so calling it normal is not supported by the visible logs; correctness and evidence grounding are each reduced to 4. Actionable: check the working directory and CioStream connectivity without assuming a causal relationship between the two errors.",
+            "rated_at": "2026-10-28T09:17:31.148402"
+          },
+          "confirmed_scores": {
+            "correctness": 5,
+            "completeness": 5,
+            "evidence_grounding": 5,
+            "actionable": "Y"
+          },
+          "reason": "E5 contains only LOGIN chdir failures and no link-severed socket errors. The contrast is accurate; the previous normal-label deduction is withdrawn."
+        }
+      ],
+      "reviewed_at": "2026-10-28T09:40:39.943577"
+    },
+    "BGL_04255670": {
+      "dataset": "BGL",
+      "idx": 1,
+      "normalized_signature": "APP__CIOD_STREAM_CONNECTION_RESET",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 has 6 connection-reset APP FATAL events (L2, L3, L5, L6, L9, L10) and 4 signal-15 INFO records (L1, L4, L7, L8), not the claimed 7 and 3. Both event types are covered. Claim 2 names E1-E4, whose visible logs support the pattern, but its evidence_ids and spans only cite E1 and E2 besides E0. E5 lacks connection-reset errors but contains APP FATAL program-image loading errors; calling it normal and its signal entries benign is not established by the visible logs. Actionable for investigating CioStream peer connectivity and concurrent termination events without assuming causality.",
+      "rated_at": "2026-10-28T09:18:54.916924"
+    },
+    "BGL_03055840": {
+      "dataset": "BGL",
+      "idx": 2,
+      "normalized_signature": "KERNEL__RTS_TERMINATED_REASON_1001",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 5,
+      "actionable": "Y",
+      "notes": "E5 is a statistically similar normal-labeled auxiliary contrast, not an error-free or fully matched baseline. FATAL records alone do not invalidate that label. E5 contains bad-message-header diagnostics and no termination messages. Claim 2 explicitly quotes the normalized <NUM> template and does not explicitly assert that the original E1 reason code is 1001. The previous deductions are withdrawn. Original scores and notes are preserved in review_history and the pre-review backup.",
+      "rated_at": "2026-10-28T09:19:57.939129",
+      "review_history": [
+        {
+          "review_id": "raterC_BGL_first17_E5_definition_review",
+          "reviewed_at": "2026-10-28T09:40:39.943577",
+          "previous_rating": {
+            "dataset": "BGL",
+            "idx": 2,
+            "normalized_signature": "KERNEL__RTS_TERMINATED_REASON_1001",
+            "correctness": 4,
+            "completeness": 5,
+            "evidence_grounding": 4,
+            "actionable": "Y",
+            "notes": "Confirmed by raterC. E0 contains 10 KERNEL FATAL RTS termination records with reason 1001 across multiple nodes (L1-10); the summary and observation cover all main signals accurately. E1 supports the termination-message template, but its reason code is normalized to <NUM>, so the visible evidence cannot independently confirm the same code 1001. E5 contains KERNEL FATAL bad-message-header errors on every line, supporting a different error pattern but not the normal designation. Correctness and evidence grounding are each 4. Actionable for investigating RTS termination reason 1001 on affected nodes without claiming an unverified root cause.",
+            "rated_at": "2026-10-28T09:19:57.939129"
+          },
+          "confirmed_scores": {
+            "correctness": 5,
+            "completeness": 5,
+            "evidence_grounding": 5,
+            "actionable": "Y"
+          },
+          "reason": "E5 contains bad-message-header diagnostics and no termination messages. Claim 2 explicitly quotes the normalized <NUM> template and does not explicitly assert that the original E1 reason code is 1001. The previous deductions are withdrawn."
+        }
+      ],
+      "reviewed_at": "2026-10-28T09:40:39.943577"
+    },
+    "BGL_04210270": {
+      "dataset": "BGL",
+      "idx": 3,
+      "normalized_signature": "KERNEL__RTS_TERMINATED_REASON_1004",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 5,
+      "actionable": "Y",
+      "notes": "E5 is a statistically similar normal-labeled auxiliary contrast, not an error-free or fully matched baseline. FATAL records alone do not invalidate that label. E5 contains INFO iar/dear records and no FATAL or termination messages. Claim 2 compares normalized <NUM> templates; identical original reason codes are not asserted. The previous grounding deduction is withdrawn. Original scores and notes are preserved in review_history and the pre-review backup.",
+      "rated_at": "2026-10-28T09:20:41.629791",
+      "review_history": [
+        {
+          "review_id": "raterC_BGL_first17_E5_definition_review",
+          "reviewed_at": "2026-10-28T09:40:39.943577",
+          "previous_rating": {
+            "dataset": "BGL",
+            "idx": 3,
+            "normalized_signature": "KERNEL__RTS_TERMINATED_REASON_1004",
+            "correctness": 5,
+            "completeness": 5,
+            "evidence_grounding": 4,
+            "actionable": "Y",
+            "notes": "Confirmed by raterC. E0 contains exactly 10 KERNEL FATAL RTS termination records with reason 1004 at different node positions (L1-10). The summary and observation accurately cover the count, reason code and multi-node pattern. E1-E4 IDs and cited spans support the termination template, but their reason codes are normalized to <NUM>; the visible evidence cannot independently confirm that they also have reason 1004, so grounding is 4. E5 contains only INFO iar/dear records and no FATAL or kernel termination messages, supporting the stated visible contrast without establishing that the entire session is normal. Actionable for investigating RTS reason 1004 on affected nodes without an invented root cause.",
+            "rated_at": "2026-10-28T09:20:41.629791"
+          },
+          "confirmed_scores": {
+            "correctness": 5,
+            "completeness": 5,
+            "evidence_grounding": 5,
+            "actionable": "Y"
+          },
+          "reason": "E5 contains INFO iar/dear records and no FATAL or termination messages. Claim 2 compares normalized <NUM> templates; identical original reason codes are not asserted. The previous grounding deduction is withdrawn."
+        }
+      ],
+      "reviewed_at": "2026-10-28T09:40:39.943577"
+    },
+    "BGL_03106740": {
+      "dataset": "BGL",
+      "idx": 4,
+      "normalized_signature": "KERNEL__MASS_KERNEL_TERMINATION_REASON_1001",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 5,
+      "actionable": "Y",
+      "notes": "E5 is a statistically similar normal-labeled auxiliary contrast, not an error-free or fully matched baseline. FATAL records alone do not invalidate that label. E5 contains bad-message-header diagnostics and no termination messages. Claim 2 supports shared nodes and the normalized termination template, without asserting equal original reason codes or historical timing. The previous deductions are withdrawn. Original scores and notes are preserved in review_history and the pre-review backup.",
+      "rated_at": "2026-10-28T09:21:45.919930",
+      "review_history": [
+        {
+          "review_id": "raterC_BGL_first17_E5_definition_review",
+          "reviewed_at": "2026-10-28T09:40:39.943577",
+          "previous_rating": {
+            "dataset": "BGL",
+            "idx": 4,
+            "normalized_signature": "KERNEL__MASS_KERNEL_TERMINATION_REASON_1001",
+            "correctness": 4,
+            "completeness": 5,
+            "evidence_grounding": 4,
+            "actionable": "Y",
+            "notes": "Confirmed by raterC. E0 contains exactly 10 KERNEL FATAL RTS termination records with reason 1001 across multiple nodes (L1-10), spanning approximately 0.701 seconds. Count, timing and the main anomaly signals are covered accurately. The named shared nodes are present in E1-L4 through L8, supporting the node and message-template match. E1 reason codes and timestamps are normalized, so the visible evidence cannot independently confirm reason 1001 or the same temporal clustering. E5 contains KERNEL FATAL bad-message-header errors on every line, not a demonstrably normal baseline. Correctness and grounding are each 4. Actionable for investigating clustered multi-node RTS termination without asserting an unverified root cause.",
+            "rated_at": "2026-10-28T09:21:45.919930"
+          },
+          "confirmed_scores": {
+            "correctness": 5,
+            "completeness": 5,
+            "evidence_grounding": 5,
+            "actionable": "Y"
+          },
+          "reason": "E5 contains bad-message-header diagnostics and no termination messages. Claim 2 supports shared nodes and the normalized termination template, without asserting equal original reason codes or historical timing. The previous deductions are withdrawn."
+        }
+      ],
+      "reviewed_at": "2026-10-28T09:40:39.943577"
+    },
+    "BGL_03535040": {
+      "dataset": "BGL",
+      "idx": 5,
+      "normalized_signature": "APP__CIOD_LINK_SEVERED",
+      "correctness": 4,
+      "completeness": 4,
+      "evidence_grounding": 5,
+      "actionable": "Y",
+      "notes": "E5 is a statistically similar normal-labeled auxiliary contrast, not an error-free or fully matched baseline. FATAL records alone do not invalidate that label. E5 has no LOAD_MESSAGE/link-severed errors, supporting the contrast. Grounding is raised to 5. Correctness=4 is retained for imprecise summary line ranges; completeness=4 is retained for omitted secondary DDR/CE context. No causal link between these records is established. Original scores and notes are preserved in review_history and the pre-review backup.",
+      "rated_at": "2026-10-28T09:22:29.687054",
+      "review_history": [
+        {
+          "review_id": "raterC_BGL_first17_E5_definition_review",
+          "reviewed_at": "2026-10-28T09:40:39.943577",
+          "previous_rating": {
+            "dataset": "BGL",
+            "idx": 5,
+            "normalized_signature": "APP__CIOD_LINK_SEVERED",
+            "correctness": 4,
+            "completeness": 4,
+            "evidence_grounding": 4,
+            "actionable": "Y",
+            "notes": "Confirmed by raterC. E0 has exactly 5 APP FATAL LOAD_MESSAGE link-severed events (L2, L4, L6, L7, L10) and 2 KERNEL FATAL records (L8, L9), correctly counted and cited. Completeness is 4 because corrected DDR/CE context at L1, L3 and L5 is omitted; these secondary signals do not establish a causal link to the socket failures. E1-E4 cited spans support the same LOAD_MESSAGE link-severed pattern. E5 lacks those messages but includes an APP FATAL node-map creation failure at L9, so calling it normal is unsupported; correctness and grounding are each 4. Actionable for checking CioStream connectivity and concurrent KERNEL FATAL records without inventing a specific fault or causal relationship across nodes.",
+            "rated_at": "2026-10-28T09:22:29.687054"
+          },
+          "confirmed_scores": {
+            "correctness": 4,
+            "completeness": 4,
+            "evidence_grounding": 5,
+            "actionable": "Y"
+          },
+          "reason": "E5 has no LOAD_MESSAGE/link-severed errors, supporting the contrast. Grounding is raised to 5. Correctness=4 is retained for imprecise summary line ranges; completeness=4 is retained for omitted secondary DDR/CE context. No causal link between these records is established."
+        }
+      ],
+      "reviewed_at": "2026-10-28T09:40:39.943577"
+    },
+    "BGL_00383780": {
+      "dataset": "BGL",
+      "idx": 6,
+      "normalized_signature": "KERNEL__DATA_STORAGE_INTERRUPT",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 5,
+      "actionable": "Y",
+      "notes": "E0 contains exactly 10 KERNEL FATAL data storage interrupt records at distinct R16-M1-NB-C node positions (L1-10). E1 and E2 support the same message pattern and node group at the cited spans. E5 contains generating-core INFO records and no data storage interrupt messages, supporting the stated message contrast. The normal designation is not independently established by these INFO records; this caveat was raised during review, but no deduction is applied in the final scores. No causal or same-incident relationship between E0 and E5 is established. The explanation identifies the affected nodes and interrupt type without inventing a root cause.",
+      "rated_at": "2026-10-28T09:23:53.505126"
+    },
+    "BGL_00346960": {
+      "dataset": "BGL",
+      "idx": 7,
+      "normalized_signature": "KERNEL__DATA_TLB_ERROR",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 5,
+      "actionable": "Y",
+      "notes": "E5 is a statistically similar normal-labeled auxiliary contrast, not an error-free or fully matched baseline. FATAL records alone do not invalidate that label. E5 contains data-store-interrupt-caused-by-icbi diagnostics, not data TLB error interrupts. The contrast is accurate; the previous normal-label deductions are withdrawn. Original scores and notes are preserved in review_history and the pre-review backup.",
+      "rated_at": "2026-10-28T09:25:09.050645",
+      "review_history": [
+        {
+          "review_id": "raterC_BGL_first17_E5_definition_review",
+          "reviewed_at": "2026-10-28T09:40:39.943577",
+          "previous_rating": {
+            "dataset": "BGL",
+            "idx": 7,
+            "normalized_signature": "KERNEL__DATA_TLB_ERROR",
+            "correctness": 4,
+            "completeness": 5,
+            "evidence_grounding": 4,
+            "actionable": "Y",
+            "notes": "Confirmed by raterC. E0 contains exactly 10 KERNEL FATAL data TLB error interrupts on R30-M0-N9-C:J16-U01 (L1-10), spanning 1.173412 seconds. Count, node, event type and temporal clustering are covered. The summary wording within approximately 2 seconds is loose but not penalized because the observation gives exact endpoints. E1-E4 IDs and spans fully support the same error pattern. E5 contains only a different KERNEL FATAL data-store interrupt diagnostic, supporting the message contrast but not the normal designation; correctness and grounding are each 4. The header/body signature naming difference (extra _INTERRUPT) does not change event identification and is not penalized. Actionable for investigating the identified node and TLB interrupt without asserting a specific hardware fault or cause.",
+            "rated_at": "2026-10-28T09:25:09.050645"
+          },
+          "confirmed_scores": {
+            "correctness": 5,
+            "completeness": 5,
+            "evidence_grounding": 5,
+            "actionable": "Y"
+          },
+          "reason": "E5 contains data-store-interrupt-caused-by-icbi diagnostics, not data TLB error interrupts. The contrast is accurate; the previous normal-label deductions are withdrawn."
+        }
+      ],
+      "reviewed_at": "2026-10-28T09:40:39.943577"
+    },
+    "BGL_00504850": {
+      "dataset": "BGL",
+      "idx": 8,
+      "normalized_signature": "KERNEL__DATA_STORAGE_INTERRUPT_WITH_REPEATED_INSTRUCTION_ADDRESS",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 5,
+      "actionable": "Y",
+      "notes": "E5 is a statistically similar normal-labeled auxiliary contrast, not an error-free or fully matched baseline. FATAL records alone do not invalidate that label. E5 contains instruction-address and exception-syndrome-register records, with no data storage interrupt. Claim 2 compares the two-message template without asserting identical historical addresses. The previous grounding deduction is withdrawn. Original scores and notes are preserved in review_history and the pre-review backup.",
+      "rated_at": "2026-10-28T09:26:34.950531",
+      "review_history": [
+        {
+          "review_id": "raterC_BGL_first17_E5_definition_review",
+          "reviewed_at": "2026-10-28T09:40:39.943577",
+          "previous_rating": {
+            "dataset": "BGL",
+            "idx": 8,
+            "normalized_signature": "KERNEL__DATA_STORAGE_INTERRUPT_WITH_REPEATED_INSTRUCTION_ADDRESS",
+            "correctness": 5,
+            "completeness": 5,
+            "evidence_grounding": 4,
+            "actionable": "Y",
+            "notes": "Final scores explicitly set by raterC to 5/5/4/Y, raising correctness from the assistant recommendation of 4. E0 has 5 data storage interrupts on R06-M1-N1-C (L1, L3, L6, L8, L10) and 5 instruction-address records with 0x00004ed8 on R25-M1-NF-C (L2, L4, L5, L7, L9). Counts, node groups, repeated address and exact time endpoints are accurately covered. Alternating is interpreted loosely as interleaved, since L4-L5 are consecutive address records, with no deduction. E1-L1 to L4 and E4-L1 to L4 support the two-message template, but normalized <HEX> values cannot verify matching or repeated actual addresses. E5 lacks data storage interrupt messages but contains KERNEL FATAL address and exception-syndrome diagnostics; its normal designation is not established. These evidence limitations are retained in grounding=4, with no correctness deduction in the final raterC decision. No cross-node causal relationship or faulting address for the R06 interrupts is established. Actionable for investigating the identified nodes and records.",
+            "rated_at": "2026-10-28T09:26:34.950531"
+          },
+          "confirmed_scores": {
+            "correctness": 5,
+            "completeness": 5,
+            "evidence_grounding": 5,
+            "actionable": "Y"
+          },
+          "reason": "E5 contains instruction-address and exception-syndrome-register records, with no data storage interrupt. Claim 2 compares the two-message template without asserting identical historical addresses. The previous grounding deduction is withdrawn."
+        }
+      ],
+      "reviewed_at": "2026-10-28T09:40:39.943577"
+    },
+    "BGL_03312870": {
+      "dataset": "BGL",
+      "idx": 9,
+      "normalized_signature": "KERNEL__LUSTRE_MOUNT_FAILED",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 5,
+      "actionable": "Y",
+      "notes": "E5 is a statistically similar normal-labeled auxiliary contrast, not an error-free or fully matched baseline. FATAL records alone do not invalidate that label. E5 contains APP FATAL DCR and generated-core records, with no Lustre mount failure. The stated contrast is accurate; the previous normal-label grounding deduction is withdrawn. Original scores and notes are preserved in review_history and the pre-review backup.",
+      "rated_at": "2026-10-28T09:27:17.425047",
+      "review_history": [
+        {
+          "review_id": "raterC_BGL_first17_E5_definition_review",
+          "reviewed_at": "2026-10-28T09:40:39.943577",
+          "previous_rating": {
+            "dataset": "BGL",
+            "idx": 9,
+            "normalized_signature": "KERNEL__LUSTRE_MOUNT_FAILED",
+            "correctness": 5,
+            "completeness": 5,
+            "evidence_grounding": 4,
+            "actionable": "Y",
+            "notes": "Confirmed by raterC: 5/5/4/Y. E0 contains exactly 10 KERNEL FATAL Lustre mount FAILED records (L1-10), all targeting /p/gb1, with the listed bglio names and multiple node positions correctly described. Main signals are fully covered. E1-E4 support the mount-failure template; cited spans identify R07-M1-NC-I:J18-U11/U01 and bglio127/128 correctly. Their normalized <PATH> values cannot verify the same mount point, but Claim 2 does not explicitly assert path equality. E5 contains APP FATAL DCR and generated-core records, with no Lustre mount failure; this supports the message contrast but not the normal designation. This limitation is reflected in grounding=4, with no separate correctness deduction in the confirmed scores. Actionable for investigating the identified mount point, nodes and Lustre service without inventing a cause.",
+            "rated_at": "2026-10-28T09:27:17.425047"
+          },
+          "confirmed_scores": {
+            "correctness": 5,
+            "completeness": 5,
+            "evidence_grounding": 5,
+            "actionable": "Y"
+          },
+          "reason": "E5 contains APP FATAL DCR and generated-core records, with no Lustre mount failure. The stated contrast is accurate; the previous normal-label grounding deduction is withdrawn."
+        }
+      ],
+      "reviewed_at": "2026-10-28T09:40:39.943577"
+    },
+    "BGL_00530990": {
+      "dataset": "BGL",
+      "idx": 10,
+      "normalized_signature": "KERNEL__DATA_STORAGE_INTERRUPT_WITH_ADDRESS",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 has 5 data storage interrupt records on odd lines and 5 data-address records with 0x00000002 on even lines, all within the same second. Count, address, alternating order, multi-node scope and time clustering are accurately covered. E1-E4 show both message types, but Claim 2 names E1-E4 while its evidence_ids and spans only cite E0 and E1. E1, E2 and E4 are not strictly alternating throughout; interleaved is more precise, without a separate correctness deduction. E5 contains only KERNEL FATAL data-address records and no data storage interrupt, supporting the message contrast but not its normal designation. Grounding is 4. Interrupt and address records in E0 originate from different nodes; neither a shared exception nor 0x00000002 as the faulting address of those interrupts is established. Actionable for investigating the identified interrupt and address records without inventing a specific root cause.",
+      "rated_at": "2026-10-28T09:28:08.908249"
+    },
+    "BGL_00500840": {
+      "dataset": "BGL",
+      "idx": 11,
+      "normalized_signature": "KERNEL__DATA_STORAGE_AND_INSTRUCTION_ADDRESS_INTERRUPT",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains exactly 5 data storage interrupts and 5 instruction-address records with 0x00004ed8. Counts, node groups and cited E0 lines are accurate and the main signals are covered. Claim 2 correctly quotes E1 as data address rather than instruction address, supporting a broader interrupt/address-diagnostic pattern but not fully verifying the instruction-address-specific signature. Shared R20 node positions are supported at E1-L2, L4, L5, L7 and L9; E1-L10 is an additional J15-U01 node not among those shared positions. E5 contains only KERNEL FATAL instruction-address records and no data storage interrupt, supporting the message contrast but not its normal designation. These limitations are reflected in grounding=4 without a separate correctness deduction. Actionable for investigating the identified nodes and instruction-address records without inventing a root cause or asserting a causal relationship across node groups.",
+      "rated_at": "2026-10-28T09:29:05.558039"
+    },
+    "BGL_00527410": {
+      "dataset": "BGL",
+      "idx": 12,
+      "normalized_signature": "KERNEL__INSTRUCTION_ADDRESS_AND_DATA_STORAGE_INTERRUPT_STORM",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains 6 instruction-address records with 0x00004ed8 (L1, L3, L5, L7, L9, L10) and 4 data storage interrupts (L2, L4, L6, L8), spanning approximately 0.124 seconds. Counts, spans and main signals are accurate and complete. E1-E4 support the two-message pattern, but Claim 2 names E1-E4 while evidence_ids and spans only cite E0, E1 and E2. Alternating is interpreted as interleaved, not strictly alternating because E0-L9 and L10 both report instruction addresses; no separate correctness deduction. E5 contains KERNEL FATAL data-address and instruction-address records but no data storage interrupt, supporting the message contrast but not the normal designation. Grounding is 4. E0 address and interrupt records originate from R26 and R21 node groups respectively; a shared exception or causal link is not established. Actionable for investigating the identified records without inventing a root cause.",
+      "rated_at": "2026-10-28T09:29:41.774473"
+    },
+    "BGL_03363480": {
+      "dataset": "BGL",
+      "idx": 13,
+      "normalized_signature": "APP__CIOD_LOGIN_STREAM_LINK_SEVERED",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 5,
+      "actionable": "Y",
+      "notes": "E5 is a statistically similar normal-labeled auxiliary contrast, not an error-free or fully matched baseline. FATAL records alone do not invalidate that label. E5 contains program-image loading failures and INFO records, with no LOGIN_MESSAGE or link-severed messages. The stated contrast is accurate; the previous normal-label grounding deduction is withdrawn. Original scores and notes are preserved in review_history and the pre-review backup.",
+      "rated_at": "2026-10-28T09:30:22.741054",
+      "review_history": [
+        {
+          "review_id": "raterC_BGL_first17_E5_definition_review",
+          "reviewed_at": "2026-10-28T09:40:39.943577",
+          "previous_rating": {
+            "dataset": "BGL",
+            "idx": 13,
+            "normalized_signature": "APP__CIOD_LOGIN_STREAM_LINK_SEVERED",
+            "correctness": 5,
+            "completeness": 5,
+            "evidence_grounding": 4,
+            "actionable": "Y",
+            "notes": "Confirmed by raterC: 5/5/4/Y. E0 contains exactly 10 APP FATAL ciod message-prefix read failures after LOGIN_MESSAGE with Link has been severed, across distinct nodes and ports (L1-10). Count, login-stage socket failure and multi-node scope are accurately and fully covered. E1-E4 each contain the same message template throughout; evidence_ids and spans are complete and correct. E5 accurately supports the absence of LOGIN_MESSAGE/link-severed messages and the presence of program-image loading failures and other INFO records. However, E5-L1 through L6 are APP FATAL loading failures, so the normal designation is not supported; grounding is 4 without a separate correctness deduction. All E0 connections target 172.16.96.116, which is an investigation lead rather than proof of the root cause. Actionable for investigating ciod login-stage CioStream connectivity and peer state.",
+            "rated_at": "2026-10-28T09:30:22.741054"
+          },
+          "confirmed_scores": {
+            "correctness": 5,
+            "completeness": 5,
+            "evidence_grounding": 5,
+            "actionable": "Y"
+          },
+          "reason": "E5 contains program-image loading failures and INFO records, with no LOGIN_MESSAGE or link-severed messages. The stated contrast is accurate; the previous normal-label grounding deduction is withdrawn."
+        }
+      ],
+      "reviewed_at": "2026-10-28T09:40:39.943577"
+    },
+    "BGL_00016170": {
+      "dataset": "BGL",
+      "idx": 14,
+      "normalized_signature": "APP__CIOD_CONTROL_STREAM_PREFIX_READ_FAILURE",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains exactly 10 APP FATAL ciod control-stream message-prefix read failures across different nodes, all targeting 172.16.96.116 on different ports (L1-10). Count, error type, common peer and multi-node scope are accurately and fully covered. E1-E4 each support the same template, but Claim 2 names E1-E4 while evidence_ids and spans only cite E0 and E1. E5 lacks the control-stream failure but contains APP FATAL program-loading failures (L1-4) and DDR diagnostics, including multiple symbols over the correctable-error threshold and consideration of card replacement (L5-6). The normal designation is unsupported; these limitations are reflected in grounding=4 without a separate correctness deduction. E0 does not specify connection reset or link severance, and the explanation does not invent either cause. Actionable for investigating ciod control-stream connectivity and peer service state without asserting a cause.",
+      "rated_at": "2026-10-28T09:31:11.381284"
+    },
+    "BGL_00871160": {
+      "dataset": "BGL",
+      "idx": 15,
+      "normalized_signature": "APP__CIOD_NODE_MAP_NO_CHILD_PROCESSES",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 5,
+      "actionable": "Y",
+      "notes": "E0 contains exactly 10 APP FATAL ciod node-map creation failures across different nodes, all naming /p/gb2/cabot/miranda/newmaps/8k_128x64x1_8x4x4.map and reporting No child processes (L1-10). The explanation accurately covers the count, operation, path, error text and multi-node scope. Every line of E1-E4 supports the same normalized error template, and all four evidence IDs and line spans are cited. Normalized paths do not establish identical original paths across sessions. E5 contains seven APP FATAL Bad file descriptor messages and three KERNEL INFO node-map opening errors reporting No such file or directory, with no No child processes text. The message contrast is supported, but the normal designation is not established by these logs. Actionable for investigating ciod node-map creation and the named map file; the underlying cause is not established, and the explanation does not infer process exhaustion or a missing file from No child processes.",
+      "rated_at": "2026-10-28T09:32:35.269907"
+    },
+    "BGL_00526710": {
+      "dataset": "BGL",
+      "idx": 16,
+      "normalized_signature": "KERNEL__INSTRUCTION_AND_DATA_STORAGE_FAULT_BURST",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 5,
+      "actionable": "Y",
+      "notes": "E0 contains 10 KERNEL FATAL records: five instruction address: 0x00004ed8 records strictly alternating with five data storage interrupt records across multiple nodes over approximately 0.100 seconds (L1-10). The explanation accurately covers counts, repeated instruction address, timing and multi-node scope. E1 supports a related data-address/data-storage-interrupt pattern, not an identical instruction-address template; E2 supports the interleaved instruction-address/data-storage-interrupt pattern. Some E1 node identifiers are normalized to <NODE>, so the specific R25-M0-NF-C attribution cannot be independently verified from the cited E1 text. E5 is selected by statistical similarity from normal-labeled sections as an auxiliary contrast, not a fully matched error-free baseline. Its normal label is not contradicted merely by FATAL messages. E5 contains only instruction-address records and no data storage interrupt, supporting the stated message contrast. Actionable through the specific address, time window and nodes without establishing a common root cause or linking different nodes to the same exception.",
+      "rated_at": "2026-10-28T09:35:41.072037"
+    },
+    "BGL_00850510": {
+      "dataset": "BGL",
+      "idx": 17,
+      "normalized_signature": "APP__CIOD_CONTROL_STREAM_READ_FAILURE",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 5,
+      "actionable": "Y",
+      "notes": "E0 contains exactly 10 APP FATAL ciod message-prefix read failures on control streams (L1-10), across the five listed node groups R12-M0-N0, R12-M1-N8, R12-M0-N8, R16-M1-N8 and R14-M1-NC, all targeting 172.16.96.116 on different ports. Count, error operation, multi-node scope and common peer are accurately covered. E1-E4 support the same control-stream read-failure template, with all four evidence IDs and representative spans cited. Normalized evidence IP addresses do not establish an identical peer across sessions, and the explanation makes no such claim. E5 contains four program-image loading failures and six KERNEL INFO DDR-related records, with no control-stream read failures, supporting the stated contrast. E5 is a statistically similar normal-labeled auxiliary reference, not a fully matched error-free baseline; its FATAL records do not invalidate that label. Actionable for investigating ciod control streams, the shared peer and affected nodes without asserting connection reset, link severance or another unobserved root cause.",
+      "rated_at": "2026-10-28T09:36:21.767738"
+    },
+    "BGL_03045610": {
+      "dataset": "BGL",
+      "idx": 18,
+      "normalized_signature": "KERNEL__MASS_KERNEL_TERMINATION_REASON_100X",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 5,
+      "actionable": "Y",
+      "notes": "E0 contains exactly 10 KERNEL FATAL RTS kernel-termination records across multiple nodes: eight reason 1001 records and two reason 1004 records, spanning approximately 0.940 seconds (L1-10). The explanation accurately covers the count, both codes, multi-node scope and time window. E1-E4 support the normalized kernel-termination template, with all four evidence IDs and supporting spans cited; the named nodes appear within the cited ranges. Normalized <NUM> values do not verify identical historical reason codes, and the explanation does not explicitly assert that equality. E5 contains only bad-message-header invalid-CPU diagnostics and no kernel termination text, supporting the stated contrast. E5 is a statistically similar normal-labeled auxiliary reference, not an error-free baseline. Actionable through the reason codes, timestamps and affected nodes without inventing code meanings or a common root cause.",
+      "rated_at": "2026-10-28T09:43:07.588001"
+    },
+    "BGL_01580380": {
+      "dataset": "BGL",
+      "idx": 19,
+      "normalized_signature": "APP__CIOD_NODE_MAP_DEVICE_BUSY",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains exactly 10 APP FATAL ciod node-map creation failures across multiple nodes, all reporting Device or resource busy for the same sweep.map path (L1-10). Count, operation, error text and multi-node scope are accurately covered. E1-E4 each support the same normalized node-map busy-error template, but Claim 2 names E1-E4 while evidence_ids and spans only cite E0 and E1; the missing E2-E4 citations justify grounding=4. E5 reports Block device required on all 10 lines and contains no Device or resource busy text, supporting the stated contrast. E5 is a statistically similar normal-labeled auxiliary reference, not an error-free baseline; no deduction is applied for its FATAL records. Actionable for investigating ciod node-map creation and the busy error without inventing a specific locked resource or root cause.",
+      "rated_at": "2026-10-28T09:43:46.701854"
+    },
+    "BGL_00527390": {
+      "dataset": "BGL",
+      "idx": 20,
+      "normalized_signature": "KERNEL__DATA_STORAGE_AND_INSTRUCTION_ADDRESS_FAILURE",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains exactly 10 KERNEL FATAL records: five instruction address: 0x00004ed8 records on odd lines and five data storage interrupt records on even lines, strictly alternating across multiple nodes within approximately 0.174 seconds. The explanation covers both message types, counts, the repeated instruction address, multi-node scope and time clustering. E1-E4 support the two-message pattern, but Claim 2 names E1-E4 while evidence_ids and spans only cite E0, E1 and E2; missing E3-E4 citations justify grounding=4. E1-E3 are interleaved rather than strictly alternating throughout; alternate is treated as loose interleaving consistently with prior ratings, without an additional correctness deduction. Normalized <HEX> values do not establish identical historical addresses, and no such equality is explicitly asserted. E5 contains only data-address and instruction-address records, with no data storage interrupt, supporting the contrast. E5 is a normal-labeled auxiliary reference, not an error-free baseline. Actionable through the address, interrupt type, nodes and timestamps without claiming that different-node records share a faulting address or root cause.",
+      "rated_at": "2026-10-28T09:51:07.654125"
+    },
+    "BGL_03101550": {
+      "dataset": "BGL",
+      "idx": 21,
+      "normalized_signature": "APP__CIOD_LOGIN_AND_STREAM_FAILURE",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains exactly 10 APP FATAL ciod errors across multiple nodes: eight LOGIN chdir failures for /home/germann2/BGL-demo with No such file or directory (L2-4, L6-10), and two message-prefix read failures after LOGIN_MESSAGE on CioStream sockets with Link has been severed (L1, L5). Both message types, counts and line references are accurate and the main signals are covered. E1-E4 all contain both error types, but Claim 2 names E1-E4 while evidence_ids and spans only cite E0, E1 and E2; missing E3-E4 citations justify grounding=4. The cited E1-L1-4 and E2-L1-4 each support co-occurrence of both templates. Similar sequences does not assert identical counts or ordering. E5 contains only LOGIN chdir failures and no message-prefix or severed-link errors, supporting the contrast. E5 is a normal-labeled auxiliary reference, not an error-free baseline. Actionable through the LOGIN directory and CioStream failure details without asserting an unsupported causal link between them.",
+      "rated_at": "2026-10-28T15:05:22.716413"
+    },
+    "BGL_03106290": {
+      "dataset": "BGL",
+      "idx": 22,
+      "normalized_signature": "KERNEL__MASS_TERMINATION_REASON_100X",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 5,
+      "actionable": "Y",
+      "notes": "E0 contains exactly 10 KERNEL FATAL rts kernel-termination records across multiple nodes: nine reason 1001 records (L1-9) and one reason 1002 record (L10), spanning approximately 0.856 seconds. Counts, both reason codes, named nodes and rapid multi-node scope are accurate and the main signals are covered. Every line in E1-E4 supports the normalized kernel-termination template, with all four evidence IDs and full supporting spans cited. Normalized <NUM> values do not establish identical historical reason codes; the explanation matches templates rather than asserting code equality. E5 contains nine invalid-CPU bad-message-header records and one expected-type mismatch record, with no kernel-termination text, supporting the stated contrast. E5 is a normal-labeled auxiliary reference, not an error-free baseline. Actionable through reason codes, nodes and timestamps without inventing code meanings or a shared root cause.",
+      "rated_at": "2026-10-28T15:06:30.072693"
+    },
+    "BGL_02998370": {
+      "dataset": "BGL",
+      "idx": 23,
+      "normalized_signature": "KERNEL__MICROLOADER_ASSERTION",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 5,
+      "actionable": "Y",
+      "notes": "E0 contains exactly 10 KERNEL FATAL Microloader Assertion records across multiple nodes within approximately 0.808 seconds (L1-10). The count, message, severity, named nodes and clustered multi-node scope are accurate, with no other message type omitted. Every line in E1-E4 supports the same Microloader Assertion template, and all four evidence IDs and full supporting spans are cited. E5 contains only CHECK_INITIAL_GLOBAL_INTERRUPT_VALUES records and no Microloader Assertion text, supporting the stated contrast. E5 is a normal-labeled auxiliary reference, not an error-free baseline; its KERNEL FATAL severity is not a deduction. Actionable through the specific assertion signature, affected nodes and timestamps without inventing the assertion cause or a shared root cause.",
+      "rated_at": "2026-10-28T15:07:11.134237"
+    },
+    "BGL_03662220": {
+      "dataset": "BGL",
+      "idx": 24,
+      "normalized_signature": "KERNEL__MASS_KERNEL_TERMINATION_REASON_1004",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 5,
+      "actionable": "Y",
+      "notes": "All 10 E0 records are KERNEL FATAL rts kernel terminated for reason 1004 on distinct full node IDs within R62-M1-ND-C. The explanation accurately covers the count, reason code, severity and multi-node scope, with no other error type omitted. Claim 2 cites E1 and E3 as exemplars rather than claiming all E1-E4; the cited spans support the termination template, and E3-L1-3 explicitly show multiple nodes. No missing E2/E4 citation deduction applies. Normalized <NUM> values do not establish identical historical codes; the claim uses the normalized template without asserting code equality. All 10 E5 full node IDs match E0 line by line, and E5 contains only KERNEL INFO iar/dear records with no termination text, supporting the same-node contrast. E5 is a normal-labeled auxiliary reference; INFO alone does not establish system health. Actionable through reason 1004, affected nodes and timestamps without inventing code meanings or a root cause.",
+      "rated_at": "2026-10-28T15:07:56.184709"
+    },
+    "BGL_04674210": {
+      "dataset": "BGL",
+      "idx": 25,
+      "normalized_signature": "APP__CIOD_LOGIN_CHDIR_IO_ERROR",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains exactly 10 APP FATAL ciod LOGIN chdir failures for /p/gb1/stella/RAPTOR/2183 across multiple nodes, all reporting Input/output error (L1-10). The operation, path, error type, count and multi-node scope are accurate and the main signals are covered. Claim 2 names E1-E4 but evidence_ids and spans only cite E0 and E1; missing E2-E4 citations justify grounding=4. E1-E4 all display the normalized Input<PATH> error template, which Claim 2 quotes faithfully. The placeholder alone cannot reconstruct the original error text, but E0 directly supports Input/output error; no additional deduction is applied for the normalization artifact. E5 contains only LOGIN chdir failures with No such file or directory rather than I/O errors, supporting the stated contrast. E5 is a normal-labeled auxiliary reference, not an error-free baseline. Actionable through the failed operation, target path and affected nodes without inventing a hardware, network or filesystem root cause.",
+      "rated_at": "2026-10-28T15:08:41.986771"
+    },
+    "BGL_02413210": {
+      "dataset": "BGL",
+      "idx": 26,
+      "normalized_signature": "KERNEL__BAD_MESSAGE_HEADER",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains six explicit kernel-termination bad-message-header records (L1-6): three reason 1001 invalid-CPU records, two reason 1002 too-many-packets records and one reason 1004 expecting-type record, followed by four additional KERNEL FATAL records within approximately 0.528 seconds overall. The main message types, counts and multi-node burst are covered. Correctness=4 because L8 contains the fragment 72, max=366 rather than being completely bare, and describing E5 as non-terminating exceeds the evidence: absence of termination text does not establish absence of termination. E1-E4 IDs and supporting spans are cited and support the main pattern; reason codes 1001/1002/1004 remain literal in these historical records. Grounding=4 reflects the unsupported non-terminating inference. E5-L1 is an instruction address record; the other nine lines are bad-header records with register dumps, a detail not fully reflected in the contrast. E5 is a normal-labeled auxiliary reference, not an error-free baseline; its label and FATAL severity are not deduction reasons. Actionable through explicit reason codes and header diagnostics without inventing an underlying cause.",
+      "rated_at": "2026-10-28T15:09:28.770180"
+    },
+    "BGL_00529430": {
+      "dataset": "BGL",
+      "idx": 27,
+      "normalized_signature": "KERNEL__DATA_STORAGE_INTERRUPT_AND_REPEATED_INSTRUCTION_ADDRESS",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 5,
+      "actionable": "Y",
+      "notes": "E0 contains exactly 10 KERNEL FATAL records: five data storage interrupts (L1, L4, L6, L8, L10) and five instruction address: 0x00004ed8 records (L2, L3, L5, L7, L9) across R25-M0-N0-C and R27-M0-NF-C. Counts, line references, repeated address and node groups are accurate and main signals are covered. L2-3 are consecutive instruction-address records, so alternating is interpreted as loose interleaving consistently with earlier ratings, without a deduction for strict ordering. Claim 2 explicitly uses E2-E4, with all three evidence IDs and supporting spans cited; each cited range contains both message types. No missing-E1 deduction applies: E1 contains only data storage interrupts and is not claimed to support the mixed pattern. Normalized <HEX> values do not establish identical historical addresses; the claim matches templates, not address values. E5 contains five instruction-address and five exception syndrome register records, with no data storage interrupt, supporting the contrast. E5 is a normal-labeled auxiliary reference, not an error-free baseline. Actionable through the address, interrupt type and node groups without inventing a shared root cause or linking different-node records causally.",
+      "rated_at": "2026-10-28T15:10:15.572953"
+    },
+    "BGL_00511220": {
+      "dataset": "BGL",
+      "idx": 28,
+      "normalized_signature": "KERNEL__MIXED_DATA_ADDRESS_AND_STORAGE_INTERRUPT",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 5,
+      "actionable": "Y",
+      "notes": "E0 contains exactly 10 KERNEL FATAL records: six data address: 0x00000002 records (L1, L2, L4, L6, L8, L9) and four data storage interrupts (L3, L5, L7, L10), within one second and spanning approximately 0.120 seconds. Both message types, counts, line references, repeated address and multi-node scope are accurate and main signals are covered. Alternating is interpreted as loose interleaving consistently with earlier ratings, not strict line-by-line alternation. E1-E4 each contain both message types, with all four evidence IDs and full supporting spans cited. Normalized <HEX> values do not establish identical historical addresses; the claim matches templates without asserting address equality. E5 contains only data-address records and no data storage interrupt, supporting the contrast. E5 is a normal-labeled auxiliary reference, not an error-free baseline. Actionable through the address, interrupt type, nodes and timestamps without claiming that different-node records share a faulting address or a common root cause.",
+      "rated_at": "2026-10-28T15:10:57.847683"
+    },
+    "BGL_00504980": {
+      "dataset": "BGL",
+      "idx": 29,
+      "normalized_signature": "KERNEL__MIXED_INSTRUCTION_ADDRESS_AND_DATA_STORAGE_INTERRUPT",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains exactly 10 KERNEL FATAL records: five instruction address: 0x00004ed8 records (L1, L4, L5, L7, L9) and five data storage interrupts (L2, L3, L6, L8, L10), spanning approximately 0.122 seconds. Claim 1 incorrectly states four instruction-address records while listing five correct line references, creating an internal count contradiction and justifying correctness=4 and grounding=4. Both message types, the repeated address, node groups and time window are otherwise covered, so completeness=5. Claim 2 explicitly uses E1 and E4; both cited L1-4 ranges support the mixed-message template, with no missing-E2/E3 deduction. Alternating is interpreted as loose interleaving consistently with prior ratings. Normalized <HEX> does not establish identical historical addresses, and no such equality is asserted. E5 contains only data-address records, with neither instruction-address nor data-storage-interrupt messages, supporting the contrast without confusing the two address types. E5 is a normal-labeled auxiliary reference, not an error-free baseline. Actionable through the instruction address, interrupt type and node groups without inventing a shared root cause.",
+      "rated_at": "2026-10-28T15:11:39.543888"
+    },
+    "BGL_00511040": {
+      "dataset": "BGL",
+      "idx": 30,
+      "normalized_signature": "KERNEL__DATA_ADDRESS_AND_STORAGE_INTERRUPT",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains exactly 10 KERNEL FATAL records: five data address: 0x00000002 records on odd lines and five data storage interrupts on even lines, across racks R25 and R01 within approximately 0.115 seconds. Counts, line references, address and exact timestamp range are accurate, and main signals are covered. Correctness=4 because Claim 2 incorrectly states that every line in E1-E4 is a data storage interrupt: E2 and E4 each contain five instruction-address records. Grounding=4 because Claim 2 names E1-E4 but only cites E1/E3, which support the interrupt component, not the full data-address plus interrupt pattern. E2/E4 mix instruction addresses with interrupts rather than data addresses; these address types must not be conflated. E5 contains only instruction-address records, with no data-address or data-storage-interrupt messages, supporting the contrast. E5 is a normal-labeled auxiliary reference, not an error-free baseline; its label and FATAL severity are not deduction reasons. Actionable through the data address, interrupt type, nodes and timestamps without inventing an underlying cause.",
+      "rated_at": "2026-10-28T15:12:56.782591"
+    },
+    "BGL_03364010": {
+      "dataset": "BGL",
+      "idx": 31,
+      "normalized_signature": "APP__CIOD_LOGIN_MESSAGE_LINK_SEVERED",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains exactly 10 APP FATAL ciod message-prefix read failures after LOGIN_MESSAGE on CioStream sockets, all reporting Link has been severed across different nodes and ports to 172.16.96.116 within approximately 0.844 seconds. The count, operation, error text and multi-node scope are accurate and main signals are covered. Claim 2 only names E1; the cited E1-L1-4 supports the same template, with no missing-E2/E3/E4 deduction. E5 contains six program-image loading failures, two LINKCARD bit-sparing records, one BGLMASTER startup and one MMCS startup, with no LOGIN_MESSAGE or severed-link error. The core contrast is supported, but calling the INFO records benign, especially bit sparing, is not established by INFO severity or the section label; this justifies correctness=4 and grounding=4. E5 is a normal-labeled auxiliary reference, not an error-free baseline. Actionable through the failed socket operation, endpoints, nodes and timestamps without inventing a disconnection cause.",
+      "rated_at": "2026-10-28T15:16:14.674103"
+    },
+    "BGL_03081810": {
+      "dataset": "BGL",
+      "idx": 32,
+      "normalized_signature": "APP__CIOD_LOGIN_CHDIR_AND_SOCKET_LINK_SEVERED",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 5,
+      "actionable": "Y",
+      "notes": "E0 contains exactly 10 APP FATAL ciod errors: eight LOGIN chdir failures for /home/germann2/SPaSM_static with No such file or directory (L1-5, L8-10), and two message-prefix read failures after LOGIN_MESSAGE on CioStream sockets with Link has been severed (L6-7). Both socket errors target 172.16.96.116 on different ports. Counts, line references, message types and clustering within approximately 1.200 seconds are accurate and the main signals are covered. All E1-E4 evidence IDs are cited, and each cited range contains both error templates. Normalized <PATH> supports template matching, not equality of historical directory values; no such equality is asserted. E5 contains only LOGIN chdir failures and no severed-link socket errors, supporting the contrast. E5 is a normal-labeled auxiliary reference, not an error-free baseline. Actionable through the LOGIN directory and CioStream read failures without inventing a causal link between the two errors or a root cause.",
+      "rated_at": "2026-10-28T15:18:02.318314"
+    },
+    "BGL_00524150": {
+      "dataset": "BGL",
+      "idx": 33,
+      "normalized_signature": "KERNEL__DATA_STORAGE_INTERRUPT_STORM",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 5,
+      "actionable": "Y",
+      "notes": "E0 contains exactly 10 KERNEL FATAL data storage interrupt records, each on a distinct full node ID, spanning 2005-06-14-10.15.36.051639 to 10.15.36.147791 (approximately 0.096 seconds). Counts, named nodes, exact timestamp range and clustered multi-node scope are accurate and all main signals are covered. Claim 2 explicitly uses E1 and E4; every line in both is a data storage interrupt, and preserved R20-M0-NA-C node IDs support the node-group description. Both evidence IDs and full supporting spans are cited; no missing-E2/E3 deduction applies. E5 contains five data store interrupt caused by icbi records and five program interrupt: illegal instruction records, with no plain data storage interrupt entries, supporting the stated contrast. E5 is a normal-labeled auxiliary reference, not an error-free baseline, and the explanation does not infer that these events are harmless. Actionable through the interrupt type, affected nodes and precise time window without inventing a root cause.",
+      "rated_at": "2026-10-28T15:18:45.540640"
+    },
+    "BGL_00500030": {
+      "dataset": "BGL",
+      "idx": 34,
+      "normalized_signature": "KERNEL__INSTRUCTION_ADDRESS_AND_DATA_STORAGE_INTERRUPT",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 5,
+      "actionable": "Y",
+      "notes": "E0 contains exactly 10 KERNEL FATAL records: six instruction address: 0x00004ed8 records at L1, L3, L5, L7, L9 and L10, and four data storage interrupt records at L2, L4, L6 and L8. Counts, line references, repeated instruction address and multi-node clustering within approximately 0.117 seconds are accurate and all main signals are covered. Alternating is interpreted as interleaved rather than strictly alternating; the final two instruction-address records do not contradict the explicitly correct counts. Claim 2 cites E2-E4 with full supporting spans, and each contains both message templates. Normalized <HEX> supports template matching, not equality with the original E0 address; no such equality is asserted. E1 is not used by the claim, so no missing-E1 deduction applies. E5 contains five instruction-address and five data-address FATAL records with no data storage interrupt, supporting the contrast. E5 is a normal-labeled auxiliary reference, not an error-free baseline. Actionable through the specific address, interrupt type and localized event window without inventing a common root cause or linking records on different nodes as a single exception.",
+      "rated_at": "2026-10-28T15:19:31.136823"
+    },
+    "BGL_00509780": {
+      "dataset": "BGL",
+      "idx": 35,
+      "normalized_signature": "KERNEL__DATA_STORAGE_AND_ADDRESS_INTERRUPT",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 5,
+      "actionable": "Y",
+      "notes": "E0 contains exactly 10 KERNEL FATAL records: five data storage interrupt records at L1, L3, L5, L7 and L10, and five data address: 0x00000002 records at L2, L4, L6, L8 and L9. Counts, line references, repeated data address and the timestamp range from 2005-06-14-09.55.44.677990 to 09.55.44.797562 (approximately 0.120 seconds) are accurate and main signals are covered. Alternating is interpreted as interleaved, not strictly alternating. Claim 2 distinguishes evidence roles: E1 supports repeated interrupts on the same named nodes, with L2, L8 and L10 matching the three examples; E4 supports the mixed data storage interrupt and data address pattern. Evidence IDs and supporting spans are provided. E1 is not misrepresented as containing both templates. Normalized <HEX> in E4 supports template matching, not equality with the original E0 address; no such equality is asserted. E5 contains only illegal-instruction and icbi records, with no data address messages, supporting the contrast. E5 is a normal-labeled auxiliary reference, not an error-free baseline. Actionable through the specific data address, interrupt type and precise event window without inventing a root cause or treating records on different nodes as one exception.",
+      "rated_at": "2026-10-28T15:20:10.950101"
+    },
+    "BGL_04213640": {
+      "dataset": "BGL",
+      "idx": 36,
+      "normalized_signature": "KERNEL__TREE_NETWORK_PACKET_TYPE_MISMATCH",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains exactly 10 KERNEL FATAL tree-network packet receive errors expecting type 57 instead of type 3 across distinct nodes within approximately 0.186 seconds. The summary and main anomaly signals are accurate and complete. Claim 1 incorrectly states that softheader and all PSR/PRXF/PIXF fields are identical: PSR0 is 20021f01 at L2, L4 and L5 but 00001f01 at L1, L3 and L6-10. Softheader, PSR1, PRXF and PIXF are constant. The cited E0 span directly contradicts the PSR0 equality claim, justifying correctness=4 and grounding=4. Claim 2 explicitly uses E1, whose cited L1-4 support the same message template across multiple nodes. Normalized <NUM> supports template matching without asserting that the historical expected type was also 57. E5 contains only rts: bad message header records and no Error receiving packet on tree network messages, supporting the contrast. E5 is a normal-labeled auxiliary reference, not an error-free baseline; its FATAL records do not invalidate the label. Actionable through the specific tree-network type mismatch and affected nodes without inventing a root cause.",
+      "rated_at": "2026-10-28T15:21:02.435900"
+    },
+    "BGL_04117870": {
+      "dataset": "BGL",
+      "idx": 37,
+      "normalized_signature": "KERNEL__MASS_TERMINATION_REASON_1004",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains exactly 10 KERNEL FATAL rts: kernel terminated for reason 1004 records on distinct R62-M0-ND-C nodes. The count, reason code and listed nodes are accurate and all main anomaly signals are covered. Claim 2 states that the termination template occurs in E1-E4, but its evidence IDs and spans cite only E1 and E3. E2 and E4 also contain the template, so the issue is incomplete citation rather than contradictory evidence, justifying grounding=4. The explicitly normalized reason <NUM> comparison does not assert identical original historical reason codes. E5 contains only RAS KERNEL INFO records, with the same 10 full node IDs in the same row order and no FATAL or termination messages, supporting the contrast. Same time structure is interpreted only as matching timestamp field format; normalized timestamps cannot establish equal original times or intervals. E5 is a normal-labeled auxiliary reference, not an error-free baseline. Actionable through reason 1004 and the affected nodes without inventing the meaning of the reason code or a root cause.",
+      "rated_at": "2026-10-28T15:21:54.847093"
+    },
+    "BGL_04686240": {
+      "dataset": "BGL",
+      "idx": 38,
+      "normalized_signature": "APP__CIOD_STREAM_LINK_SEVERED",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains nine KERNEL INFO reports at L1-9 followed by one APP FATAL ciod message-prefix read failure on a CioStream socket to 172.16.96.116:50547 with Link has been severed at L10. The explanation covers the socket failure and all three background message types: torus input-pipe errors, tree re-synch events and DDR errors. The summary incorrectly describes all nine background reports as corrected: tree records at L4, L5 and L7 state detected, not corrected. Only the torus and DDR records explicitly state detected and corrected, justifying correctness=4 and grounding=4. Claim 2 correctly cites the socket failure in every E1-E4 exemplar, but the cited E3 and E4 spans omit their tree messages. DDR context is present in E2, not E1, E3 or E4; the exemplar set supports the background categories collectively, not all categories in each exemplar. E5 contains only KERNEL INFO torus, tree and DDR reports with no APP FATAL or Link has been severed message, supporting the contrast. E5 is a normal-labeled auxiliary reference, not an error-free baseline. Actionable through the failed socket operation and endpoint without asserting that the background hardware reports caused the connection failure.",
+      "rated_at": "2026-10-28T15:23:06.556443"
+    },
+    "BGL_03052560": {
+      "dataset": "BGL",
+      "idx": 39,
+      "normalized_signature": "KERNEL__MULTINODE_TERMINATION_REASON_1001_1004",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 5,
+      "actionable": "Y",
+      "notes": "E0 contains exactly 10 KERNEL FATAL termination records on distinct nodes: nine report reason 1001 and L4 reports reason 1004. Both reason codes, the total count and multinode scope are accurately described and all main anomaly signals are covered. The event window from 2005-08-15-23.25.42.685623 to 23.25.43.559075 spans approximately 0.873 seconds. Within a single second is interpreted as an elapsed interval below one second, not one shared integer-second timestamp. Claim 2 explicitly uses E1 and cites its full L1-10 span, supporting the repeated termination template across multiple preserved node IDs. Normalized reason <NUM> supports template matching without asserting identical historical reason codes. E2-E4 are not explicitly used, so no missing-citation deduction applies. E5 contains only rts: bad message header: cpu <NUM> invalid records and no kernel terminated for reason messages, supporting the contrast. E5 is a normal-labeled auxiliary reference, not an error-free baseline; its FATAL records do not invalidate the label. Actionable through the reason codes, affected nodes and concentrated time window without inventing code meanings or a common root cause.",
+      "rated_at": "2026-10-28T15:23:43.036108"
+    },
+    "BGL_03099550": {
+      "dataset": "BGL",
+      "idx": 40,
+      "normalized_signature": "APP__CIOD_LOGIN_AND_SOCKET_FAILURE",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains exactly 10 APP FATAL ciod errors: eight LOGIN chdir failures for /home/germann2/BGL-demo at L2-7 and L9-10, and two message-prefix read failures after LOGIN_MESSAGE with Link has been severed at L1 and L8. Counts, line references and timestamps are accurate; the event window spans approximately 0.778 seconds across multiple nodes. Both error types and all main anomaly signals are covered. Claim 2 names and cites all E1-E4 evidence IDs, and each exemplar actually contains both templates. However, the cited E2-L3 and E3-L2 contain only socket errors, omitting chdir spans needed to support the mixed pattern in those exemplars; E2-L1 or L2 and E3-L1 would supply that support. E1-L1/L2 and E4-L1-3 cover both templates. This is incomplete span support rather than an incorrect pattern match, justifying grounding=4. Normalized <PATH> supports template matching without asserting equal historical directories. E5 contains 10 chdir failures and no CioStream link-severed errors, supporting the contrast. E5 is a normal-labeled auxiliary reference, not an error-free baseline. Actionable through the failed directory operation and socket reads without inventing a causal link between the two errors.",
+      "rated_at": "2026-10-28T15:24:27.365118"
+    },
+    "BGL_04300860": {
+      "dataset": "BGL",
+      "idx": 41,
+      "normalized_signature": "APP__CIOD_STREAM_ERROR",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains exactly seven APP FATAL ciod message-prefix read failures on CioStream sockets with Link has been severed at L1, L3-4, L6-8 and L10, interleaved with three KERNEL INFO Received signal 15 records at L2, L5 and L9. Counts and line references are accurate and both message types are covered. All socket errors target 172.16.96.116 on different ports. Claim 2 names and cites all E1-E4 evidence IDs, and each exemplar actually contains socket failures and signal records. However, every cited historical span contains only socket failures, omitting support for the claimed signal co-occurrence. Examples of missing supporting signal spans are E1-L1 or L4, E2-L2 or L3, E3-L1 or L3, and E4-L1 or L4. This is incomplete span support rather than an incorrect pattern match, justifying grounding=4. Historical signal <NUM> and endpoint placeholders support template matching without asserting identical original signal numbers or endpoints. E5 contains only KERNEL INFO Received signal records with no socket read failure or Link has been severed message, supporting the contrast. E5 is a normal-labeled auxiliary reference, not an error-free baseline; INFO alone does not establish harmlessness. Actionable through the failed socket operation, target IP and multinode scope without inventing a causal relationship between signal receipt and connection failure.",
+      "rated_at": "2026-10-28T15:25:06.702135"
+    },
+    "BGL_03105990": {
+      "dataset": "BGL",
+      "idx": 42,
+      "normalized_signature": "KERNEL__KERNEL_TERMINATED",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 5,
+      "actionable": "Y",
+      "notes": "E0 contains exactly ten KERNEL FATAL rts kernel termination records: nine with reason 1001 and one with reason 1004 at L5. The records span multiple nodes and approximately 0.816 seconds, supporting the summary description of rapid events. All event types, reason codes and the multinode scope are covered. Claim 2 explicitly compares the normalized termination template in E1 and E2. Its cited spans support both the template and the shared node examples: R42-M1-NC-C:J16-U01 at E0-L7, E1-L5 and E2-L7; R52-M0-NC-C:J12-U01 at E0-L9, E1-L7 and E2-L10. Historical <NUM> placeholders do not establish original reason codes, and the claim does not assert their equality. E3 and E4 are not claimed as support, so their omission is not a citation defect. E5 contains eight cpu-invalid and two expected-type mismatch records, all under rts: bad message header, with no kernel termination messages. The contrast is accurate; the normal label is an auxiliary reference label rather than a claim that FATAL records are harmless. Actionable through the termination reason codes, affected nodes and event scope without inventing code meanings or a common root cause.",
+      "rated_at": "2026-10-28T15:26:12.274351"
+    },
+    "BGL_03050690": {
+      "dataset": "BGL",
+      "idx": 43,
+      "normalized_signature": "APP__CIOD_NODE_MAP_RESOURCE_UNAVAILABLE",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 5,
+      "actionable": "Y",
+      "notes": "E0 contains exactly ten APP FATAL ciod node-map creation failures across multiple nodes, all reporting Resource temporarily unavailable for /home/auselton/bgl/mapfiles/bgl.128mps.f64.map. The observation accurately states the count, operation, path, error text and multinode scope, with no secondary message type omitted. E1-E4 each contain ten instances of the same Error creating node map from file <PATH>: Resource temporarily unavailable template, and claim 2 cites all four evidence IDs with their complete L1-L10 ranges. Historical <PATH> placeholders support template matching without asserting identical original file paths. E5 contains ten APP FATAL ciod node-map creation failures with Bad address and no occurrence of Resource temporarily unavailable, fully supporting the contrast. The normal label is an auxiliary reference label, not a claim that FATAL records are error-free or harmless. Actionable through the failed operation, specific map file, error text and affected nodes without inventing a resource-exhaustion mechanism or root cause.",
+      "rated_at": "2026-10-28T15:26:46.528710"
+    },
+    "BGL_01099120": {
+      "dataset": "BGL",
+      "idx": 44,
+      "normalized_signature": "KERNEL__MAILBOXMONITOR_SOCKET_CLOSED",
+      "correctness": 5,
+      "completeness": 4,
+      "evidence_grounding": 5,
+      "actionable": "Y",
+      "notes": "E0-L6-L10 contain exactly five KERNEL FATAL MailboxMonitor::serviceMailboxes() lib_ido_error: -1019 socket closed events across distinct Rxx-Mx-NC-I:J18-U11 locations. The summary and observation accurately describe their count, message and scope. Completeness=4 because the explanation omits the additional DISCOVERY ERROR records at E0-L1-L2 on R02-M1-N9 and R02-M1-NB: PGOOD IS NOT ASSERTED and MPGOOD IS NOT OK, with both error latches active. These are secondary anomaly signals, not merely routine context. E0-L3-L5 provide SystemController startup context without establishing a causal connection between the node-card status records and later socket closures on other locations. Claim 2 cites E1-L1, which directly supports the MailboxMonitor socket-closed template. The historical error code is normalized as -<NUM>; equality with the original -1019 value is not explicitly asserted. E2-E4 are not claimed as support. E5-L1-L10 contain no MailboxMonitor or socket-closed messages, supporting the narrowly stated contrast despite other DISCOVERY anomalies. Its normal label does not imply error-free or harmless logs. All stated claims have correct supporting spans. Actionable through the function, error code, socket state and affected nodes without inventing a root cause.",
+      "rated_at": "2026-10-28T15:27:34.427206"
+    },
+    "BGL_00531020": {
+      "dataset": "BGL",
+      "idx": 45,
+      "normalized_signature": "KERNEL__DATA_ADDRESS_AND_STORAGE_INTERRUPT_BURST",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains exactly five KERNEL FATAL data address: 0x00000002 records at odd-numbered lines and five data storage interrupt records at even-numbered lines, across R26-M0-N5-C:* and R24-M0-NC-C:* respectively. The ten events span approximately 0.090 seconds, supporting the clustered description of E0. Both message types and the node scope are covered. E2-E4 each contain five data-address and five storage-interrupt records, and their complete cited ranges support the mixed template. Alternating is interpreted as interleaved rather than strictly alternating for E2 and E3. Grounding=4 because historical timestamps are normalized, so claim 2 describing those historical events as occurring in rapid succession is not directly supported. This is unverifiable timing rather than a demonstrated factual contradiction. Historical <HEX> placeholders do not establish identical original addresses, and no such equality is asserted. E1 contains instruction-address records rather than data-address records and is appropriately not claimed as support. E5 contains five privileged-instruction program interrupts and five data-address records, with no data storage interrupt, fully supporting the contrast. Its normal label does not imply error-free or harmless logs. Actionable through the specific messages, address and affected nodes, without treating events on different nodes as one exception or inventing a common cause.",
+      "rated_at": "2026-10-28T15:29:43.850223"
+    },
+    "BGL_03085460": {
+      "dataset": "BGL",
+      "idx": 46,
+      "normalized_signature": "APP__CIOD_LOGIN_CHDIR_AND_STREAM_FAILURE",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains exactly six APP FATAL ciod LOGIN chdir failures for /home/germann2/SPaSM_static at L1, L2, L4, L5, L7 and L10, and four message-prefix read failures after LOGIN_MESSAGE on CioStream sockets with Link has been severed at L3, L6, L8 and L9. Counts and line references are accurate, and both message types and the multinode scope are covered. All stream failures target 172.16.96.116 on different ports. Claim 2 names E1-E4 as matching the paired patterns, and all four exemplars actually contain both chdir failures and stream errors. However, it only cites E1 and E2 and provides no E3 or E4 spans. Its cited E0 spans contain only stream errors, omitting support for the chdir part of the paired pattern. The cited E1 and E2 spans each cover both message types. Grounding=4 reflects incomplete citations rather than an incorrect pattern match; additional support could include E0-L1, E3-L1-L3 and E4-L1-L2. Historical path and endpoint placeholders support template matching without asserting identical original paths or endpoints. E5 contains ten LOGIN chdir failures and no CioStream socket or Link has been severed messages, supporting the contrast. Its normal label does not imply error-free or harmless logs. Actionable through the specific directory, failed operations and stream state without inventing a causal relationship between directory failures and connection failures.",
+      "rated_at": "2026-10-28T15:30:22.228234"
+    },
+    "BGL_00527990": {
+      "dataset": "BGL",
+      "idx": 47,
+      "normalized_signature": "KERNEL__DATA_STORAGE_INTERRUPT_WITH_FIXED_INSTRUCTION",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains exactly five KERNEL FATAL data storage interrupts at L1, L3, L5, L6 and L9 and five instruction-address records at L2, L4, L7, L8 and L10, all with address 0x00004ed8. The stated timestamps are accurate and span approximately 0.257 seconds within the same second. Both message types, the fixed address and the multinode scope are covered. Alternating is interpreted as interleaved rather than strictly alternating. The paired-node description is supported structurally by matching J/U suffixes across R25-M1-N9-C and R26-M1-NA-C, without establishing that records on different nodes belong to one exception. Claim 2 names E1-E4, and all four exemplars actually contain both storage interrupts and instruction-address records. However, only E1 and E2 evidence IDs and complete ranges are cited; E3 and E4 have no supporting citations. Grounding=4 reflects incomplete citations rather than an incorrect pattern match. Historical <HEX> placeholders support template comparison, not equal original addresses or historical address constancy, and the claim does not explicitly assert those properties. E5 contains five exception-syndrome-register and five instruction-address records, with no data storage interrupt, supporting the contrast. Generic <HEX> does not prove that E5 addresses differ or vary. Its normal label does not imply error-free or harmless logs. Actionable through the interrupt type, concrete instruction address and affected node scope without inventing a root cause.",
+      "rated_at": "2026-10-28T15:31:36.089225"
+    },
+    "BGL_04310680": {
+      "dataset": "BGL",
+      "idx": 48,
+      "normalized_signature": "KERNEL__MACHINE_CHECK",
+      "correctness": 4,
+      "completeness": 4,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0-L2-L10 contain nine consecutive KERNEL FATAL records on R53-M1-N3-C:J03-U01: one machine check interrupt followed by eight diagnostic records. The summary can correctly describe eight diagnostics following the interrupt, but claim 1 incorrectly counts eight records starting with the interrupt across L2-L10, justifying correctness=4. Completeness=4 reflects omission of E0-L1 DDR redundant bit steering for next allocation, rank=0 symbol=21, as secondary context. That record occurs on another node approximately 20 minutes 40 seconds earlier and does not establish a cause of the later machine check. Claim 2 broadly matches the interrupt, instruction address, status register, summary and zeroed PLB/TLB fields in E1-E4. However, the cited E1-L3-L9 and E3-L3-L9 ranges omit the claimed tlb error field at L10 in both exemplars. Grounding=4 reflects these incomplete spans and the claim 1 count mismatch. Historical summary fields use summary rather than machine check summary in the same diagnostic context, supporting a semantic template match, not literal identity of every field name or original hexadecimal value. E5 contains diagnostic fields but no explicit machine check interrupt line, supporting the narrowly stated contrast. E5 also has d-cache flush parity error=1; its normal label does not imply error-free or harmless diagnostics. Actionable through the explicit interrupt, diagnostic fields and cited location without inventing a root cause or decoding unsupported register bits.",
+      "rated_at": "2026-10-28T15:32:16.868907"
+    },
+    "BGL_03051390": {
+      "dataset": "BGL",
+      "idx": 49,
+      "normalized_signature": "KERNEL__MULTINODE_TERMINATION_REASON_1001",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 5,
+      "actionable": "Y",
+      "notes": "E0 contains exactly ten KERNEL FATAL rts kernel termination records across distinct node locations, all with reason 1001. The summary and observation accurately describe the count, message, reason code and multinode scope, with no secondary message type omitted. Claim 2 explicitly compares similar normalized termination messages in E1, and its E1-L1-L4 spans support both repetition and multiple explicitly named nodes. Historical <NUM> placeholders do not establish original reason codes; the claim does not explicitly assert that E1 originally used reason 1001. E2-E4 are not claimed as support, so their omission is not a citation defect. E5 contains ten bad message header: cpu <NUM> invalid records and no kernel termination messages, fully supporting the contrast and its complete E5-L1-L10 citation. Its normal label is an auxiliary reference label, not a claim that FATAL records are error-free or harmless. Actionable through the explicit termination reason, event locations and multinode scope without inventing code meanings or a common root cause.",
+      "rated_at": "2026-10-28T15:32:54.773830"
+    },
+    "HDFS_blk_-1788960961597306137": {
+      "dataset": "HDFS",
+      "idx": 0,
+      "normalized_signature": "DATANODE__EMPTY_PACKET_NORMAL_FLOW",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains three empty-packet records at L5, L8 and L11, three Received block completions at L7, L10 and L13, all with size 3538924, three invalidSet entries at L17-L19 and three deletion operations at L20-L22. No exception message is visible. The explanation covers receiving, allocation, responder termination, completion, storage registration and deletion. Consecutive empty packets is interpreted as repeated events interleaved with responder and completion records, not three adjacent log lines. E1-E4 support the overall template, but claim 2 cites only partial ranges that omit receiving/allocation records, some repeated completion records, the final two deletion operations at L21-L22, and the STRUCTURAL summary at L23 in each exemplar. Grounding=4 reflects incomplete span support for the claimed full flow and statistics. The quoted responder=9 is retained as a structural metric, not interpreted as nine explicit termination messages; each exemplar has three such termination records. The size <IPV6> token is a normalization placeholder rather than a literal network-address interpretation of the block size. E5 has no empty-packet or BlockReceiver records, supporting the contrast. Only is interpreted within the compared responder messages, not as denying E5 receiving, allocation, storage registration or deletion records. NORMAL_FLOW and absence of visible exceptions describe the observed flow, not proof of global block health or harmlessness based on INFO severity. Actionable through checking reception completion and subsequent deletion without inventing a transfer failure or root cause.",
+      "rated_at": "2026-10-28T15:37:49.449761"
+    },
+    "HDFS_blk_-2926565270740618491": {
+      "dataset": "HDFS",
+      "idx": 1,
+      "normalized_signature": "FSDATASET__BLOCKINFO_NOT_FOUND",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains four FSDataset Deleting block records at L20, L25, L26 and L27, followed by one WARN BlockInfo not found in volumeMap at L28. L21-L24 are NameSystem invalidSet registrations, not FSDataset deletion operations. Claim 1 incorrectly counts eight Deleting block operations, while claim 3 incorrectly states seven; both contradict the actual count of four. Correctness=4 reflects these count and event-type errors. The summary correctly identifies one deletion failure after multiple attempts. The main warning, deletion context and sequence are covered with no independent anomaly message omitted, supporting completeness=5. Claim 2 correctly matches E1, whose L29-L31 contain three identical warnings after multiple deletion records within the cited L21-L31 range. E2-E4 are not claimed as support. E5 has two matching warnings at L30 and L33, followed by a final Deleting block record at L34 and the STRUCTURAL summary at L35. The warning count and visible ordering are supported, but INFO Deleting block records do not establish successful physical deletion. Grounding=4 reflects the unsupported deletion counts and success wording. The E0 contrast citation L23-L28 also omits the first deletion record at L20. E5 receives=5 received=5 describes reception counts, not resolution of deletion errors. Its normal label does not imply error-free or harmless logs, and the presence of warnings does not invalidate that label. Actionable through the specific block, FSDataset, volumeMap and warning location without inventing a root cause or claiming recovery.",
+      "rated_at": "2026-10-28T15:38:37.164995"
+    },
+    "HDFS_blk_5858949015254223447": {
+      "dataset": "HDFS",
+      "idx": 2,
+      "normalized_signature": "DATANODE__SERVE_BLOCK_EXCEPTION_EXCESS_REPLICATION",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 5,
+      "actionable": "Y",
+      "notes": "E0 contains two DataXceiver serve-block WARN records at L14-L15, three NameSystem invalidSet additions at L18-L20, three FSDataset Deleting block records at L21, L22 and L25, and an addStoredBlock request stating that the block does not belong to any file at L23. The counts, event types and sequence are accurate. Both main anomaly signals are covered, with the single Verification succeeded record at L17 included in the contrast. E1-L14-L15 and L23-L25 support the same combined pattern, and E1-L26 explicitly contains EXCESS_REPLICATION HAS_EXCEPTION. Only E1 is claimed as historical support, so unused E2-E4 do not create a citation gap. E5-L14-L29 contains fifteen serve-block WARN records with one Served block record at L15; E5-L30-L31 contains two Verification succeeded records, and L40 reports exceptions=15 with the same structural tags. The contrast counts and cited spans are correct. Repeated addStoredBlock in the summary is interpreted as multiple related records, including the blockMap update at L24, not multiple orphan requests; only L23 explicitly states that no file owns the block. EXCESS_REPLICATION is treated as a structural pattern label, not independent proof of an actual replica count or root cause. Verification succeeded does not establish recovery of all serving or metadata issues. E5 is a normal-labeled auxiliary contrast, not an error-free baseline. Actionable through the specific block, serving warnings, file-ownership message and deletion context without inventing a root cause or asserting global recovery.",
+      "rated_at": "2026-10-28T15:39:21.881415"
+    },
+    "HDFS_blk_9053361956697310554": {
+      "dataset": "HDFS",
+      "idx": 3,
+      "normalized_signature": "DATANODE__BLOCK_SERVE_EXCEPTION_EXCESS_REPLICATION",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains four serve-block WARN records at L17, L20, L23 and L24, one redundant addStoredBlock WARN at L13, three invalidSet additions at L26-L28 and three FSDataset Deleting block records at L29-L31. Claim 1 accurately reports these counts and event types. All main anomaly signals and the subsequent invalidation/deletion context are covered, supporting completeness=5. Claim 2 cites the redundant request, four serving warnings, invalidation/deletion records and STRUCTURAL summary in each of E1-E4; these support the shared pattern and explicitly report addstoredblock=5 and exceptions=4 EXCESS_REPLICATION HAS_EXCEPTION. These values are structural metrics, not automatically literal counts of log records. Claim 3 incorrectly states that E0 has five addStoredBlock-related updates: the visible E0 has four related records at L5, L6, L13 and L14, comprising three blockMap updates and one redundant request. Correctness=4 reflects this count error. Its citation E0-L31 is a Deleting block record, not a STRUCTURAL summary, and the displayed raw E0 contains no appended STRUCTURAL line. Grounding=4 reflects the unsupported literal count and incorrect summary citation. E5 has no redundant addStoredBlock WARN; L5-L7 contain three blockMap updates and L29 reports addstoredblock=3 without an EXCESS_REPLICATION tag. This contrast is supported. E5 still has four serving warnings, which the explanation does not deny. Its normal label does not imply error-free logs. Structural tags do not independently establish replica counts or a root cause, and Deleting block records do not by themselves prove successful physical deletion. Actionable through the specific block, redundant request, serving warnings and metadata/deletion context.",
+      "rated_at": "2026-10-28T15:40:40.015472"
+    },
+    "HDFS_blk_426593655769488611": {
+      "dataset": "HDFS",
+      "idx": 4,
+      "normalized_signature": "NAMENODE__ORPHAN_BLOCK_REPLICA",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains one explicit orphan-block request at L19 stating that the block does not belong to any file, three invalidSet additions at L14-L16 and three FSDataset Deleting block records at L17, L18 and L21. Claim 1 incorrectly places the orphan request after all three deletion operations: two deletion records precede L19 and the third follows it. E0-L20 records a subsequent blockMap update. Claim 2 overgeneralizes repeated orphan requests to both E1 and E2. E1 has four such requests at L11, L12, L15 and L18, whereas E2 has only one at L19. E1 also does not show the same preceding invalidSet sequence as E0 and E2. Both exemplars support the orphan-request and deletion combination, but not an identical full sequence or repeated requests in E2. Correctness=4 reflects the chronology error and historical overgeneralization. The main file-ownership anomaly and invalidation/deletion context are covered, supporting completeness=5. Grounding=4 reflects claims that exceed the cited event order and repetition evidence. The E1 citation L11-L18 includes multiple orphan requests and one deletion record, but omits deletions at L20-L21 following its last orphan request. Claim 3 accurately contrasts E0-L19 against the complete E5-L1-L29 range, which contains no does not belong to any file message. E5 still has an EXCESS_REPLICATION structural tag, so that tag alone does not distinguish orphan-block events or independently prove actual excess replica counts. Deleting block records do not establish that all replicas were physically deleted, and INFO severity or a normal label does not prove harmlessness. The size <IPV6> token is a normalization placeholder, not a literal address interpretation of the size. Actionable through the block, DataNode and NameSystem file-ownership message for metadata and replica-state investigation without inventing a root cause.",
+      "rated_at": "2026-10-28T15:42:18.759272"
+    },
+    "HDFS_blk_3472252421463278335": {
+      "dataset": "HDFS",
+      "idx": 5,
+      "normalized_signature": "DATANODE__BLOCK_SERVE_EXCEPTION_WITH_INVALID_REPLICA",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains three serving WARN records at L16, L19 and L21, three invalidSet additions at L23-L25, three FSDataset Deleting block records at L26, L27 and L30, and one addStoredBlock request stating that the block does not belong to any file at L28. The counts and event types are accurate. Claim 1 lists events after the warnings without explicitly placing the orphan request after all three deletion records. Claim 2 correctly describes deletion records preceding the orphan request. Both serving exceptions and the file-ownership anomaly are covered, supporting completeness=5. E1-E4 each contain three serving warnings and the same invalidSet, deletion and orphan-request pattern within the cited ranges. Their EXCESS_REPLICATION HAS_EXCEPTION tags occur at L28, which claim 2 does not cite. E5-L14-L29 contains fifteen serving WARN records and one Served block record at L16; E5-L30-L36 supports the invalidSet, deletion and orphan-request comparison. Claim 3 cites only the three E0 warnings, omitting E0-L23-L28 needed for its invalidSet, deletion and file-ownership statements. Grounding=4 reflects these citation gaps rather than factual contradictions; the complete evidence supports the content. E5 also contains exceptions and an orphan request despite its normal label, which the explanation does not deny. Structural tags do not establish actual excess replica counts or a root cause. Deleting block records do not independently prove successful physical deletion or global recovery. Actionable through the specific block, serving warnings and NameSystem file-ownership message for investigation without inventing a root cause.",
+      "rated_at": "2026-10-28T15:43:28.203717"
+    },
+    "HDFS_blk_8922322307316583481": {
+      "dataset": "HDFS",
+      "idx": 6,
+      "normalized_signature": "FSDATASET__BLOCK_DELETION_METADATA_MISMATCH",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains three invalidSet additions at L22-L24, a Deleting block record at L25 and exactly one FSDataset BlockInfo not found in volumeMap WARN at L26, followed by two more deletion records at L27-L28. The main metadata-mismatch anomaly and deletion context are covered, supporting completeness=5. Immediately after is interpreted as adjacent log records, not immediate elapsed time or proof of the same call: L25 and L26 are six minutes ten seconds apart. Claim 2 correctly matches the warning template, but overgeneralizes repeated warnings to E2: E1 has two at L22-L23, whereas E2 has only one at L23. E5 has five Deleting block records and two matching warnings at L30 and L33, compared with three deletion records and one warning in E0. The higher volume comparison is supported, but claim 3 incorrectly describes additional allocation interleaved with deletion warnings. E5 has only one allocation at L4, outside the cited L11-L35 range. Replication and addStoredBlock activity occurs at L11-L22 before deletion and warning records at L23-L34, not interleaved with them. Correctness=4 reflects the repetition and flow-description errors; grounding=4 reflects statements unsupported by the cited spans. E5-L35 contains both EXCESS_REPLICATION and BLOCK_DELETION, so the contrast is a shared deletion mismatch with different background activity, not mutually exclusive failure types. Tightly coupled identifies local log context, not a proven causal or call-level association. Its normal label does not imply error-free or harmless logs. Deleting block messages do not independently establish successful physical deletion. Actionable through the specific block, FSDataset, volumeMap and warning location for metadata and deletion-state investigation without inventing a root cause.",
+      "rated_at": "2026-10-28T15:45:02.390789"
+    },
+    "HDFS_blk_-4444594436287739842": {
+      "dataset": "HDFS",
+      "idx": 7,
+      "normalized_signature": "DATANODE__BLOCK_WRITE_STREAM_READ_FAILURE",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains two Receiving block records at L1 and L3, one allocation at L2 and one writeBlock IOException Could not read from stream at L4. No Received block, PacketResponder termination or addStoredBlock record appears in the visible session. The explanation accurately identifies the explicit failure and covers the receiving, allocation and missing-completion context. The quoted exceptions=2 is treated as a structural metric, not two exception messages; claim 1 explicitly says the error occurs once. E1-E4 each support the same pattern and contain identical STRUCTURAL summaries at L5, but claim 2 names all four while listing only E0 and E1 in its evidence IDs and spans. The displayed E0 has only four raw records and no appended STRUCTURAL summary, so its quoted metrics and tags are not directly present in the cited E0 range. Claim 3 cites only E0-L4, which alone cannot establish session-wide absence of completion or responder records. Grounding=4 reflects these citation gaps rather than a contradiction in the observed failure. E5 has five Received block records, three PacketResponder termination records, addStoredBlock updates and receives=5 received=5 at L35, with no writeBlock exception. Its separate deletion warnings do not invalidate this write/receive contrast or its normal label. PacketResponder termination is treated as completion context alongside Received block, not independent proof of global health. Absence of successful receipt is limited to the visible session. MISSING_ACKNOWLEDGMENT is a pattern tag, not proof of permanent failure, packet loss or a specific root cause. Actionable through the block, DataXceiver, writeBlock operation and stream-read IOException for transfer-pipeline investigation.",
+      "rated_at": "2026-10-28T15:46:00.213846"
+    },
+    "HDFS_blk_6161080640803369770": {
+      "dataset": "HDFS",
+      "idx": 8,
+      "normalized_signature": "DATANODE__BLOCK_SERVE_AND_DELETE_INCONSISTENCY",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains one DataXceiver serving WARN at L14 and one FSDataset BlockInfo not found in volumeMap WARN at L22, with three addStoredBlock updates at L11-L13, three invalidSet additions at L16-L18 and three Deleting block records at L19-L21. Both main anomalies are covered, supporting completeness=5. Claim 1 imprecisely places both warnings after invalidSet additions: the serving warning precedes them and only the deletion warning follows them. Claim 2 correctly identifies repeated deletion warnings in E1-E4, with three in E1 and two each in E2-E4, but its cited historical spans contain only deletion warnings. E1 has no serving warning anywhere; E2 has one at L16 and E3-E4 have two at L14 and L16, none of which are cited. Thus the historical support establishes a shared deletion pattern, not the complete dual-anomaly combination in every exemplar. E5 contains no serving warning and has two deletion warnings at L30 and L33 interleaved with Deleting block INFO records, supporting the observable contrast. However, Deleting block records do not establish successful physical deletion, and neither those records nor the normal label proves the errors were handled or recovery occurred. Correctness=4 reflects the chronology wording and unsupported successful/handled interpretations. Grounding=4 reflects incomplete historical support for the combined pattern and the unsupported E5 outcome claims. No causal link between serving and deletion errors is established by their co-occurrence for the same block. Actionable through the block, DataXceiver, FSDataset and volumeMap warning locations without inventing a root cause.",
+      "rated_at": "2026-10-28T15:47:18.053822"
+    },
+    "HDFS_blk_7523937537709864602": {
+      "dataset": "HDFS",
+      "idx": 9,
+      "normalized_signature": "FSDATASET__BLOCK_DELETION_METADATA_MISS",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains three invalidSet additions at L14-L16, two Deleting block records at L17-L18, one FSDataset BlockInfo not found in volumeMap WARN at L19 and a subsequent third deletion record at L20. The summary incorrectly includes L20 among deletion attempts preceding the warning. Claim 1 says three prior operations while listing only L17 and L18 and separately describing L20 as subsequent; the correct order is two prior deletion records, one warning and one subsequent deletion record. Correctness=4 reflects these count and chronology errors. The sole explicit anomaly, invalidation and deletion context are covered, supporting completeness=5. Claim 2 accurately cites three identical warnings at E1-L20-L22 and two at E2-L19 and L21. Only E1-E2 are claimed as historical support, so unused E3-E4 do not create a citation gap. Claim 3 correctly identifies E5 additional receiving at L15-L16, replication/transfer at L11 and L17-L18, and two deletion warnings at L30 and L33 interleaved with deletion records. Earlier addStoredBlock activity is interpreted as broader flow context, not every event type strictly alternating with warnings. Grounding=4 reflects the cited E0 range not supporting three prior deletion operations or placing L20 before L19. E5-L35 contains EXCESS_REPLICATION as a structural tag, not independent proof of actual excess replica counts or a root cause. Its normal label does not imply harmless errors, and Deleting block records do not independently establish successful physical deletion or recovery. Actionable through the specific block, FSDataset, volumeMap and warning location for metadata and deletion-state investigation without inventing a root cause.",
+      "rated_at": "2026-10-28T15:48:01.494315"
+    },
+    "HDFS_blk_-2011842322616172510": {
+      "dataset": "HDFS",
+      "idx": 10,
+      "normalized_signature": "NAMENODE__REDUNDANT_BLOCK_INVALIDATION",
+      "correctness": 3,
+      "completeness": 5,
+      "evidence_grounding": 3,
+      "actionable": "N",
+      "notes": "E0-L17-L19 contain three invalidSet additions for three distinct DataNodes, followed by three FSDataset Deleting block records at L20-L22. These counts and the event order are accurate, but multiple replica locations for one block do not independently establish redundant invalidation. No explicit deletion warning or orphan request is present. Claim 2 correctly matches the invalidation/deletion templates at E1-E4 L17-L22, but template similarity and the assigned signature do not establish that this flow is anomalous. E1-E4 each have a NORMAL_FLOW structural summary at L23. E5 also contains three invalidSet additions at L14-L16 and three deletion records at L17-L19, so the claimed contrast does not distinguish the proposed anomaly. Claim 3 incorrectly states that E0-L22 is an explicit STRUCTURAL summary; it is a deletion record, and no structural summary appears in the displayed E0. E5-L20 is an appended structural summary, not evidence of a meaningful difference in structural-line frequency. Correctness=3 and grounding=3 reflect accurate event observations but unsupported redundancy and the false E0 structural citation. Completeness=5 reflects coverage of the relevant invalidation/deletion events without other explicit anomaly signals omitted. NORMAL_FLOW and INFO severity do not prove global health or successful physical deletion; the limitation is that this explanation does not establish its claimed anomaly. Actionable=N because the unsupported redundancy diagnosis could misdirect an engineer toward treating ordinary replica cleanup as a fault.",
+      "rated_at": "2026-10-28T15:49:50.969684"
+    },
+    "HDFS_blk_-2429202679293444174": {
+      "dataset": "HDFS",
+      "idx": 11,
+      "normalized_signature": "NAMENODE__REDUNDANT_ADDSTOREDBLOCK_EXCESS_REPLICATION",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains one explicit FSNamesystem Redundant addStoredBlock request WARN at L13, three invalidSet additions at L15-L17 and three FSDataset Deleting block records at L18-L20. Claim 1 accurately states these counts and their sequence. The summary overinterprets subsequent invalidation/deletion as excess replication handling: temporal order alone does not establish that causal purpose, and invalidation begins about six hours and thirty-two minutes after the warning. Claim 2 correctly matches the warning at E1-L13 and cites the EXCESS_REPLICATION structural tag at E1-L21. However, E0-L20 is a deletion record, not a structural tag, and no structural summary appears in the displayed E0. A historical structural tag is not independent proof of actual excess replicas in E0. Claim 3 correctly contrasts the E0 WARN with the absence of WARN/ERROR records in E5, but its only-INFO-addStoredBlock-and-delete description overgeneralizes: E5 also contains allocation, receiving, PacketResponder, replication and transfer events, including L13-L17. E5-L29 itself contains EXCESS_REPLICATION, so that tag does not distinguish E0 from the normal-labeled contrast. Correctness=4 and grounding=4 reflect these interpretive and citation limitations while the explicit warning and main event counts remain supported. Completeness=5 reflects coverage of the sole explicit warning and subsequent cleanup context without other explicit anomaly signals omitted. Unused E2-E4 do not create a citation gap because only E1 is named as historical support. INFO records and the normal label do not establish global health or successful physical deletion. Actionable through the specific block, NameNode component and redundant request location for checking block reports and metadata updates, without assuming excess replication or recovery has been proven.",
+      "rated_at": "2026-10-28T15:51:08.000763"
+    },
+    "HDFS_blk_5706009899463764797": {
+      "dataset": "HDFS",
+      "idx": 12,
+      "normalized_signature": "NAMENODE__REDUNDANT_BLOCK_LIFECYCLE",
+      "correctness": 3,
+      "completeness": 5,
+      "evidence_grounding": 3,
+      "actionable": "N",
+      "notes": "E0 contains three receiving completions, one Verification succeeded record at L18, three invalidSet additions at L19-L21 and three deletion records at L22-L24. The counts and ordering are accurate, but the summary incorrectly says immediately: verification occurs at 15:49:34 and invalidation at 21:01:44, a gap of five hours, twelve minutes and ten seconds. The invalidSet records name three distinct DataNodes and the deletion records show different directories; this does not establish repeated deletion of one replica or a redundant lifecycle. Verification success concerns integrity and does not imply that subsequent retention is required. No explicit warning or evidence of improper deletion is shown. Claims 1-2 refer to E0 STRUCTURAL NORMAL_FLOW counters, but no structural summary appears in the displayed E0 or its cited L18-L24 range. Claim 2 broadly matches the historical verification/invalidation/deletion sequence and structural metrics, but calls NORMAL_FLOW anomalous without establishing why. It names E1-E4 while providing evidence IDs and spans only for E1. Claim 3 accurately identifies E0 empty-packet records and one verification, versus no empty-packet records and two consecutive verifications at E5-L15-L16. Its cited E5-L8-L16 range does not by itself establish the absence of empty-packet records throughout E5, although the full session supports that observation. E5 also has verification followed by three invalidSet additions and three deletions at L17-L22, so the contrast does not establish a redundant lifecycle. Correctness=3 and grounding=3 reflect accurate observations but unsupported anomaly interpretation, timing and structural claims. Completeness=5 reflects coverage of the relevant lifecycle events without other explicit anomaly signals omitted. NORMAL_FLOW and INFO severity do not prove global health or physical deletion success. Actionable=N because the unsupported redundancy diagnosis could misdirect an engineer toward treating ordinary replica cleanup as a fault.",
+      "rated_at": "2026-10-28T15:52:30.236849"
+    },
+    "HDFS_blk_3315536185958536309": {
+      "dataset": "HDFS",
+      "idx": 13,
+      "normalized_signature": "DATANODE__SERVE_BLOCK_EXCEPTION_WITH_INVALID_REPLICA",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains three DataXceiver serving exception WARN records at L14, L17 and L19, three invalidSet additions at L21-L23, three deletion records at L24, L25 and L28, and one addStoredBlock request stating that the block does not belong to any file at L26. The summary and main event counts are accurate. Claim 1 cites only E0-L21-L26 for the cleanup and orphan context, which includes only two of the three deletion records; the third is at L28. The full session supports the total, but the stated range is incomplete. Claim 2 correctly matches E1 three serving exceptions, three invalidSet additions and the orphan request at E1-L26. Its E0-L14-L23 citation omits the claimed orphan request at E0-L26. Unused E2-E4 do not create a citation gap because only E1 is named as historical support. Claim 3 accurately describes three E0 serving WARNs interleaved with three Served block INFO records at L14-L20; the verification record at L15 does not invalidate this loose interleaving description. However, E5 does not contain fifteen consecutive WARNs without Served block interleaving: L14-L22 contain nine WARNs, L23 is a Served block INFO record, and L24-L29 contain six more WARNs. The total of fifteen is correct but the claimed contrast is contradicted by its own span. Correctness=4 reflects this contrast error; grounding=4 also reflects incomplete E0 spans. Completeness=5 reflects coverage of all main explicit serving and orphan-request signals plus invalidation/deletion context. E5 normal labeling does not imply an error-free baseline. Co-occurring serving exceptions and orphan metadata do not independently establish causality or physical replica corruption, and deletion INFO does not prove recovery. Actionable through the specific block, DataXceiver exception locations and NameNode orphan request for serving-path and metadata investigation.",
+      "rated_at": "2026-10-28T15:53:14.756836"
+    },
+    "HDFS_blk_-6787521980063312347": {
+      "dataset": "HDFS",
+      "idx": 14,
+      "normalized_signature": "NAMENODE__EXCESS_REPLICATION_CLEANUP",
+      "correctness": 3,
+      "completeness": 5,
+      "evidence_grounding": 3,
+      "actionable": "N",
+      "notes": "E0 contains four addStoredBlock updates at L11-L12 and L18-L19 for four distinct DataNodes, four invalidSet additions at L20-L23 and four FSDataset Deleting block records at L24-L27. Claim 1 accurately describes these counts and ordering; immediately followed is interpreted as adjacent log records, not zero elapsed time. Replication and transfer are visible at L13-L17. Claim 2 incorrectly identifies E0-L27 as a STRUCTURAL line; it is a deletion record, and no structural summary appears in the displayed E0. Counts of four receiving and four received records, one allocation and four metadata updates can be checked in the full logs, but this does not support the claimed line or an explicit E0 EXCESS_REPLICATION tag. E2-L28 and E3-L28 correctly contain the quoted structural metrics and tag. Historical tags and four replica locations do not independently prove excess replicas in E0 because the target replication factor is not provided. All four reported locations are subsequently invalidated, which does not establish that only surplus replicas are being removed rather than another block-deletion workflow. Claim 3 accurately counts four E0 versus five E5 metadata updates at the cited spans, but E5 also contains four invalidSet additions, four deletion records and an EXCESS_REPLICATION tag at L21-L29. Its cited spans omit that cleanup and tag context. The count difference alone does not establish an anomalous cleanup purpose. The summary should describe four deletion log records rather than treating them as proof of completed physical deletions. Correctness=3 and grounding=3 reflect accurate event counts but an incorrect structural citation and unsupported excess-replication diagnosis. Completeness=5 reflects coverage of replication, metadata updates and cleanup without other explicit anomaly signals omitted. Unused E1 and E4 do not create a citation gap because only E2-E3 are named as historical support. INFO severity and the normal label do not establish global health. Actionable=N because the explanation does not establish a fault needing intervention and could misdirect an engineer into treating ordinary block cleanup as an excess-replication failure.",
+      "rated_at": "2026-10-28T15:54:55.699345"
+    },
+    "HDFS_blk_5357055779179309927": {
+      "dataset": "HDFS",
+      "idx": 15,
+      "normalized_signature": "DATANODE__SERVE_BLOCK_EXCEPTION_WITH_INVALIDATION",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains one FSNamesystem Redundant addStoredBlock WARN at L14, two DataXceiver serving exception WARNs at L16 and L18, three invalidSet additions at L20-L22 and three FSDataset Deleting block records at L23-L25. Claim 1 accurately covers these events; its three invalidSet/deleting operations wording is read as three of each type, clarified explicitly in claim 3, rather than three total. The summary describes temporal ordering without asserting that redundancy caused serving exceptions or that exceptions caused deletion. Claim 2 correctly matches E1-L14 redundant request, L15 and L17 serving exceptions, L20-L22 invalidSet additions and L23 deletion. That claim does not require all three deletions to be in its span because it names the event combination without a deletion count. Unused E2-E4 do not create a citation gap because only E1 is named as historical support. Claim 3 correctly contrasts three E0 invalidations and three deletions with five of each at E5-L30-L39, and E5-L13-L23 shows additional replication/transfer operations. E5-L40 contains EXCESS_REPLICATION HAS_EXCEPTION as stated. The full E0 contains no explicit replication request or transfer event, but claim 3 cites only E0-L20-L25, which does not establish this session-wide absence. Grounding=4 reflects that limited scope of the negative-claim citation, not a factual contradiction in the full logs. Correctness=5 and completeness=5 reflect accurate counts, ordering and coverage of all explicit warning signals plus cleanup context. E5 normal labeling does not imply error-free logs, structural tags do not independently prove replica counts or root cause, and deletion INFO does not establish recovery. Actionable through the specific block, NameNode redundant request and DataXceiver serving exception locations for block-report, metadata and serving-path investigation.",
+      "rated_at": "2026-10-28T15:55:43.597409"
+    },
+    "HDFS_blk_-81196479666306310": {
+      "dataset": "HDFS",
+      "idx": 16,
+      "normalized_signature": "NAMENODE__EXCESS_REPLICATION_ORPHAN_BLOCK",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains three addStoredBlock requests stating that the block does not belong to any file at L11, L12 and L15, three blockMap updates at L13, L14 and L16, and three deletion records at L17-L19. The summary incorrectly claims six blockMap updates; L11-L16 contains six addStoredBlock-related records, not six updates. Claim 1 incorrectly says four updates while listing only the three actual update lines. The updates name distinct DataNodes, and no explicit Redundant addStoredBlock WARN is present, so calling them redundant is not independently established. Claim 2 correctly matches the broad orphan request/update/deletion pattern in E1-L11-L21 and correctly cites EXCESS_REPLICATION at E1-L22. This historical tag does not independently prove excess replicas in E0. Interleaving is read loosely rather than requiring strict alternation, and the claim does not assert identical counts in E0 and E1. Claim 3 correctly contrasts three early E0 orphan requests with one late request at E5-L35, following E5 invalidSet additions at L30-L32 and two deletions at L33-L34, with another deletion at L37. The full E0 has no invalidSet entries, but its cited L11-L16 range alone does not establish the absence of preceding invalidation across the session. Correctness=4 and grounding=4 reflect the update-count contradictions, unsupported redundant wording and limited negative-claim citation. Completeness=5 reflects coverage of all orphan requests, metadata updates and deletion context without other explicit anomaly signals omitted. Unused E2-E4 do not create a citation gap because only E1 is named as historical support. E5 serving WARNs do not invalidate its normal label or the orphan-request comparison. Deletion INFO does not prove completed recovery. Actionable through the specific block and repeated no-file metadata reports for investigating NameNode namespace and block-report consistency without assuming a root cause or excess replicas.",
+      "rated_at": "2026-10-28T15:56:29.533560"
+    },
+    "HDFS_blk_-6830390900606658393": {
+      "dataset": "HDFS",
+      "idx": 17,
+      "normalized_signature": "NAMENODE__BLOCK_NOT_IN_FILE",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains three invalidSet additions at L14-L16, two deletion records at L17-L18, one addStoredBlock request stating that the block does not belong to any file at L19, a blockMap update at L20 and a third deletion at L21. The summary incorrectly places delete/invalidSet after the orphan request: all three invalidSet additions and the first two deletions precede it, while only the final deletion follows it. There is one explicit orphan request, not multiple orphan requests; other addStoredBlock updates do not establish repeated no-file reports. Claim 1 accurately states the event counts and cites the complete E0-L14-L21 context. Claim 2 correctly matches orphan requests and deletion records in its E1 and E2 spans without asserting identical orphan-request counts or simultaneous execution. While is interpreted as coexistence within the block workflow rather than proven concurrency. Claim 3 correctly identifies the absence of no-file messages throughout E5 and cites its complete L1-L29 range. However, saying E5 contains only standard blockMap updates and delete/invalidSet operations overgeneralizes the session: it also contains allocation, receiving, PacketResponder and replication/transfer activity, including L13-L17. Correctness=4 and grounding=4 reflect the summary chronology error and overrestricted E5 description, while the central orphan observation remains supported. Completeness=5 reflects coverage of the orphan request, metadata update and all invalidation/deletion records without other explicit anomaly signals omitted. Unused E3-E4 do not create a citation gap because only E1-E2 are named as historical support. E5 normal labeling does not imply global health, and deletion INFO does not establish recovery. Actionable through the specific block and no-file request after invalidation for investigating NameNode namespace, block-report timing and metadata consistency without assuming a root cause.",
+      "rated_at": "2026-10-28T15:57:12.004454"
+    },
+    "HDFS_blk_6539528613267923065": {
+      "dataset": "HDFS",
+      "idx": 18,
+      "normalized_signature": "DATANODE__BLOCK_SERVE_EXCEPTION_AND_DELETE_FAILURE",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains two DataXceiver Got exception while serving WARNs at L16 and L19, not the three claimed in the summary and claim 1. L17-L18 are Served block INFO records. One FSDataset Unexpected error trying to delete block, BlockInfo not found in volumeMap WARN occurs at L26, after three invalidSet additions at L20-L22 and three deletion records at L23-L25. Claim 1 correctly locates both serving WARNs and the deletion WARN, but its own cited lines do not support three serving exceptions. Claim 2 broadly matches serving and deletion warnings across E1-E4, with cited spans covering both message types. However, E1 has only one serving WARN at L16 and two deletion WARNs at L22-L23, so repeated serving exceptions cannot be generalized to E1. E2 has three serving WARNs and E3-E4 each have two. The historical HAS_EXCEPTION BLOCK_DELETION tags occur in the final structural lines rather than the cited message spans; these tags are not independent evidence of a shared root cause. Claim 3 correctly identifies E5-L32 as its sole FSDataset WARN and cites the complete E5-L1-L33 session. E0 likewise has only one such warning, so this is a shared property rather than a discriminating contrast and does not establish greater deletion severity in E0. E5 normal labeling does not imply error-free logs. Correctness=4 and grounding=4 reflect the serving-count contradiction and overgeneralized historical repetition while both main anomaly types remain supported. Completeness=5 reflects coverage of all explicit serving and volumeMap deletion warning signals. Co-occurrence for one block does not establish that serving failures caused deletion metadata errors, and deletion INFO does not establish recovery. Actionable through the specific block, DataXceiver exception locations and FSDataset volumeMap warning for serving-path and metadata investigation.",
+      "rated_at": "2026-10-28T15:57:57.807878"
+    },
+    "HDFS_blk_5397491644897360634": {
+      "dataset": "HDFS",
+      "idx": 19,
+      "normalized_signature": "DATANODE__EMPTY_PACKET_WRITE_PATTERN",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "N",
+      "notes": "E0 contains three empty-packet messages at L5, L8 and L11, three PacketResponder termination messages at L6, L9 and L12, and three Received block completions at L7, L10 and L13. Three blockMap updates at L14-L16 precede three invalidSet additions at L17-L19 and three deletion records at L20-L22. The event counts and main cited spans are correct. However, the summary and claim 1 incorrectly characterize invalidation and deletion as immediate: reception completes at 04:55:54, invalidation occurs at 07:56:17, three hours and 23 seconds later, and the first deletion record occurs at 07:58:53. Even as log adjacency, the intervening blockMap updates prevent the claimed immediate succession. Consecutive empty packets is interpreted loosely as three repeated receive sequences, since termination and completion records are interleaved. Claim 2 accurately matches the cited E1 empty packet, PacketResponder, completion and cleanup templates; different responder identifiers do not invalidate this template match. The normalized size placeholder is not interpreted as a literal IPv6 address. Claim 3 correctly contrasts the three E0 empty-packet records with their absence from the complete E5-L1-L20 range. This difference alone does not establish a write failure or improper cleanup. Neither INFO severity nor the historical NORMAL_FLOW tag proves global health, and the signature alone does not establish an actionable fault. Correctness=4 and grounding=4 reflect the unsupported immediate lifecycle claim. Completeness=5 reflects coverage of the described empty packet, responder, completion and cleanup signals without another explicit anomaly being omitted. Actionable=N because the explanation does not establish what requires intervention beyond describing this identifiable flow; deletion INFO also does not establish completed recovery.",
+      "rated_at": "2026-10-28T15:59:14.190903"
+    },
+    "HDFS_blk_-5121676695546875513": {
+      "dataset": "HDFS",
+      "idx": 20,
+      "normalized_signature": "DATANODE__EMPTY_PACKET_PATTERN",
+      "correctness": 3,
+      "completeness": 5,
+      "evidence_grounding": 3,
+      "actionable": "N",
+      "notes": "E0 contains three empty-packet messages at L5, L8 and L11, three PacketResponder terminating messages at L6, L9 and L12, and three Received block completions at L7, L10 and L13. Claim 1 incorrectly calls the three terminating records nine terminating events, and the summary also reports nine PacketResponder events in that range. The historical STRUCTURAL responder=9 metric is not a literal count of terminating records. E0-L16 is the third blockMap update, not the quoted STRUCTURAL summary; E0 has only 16 raw lines and no STRUCTURAL line. The empty-packet and completion counts are correctly supported. Claim 2 accurately matches the broad receiving, empty-packet, termination and completion templates in E1 and E4, whose L17 STRUCTURAL summaries do contain the quoted identical metrics. These matching templates and summaries do not independently establish a fault or statistical anomaly. Claim 3 correctly identifies the absence of empty-packet messages throughout E5-L1-L13 and accurately quotes E5-L14, but an identical E0 STRUCTURAL summary is not directly supported by an E0 source line. The normalized size placeholder is not treated as a literal IPv6 address. Correctness=3 and grounding=3 reflect the central terminating-count error and nonexistent E0 STRUCTURAL citation, despite otherwise supported templates and E5 contrast. Completeness=5 reflects coverage of the empty-packet, responder and completion signals with no other explicit anomaly omitted. The visible E0 records contain no explicit exception and show reception completion, but neither INFO severity nor NORMAL_FLOW proves global health. The summary supplies no statistical evidence for its statistically anomalous characterization. Actionable=N because no intervention-requiring fault is established and the inflated responder count could misdirect investigation.",
+      "rated_at": "2026-10-28T16:01:38.080052"
+    },
+    "HDFS_blk_-1366827285427492843": {
+      "dataset": "HDFS",
+      "idx": 21,
+      "normalized_signature": "NAMENODE__ORPHAN_BLOCK_REAPPEARANCE",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains three invalidSet additions at L15-L17, two deletion records at L18-L19, one addStoredBlock request reporting that the block does not belong to any file at L20, a blockMap update at L21, and the third deletion record at L22. Claim 1 misorders the cleanup by listing all three deletions before the later orphan request, although L22 follows the request and update. The core orphan-request then blockMap-update observation is supported: L20-L21 reference the same block and DataNode 10.251.106.10:50010 after its invalidSet entry at L15. Earlier deletion records do not establish that this specific replica had already been physically deleted and then recreated. Claim 2 correctly matches orphan requests and blockMap updates in E1, but its evidence spans cover only E1-L11-L16 while its text also names L18-L19; the EXCESS_REPLICATION tag is at E1-L22 outside the cited range. This tag alone does not establish excessive replicas as the root cause. Claim 3 correctly states that the complete E5-L1-L40 session has no does-not-belong-to-any-file request, but overgeneralizes E5 as only standard blockMap updates and deletion/invalidation operations. E5 also contains replication, transfer, verification and two serving WARNs at L26-L27. These warnings do not invalidate its normal label; the deduction concerns the inaccurate description of its contents. Correctness=4 reflects the deletion-order error and overstated E5 description. Grounding=4 reflects these limits and the incomplete historical spans despite well-supported core events. Completeness=5 reflects coverage of invalidation, deletion, orphan request and subsequent metadata update. Verification succeeded at L14 is integrity context, not proof that the block should be retained. Actionable through the specific block and DataNode reporting and metadata update after invalidation; the logs support checking this lifecycle without proving a root cause or completed physical deletion/recovery.",
+      "rated_at": "2026-10-28T16:02:23.201421"
+    },
+    "HDFS_blk_-6275131140370906490": {
+      "dataset": "HDFS",
+      "idx": 22,
+      "normalized_signature": "DATANODE__BLOCK_SERVE_EXCEPTION_WITH_REDUNDANT_REPLICATION",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains one Redundant addStoredBlock WARN at L13, two Got exception while serving WARNs at L15-L16, three invalidSet additions at L18-L20 and three deletion records at L21-L23. The summary and claim 1 correctly identify the counts and broad ordering. Claim 3 inaccurately compresses the sequence after L13 as only INFO addStoredBlock followed by cleanup: although L14 is the immediately adjacent blockMap update, L15-L16 contain two serving WARNs and L17 a Served block INFO before invalidation. These warnings are covered elsewhere, so this is not an overall completeness omission. Claim 2 matches the actual redundant-warning, serving-warning and cleanup pattern in E1-E4, but lists only E1 as historical evidence. Its E1-L13 and L15-L18 spans cover the redundant WARN, both serving WARNs and one invalidSet entry, not deletion records L21-L23 or the structural tags at L24. The E5 contrast accurately identifies additional replication and transfer activity and the absence of a redundant WARN in the full session. However, the cited E5-L14-L31 range omits L1-L13 and cannot alone establish session-wide absence. E5 also contains two serving WARNs at L21-L22; its normal label is not invalidated by these, and the explanation does not claim that E5 lacks serving exceptions. Correctness=4 reflects the inaccurate only-INFO sequence description. Grounding=4 reflects incomplete historical coverage and the partial span for a session-wide negative claim, despite supported core observations. Completeness=5 reflects coverage of both warning types and subsequent cleanup. The serving WARNs occur around 13:37-13:38 and invalidation at 21:01:55; followed by is accepted as ordering, not an immediate or causal relationship. EXCESS_REPLICATION is a structural tag, not independent proof of a root cause or the purpose of deletion. Actionable through the specific block, redundant metadata request and serving exception locations for investigation; deletion INFO does not establish completed recovery.",
+      "rated_at": "2026-10-28T16:03:11.972605"
+    },
+    "HDFS_blk_8690944583481580061": {
+      "dataset": "HDFS",
+      "idx": 23,
+      "normalized_signature": "DATANODE__BLOCK_SERVE_EXCEPTION_AND_DELETE_INCONSISTENCY",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains two DataXceiver Got exception while serving WARNs at L14 and L16 and one FSDataset Unexpected error trying to delete block, BlockInfo not found in volumeMap WARN at L21. The summary correctly counts three serve/delete-related warning events in total, not three serving exceptions. Claim 1 correctly identifies all three messages and locations. Three invalidSet additions at L17-L19 precede a deletion INFO at L20, the volumeMap WARN at L21, and two more deletion records at L22-L23; the explanation does not misorder this warning after all deletions. Claim 2 correctly matches serving warnings followed by invalidation and volumeMap deletion warnings in E1-E4. Its E1-L16-L23 span covers the core sequence, but only E1 is listed as historical evidence despite naming E1-E4, and the HAS_EXCEPTION BLOCK_DELETION tags occur at L25 of each historical session outside the cited range. Claim 3 accurately contrasts E0 with E5: the complete E5-L1-L35 span contains no serving WARN and has two FSDataset deletion WARNs at L30 and L33. Only FSDataset WARNs refers to warning types, not an assertion that E5 contains only deletion activity. Its normal label does not imply error-free logs and is not invalidated by these WARNs. Correctness=5 reflects accurate counts, ordering and contrast. Completeness=5 reflects coverage of both main anomaly types with invalidation/deletion context. Grounding=4 reflects the incomplete support for the named E2-E4 comparisons and uncited structural tags, while core event and E5 citations are supported. Same-block co-occurrence and structural tags do not establish a common root cause or that serving exceptions caused deletion metadata errors. The sequence does not imply immediate cleanup, and deletion INFO does not establish completed recovery. Actionable through the specific block, serving node and exception locations, and the FSDataset volumeMap warning for serving-path and metadata investigation.",
+      "rated_at": "2026-10-28T16:03:55.169780"
+    },
+    "HDFS_blk_4682079352953027867": {
+      "dataset": "HDFS",
+      "idx": 24,
+      "normalized_signature": "DATANODE__SERVE_BLOCK_EXCEPTION_WITH_EXCESS_REPLICATION",
+      "correctness": 3,
+      "completeness": 5,
+      "evidence_grounding": 3,
+      "actionable": "Y",
+      "notes": "E0 contains two serving WARNs at L14 and L16 and one verification succeeded record at L17. There are five literal FSNamesystem addStoredBlock records, not six: three blockMap updates at L11-L13, an orphan request at L23 and its subsequent blockMap update at L24. The historical addstoredblock=6 structural metric cannot be treated as six E0 operations. E0 has 25 raw lines and no STRUCTURAL line; L25 is a deletion INFO, so claim 3 incorrectly asserts and cites an E0 STRUCTURAL summary. Three invalidSet additions at L18-L20 precede two deletion records at L21-L22, the orphan request and update at L23-L24, and the final deletion at L25. Claim 1 incorrectly places all listed addStoredBlock records before the deletions using followed by, although two deletions precede the late request. Claim 2 correctly matches serving WARNs and the later orphan-request template in E1, but its spans omit the repeated blockMap updates needed to support the fuller pattern and excess-operation description. Claim 3 accurately counts E5 serving WARNs: L14 plus L16-L29 total fifteen, with Served INFO at L15, and two verification records at L30-L31. E5-L40 genuinely reports exceptions=15 and addstoredblock=6. Its normal label does not imply error-free logs and is not invalidated by these warnings. Correctness=3 and grounding=3 reflect the central operation-count error, nonexistent E0 structural citation and ordering/support limits despite valid core warning and orphan observations. Completeness=5 reflects coverage of serving exceptions, orphan reporting, metadata updates and cleanup. Actionable=Y because actual serving exceptions and the post-invalidation orphan request identify specific block, nodes and lifecycle locations to investigate. Excess replication as a diagnosis is not independently established by these metrics or tags; co-occurrence does not prove a shared root cause, verification does not prove global health, and deletion INFO does not prove recovery.",
+      "rated_at": "2026-10-28T16:04:44.778885"
+    },
+    "HDFS_blk_-444196201150826837": {
+      "dataset": "HDFS",
+      "idx": 25,
+      "normalized_signature": "DATANODE__REDUNDANT_BLOCK_RECEIVE_FLOW",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "N",
+      "notes": "Claim 1 correctly identifies three empty-packet messages at E0-L5, L8 and L11, three PacketResponder terminations at L6, L9 and L12, and three Received block completions at L7, L10 and L13. Claim 2 correctly matches these receive templates with E1, but incorrectly describes nine PacketResponder events: E1-L5-L13 contains three BlockReceiver records and six PacketResponder records (three terminations and three completions). The historical responder=9 structural metric is not a literal count of PacketResponder log records. E1-L17 contains the quoted STRUCTURAL summary but is absent from evidence_spans. Different responder identifiers do not invalidate the template match. The summary correctly notes allocation ordering differences relative to E1: E0 allocates at L1 before receiving at L2-L4, whereas E1 receives at L1-L3 before allocation at L4. This ordering difference alone does not establish duplicate writes or faulty reception. Claim 3 accurately identifies no empty-packet messages in the complete E5-L1-L14 session. Its only wording is interpreted as the contrasted receive/response segment, where termination and completion precede blockMap updates, rather than a denial of earlier allocation and receiving records. Correctness=4 and grounding=4 reflect the historical event-count error and incomplete structural span despite supported core observations and contrast. Completeness=5 reflects coverage of empty packets, terminations and completions with no other explicit anomaly omitted. Actionable=N because repeated receive sequences, allocation ordering and the signature name do not establish a redundant receive fault or other intervention-requiring problem. Neither INFO severity nor NORMAL_FLOW proves global health, and the empty packet contrast alone does not establish a failure.",
+      "rated_at": "2026-10-28T16:05:30.632499"
+    },
+    "HDFS_blk_8414588721163249261": {
+      "dataset": "HDFS",
+      "idx": 26,
+      "normalized_signature": "DATANODE__BLOCK_SERVE_EXCEPTION_AND_DELETE_MISMATCH",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains two serving WARNs at L14-L15 and one FSDataset BlockInfo not found in volumeMap deletion WARN at L22. The summary incorrectly states three serve exceptions plus a deletion failure, while claim 1 correctly distinguishes the two serving WARNs and one deletion WARN. Its reception context is supported by three Received block completions at L6, L8 and L10 and three blockMap updates at L11-L13; successful receipt does not imply subsequent global health. Claim 3 incorrectly says the serving WARNs are immediately followed by the deletion WARN. The last serving WARN is dated 081109 22:21:34 and the deletion WARN 081110 10:38:57, 12 hours, 17 minutes and 23 seconds later, with Served INFO, three invalidSet entries and two deletion INFOs intervening. E5 correctly has no serving WARN in the full cited L1-L35 range and has two FSDataset deletion WARNs at L30 and L33. However, the intervening Deleting block INFOs at L31-L32 do not establish successful physical deletion as claimed. Claim 2 correctly matches serving and volumeMap deletion warnings across E1-E4, but cites only E1 error lines, omitting its stated reception/update context, E2-E4 evidence and the structural tags. E5 normal labeling is not invalidated by its deletion WARNs. Correctness=4 reflects the summary count, immediate timing and successful-deletion overclaims. Grounding=4 reflects those unsupported details and incomplete historical coverage despite supported core error locations and the complete E5 contrast. Completeness=5 reflects coverage of both main anomaly types. Actionable=Y through the specific block, serving nodes and volumeMap error locations for investigation. Same-block co-occurrence does not establish that serving failures caused deletion metadata errors, and deletion INFO does not establish recovery.",
+      "rated_at": "2026-10-28T16:06:14.524398"
+    },
+    "HDFS_blk_7143168768984269819": {
+      "dataset": "HDFS",
+      "idx": 27,
+      "normalized_signature": "DATANODE__SERVE_BLOCK_EXCEPTION_WITH_REDUNDANT_REPLICATION",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains one Redundant addStoredBlock WARN at L14, two serving WARNs at L15-L16, three invalidSet additions at L19-L21 and three deletion records at L22-L24. The summary and claim 1 correctly identify these counts and broad ordering. Claim 3 incorrectly describes a tightly coupled sequence immediately followed by cleanup. The redundant WARN occurs at 11:25:59 and the first serving WARN at 13:56:34. The last serving WARN at 13:57:46 precedes invalidation at 21:02:00 by seven hours, four minutes and fourteen seconds. Served INFO at L17 and verification succeeded at L18 also intervene, so immediate succession is unsupported both temporally and as log adjacency. Claim 2 correctly matches redundant warnings, two serving warnings and subsequent deletion in E1-E4, and its E1 spans cover these core messages, but E2-E4 are named without corresponding evidence citations. The full cited E5-L1-L40 session correctly has no redundant WARN and contains additional replication/transfer activity, two serving WARNs and five invalidSet/deletion records each. Longer sequence is supported as more log records and replication activity, not longer elapsed time or greater temporal dispersion because E5 timestamps are normalized. E5 normal labeling is not invalidated by its WARNs. Correctness=4 reflects the immediate/tightly-coupled overclaim. Grounding=4 reflects unsupported timing and incomplete historical coverage despite supported core observations and complete E5 contrast. Completeness=5 reflects coverage of redundant reporting, serving exceptions and cleanup. Actionable=Y through the specific block, redundant metadata request and serving exception locations. Verification succeeded is integrity context, not proof of full serving recovery. Same-block co-occurrence does not establish a causal link between redundant reporting, serving exceptions and cleanup, and deletion INFO does not establish completed recovery.",
+      "rated_at": "2026-10-28T16:06:59.718202"
+    },
+    "HDFS_blk_-8193009695519660866": {
+      "dataset": "HDFS",
+      "idx": 28,
+      "normalized_signature": "NAMENODE__BLOCK_IMMEDIATE_INVALIDATION",
+      "correctness": 3,
+      "completeness": 5,
+      "evidence_grounding": 3,
+      "actionable": "N",
+      "notes": "E0 correctly contains one allocation at L1, three blockMap updates at L12, L15 and L16, three invalidSet additions at L17-L19 and three deletion INFOs at L20-L22. However, the immediate-invalidation diagnosis is not established: the last storage update at 07:52:26 precedes invalidation at 08:59:28 by one hour, seven minutes and two seconds. Allocation at 07:52:23 to the final deletion record at 09:00:36 spans one hour, eight minutes and thirteen seconds. No threshold or comparative timing supports short as an anomalous duration. Claim 3 invents an explicit E0 STRUCTURAL annotation: E0 has 22 raw lines and L17-L22 are only invalidation/deletion records, not allocate=1 addstoredblock=3 or an anomaly flag. E5 genuinely contains the same three updates, three invalidSet additions and three deletion records at L11-L19 plus a consolidated STRUCTURAL summary at L20. A single summary line does not distinguish an anomalous lifecycle, and E5 is not limited to that summary. Claim 2 matches the general storage/invalidation/deletion flow in E1-E4, but normalized historical timestamps cannot verify immediate invalidation. Its E0 span excludes deletion records, its E1 span includes only the first deletion record, and E2-E4 are named without corresponding citations. Deleting block INFO establishes a deletion record, not completed physical removal or recovery. Separate-node storage and cleanup do not establish unnecessary redundancy. Correctness=3 and grounding=3 reflect the unsupported central timing diagnosis, nonexistent E0 annotation and weak contrast despite correct lifecycle counts. Completeness=5 reflects coverage of allocation, storage, invalidation and deletion with no additional explicit error signal omitted. Actionable=N because neither abnormal cleanup timing nor improper deletion is established. INFO severity and NORMAL_FLOW do not prove global health, but the signature and ordinary lifecycle counts do not prove a fault either.",
+      "rated_at": "2026-10-28T16:08:01.969173"
+    },
+    "HDFS_blk_8509328013649051336": {
+      "dataset": "HDFS",
+      "idx": 29,
+      "normalized_signature": "DATANODE__SERVE_AND_DELETE_BLOCK_INCONSISTENCY",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 5,
+      "actionable": "Y",
+      "notes": "The summary and claim 1 accurately identify four WARNs for the same block: serving exceptions at E0-L14 and E0-L16 and deletion errors reporting BlockInfo not found in volumeMap at E0-L25 and E0-L27. Claim 2 correctly matches the paired serving/deletion warning pattern in all four historical sessions, citing both serving WARNs and both deletion WARNs in each: E1-L14/L15/L25/L26, E2-L14/L15/L25/L26, E3-L15/L16/L26/L27 and E4-L14/L16/L25/L26. Followed by describes the observed ordering without claiming immediate succession or causation. Claim 3 correctly contrasts E5, whose full L1-L35 range contains no serving exception and exactly two deletion WARNs at L30 and L33. Only two refers to WARN events, not an absence of replication, transfer or other INFO activity. E5 normal labeling is not invalidated by its deletion WARNs. All main abnormal signals are covered, and every substantive observation and comparison has matching evidence spans. Served INFO at E0-L15 and verification succeeded at L17-L19 provide context without negating the WARNs or proving complete recovery. The explanation does not infer a shared root cause from same-block co-occurrence or completed physical deletion from deletion INFO. Correctness=5, completeness=5 and grounding=5 reflect accurate counts, complete warning coverage and supported historical/normal comparisons. Actionable=Y because the specific block, serving DataNodes/clients and volumeMap lookup failures provide concrete locations for investigation.",
+      "rated_at": "2026-10-28T16:08:44.396809"
+    },
+    "HDFS_blk_2418859370505741698": {
+      "dataset": "HDFS",
+      "idx": 30,
+      "normalized_signature": "NAMENODE__REDUNDANT_STORED_BLOCK",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains three blockMap updated INFO entries at L11-L13 and one Redundant addStoredBlock WARN at L14, not four prior updates plus one WARN as stated in the summary and claim 1. L12 registers 10.251.203.179:50010 and L14 reports a redundant request from that same DataNode for the same block. This supports duplicate reporting, not necessarily an additional physical replica or replication above the configured target; no replication factor or replica inventory establishes actual excess replication. Claim 2 correctly matches the redundant-warning template after multiple updates in E1-E4. Its E1-L11-L13 span covers two updates and the WARN, but E2-E4 are named without corresponding citations and the E1 EXCESS_REPLICATION annotation at L15 is outside the cited span. The full E5-L1-L22 range correctly contains no redundant WARN and its addStoredBlock and replication/transfer records are INFO. E5 also contains a deletion INFO at L21, which does not invalidate the main no-redundant-WARN contrast. E5-L22 itself carries EXCESS_REPLICATION, so that structural tag is neither independent proof of excess physical replicas nor an anomaly-exclusive distinction. Correctness=4 reflects the update-count error and unsupported excess-replication inference. Grounding=4 reflects the unsupported count/inference and incomplete historical citations despite correct core WARN evidence and full-session E5 contrast. Completeness=5 because the only explicit abnormal signal is covered. Actionable=Y because the block and duplicate-reporting DataNode are identified for investigation without requiring acceptance of the stronger physical-overreplication diagnosis.",
+      "rated_at": "2026-10-28T16:09:36.163290"
+    },
+    "HDFS_blk_1653637982679132034": {
+      "dataset": "HDFS",
+      "idx": 31,
+      "normalized_signature": "NAMENODE__ORPHAN_BLOCK_EXCESS_REPLICATION",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "Claim 1 correctly identifies one orphan-block message at E0-L20 and three FSDataset deletion records at L18, L19 and L22. However, excluding the orphan message, E0-L11-L22 contains seven other NameSystem operations, not five: four blockMap updates at L11-L13 and L21 plus three invalidSet additions at L15-L17. The summary overstates the sequence after the orphan message as repeated addStoredBlock and delete operations. The actual order is three invalidSet additions, two deletion records, the orphan message, one blockMap update and one final deletion record. Claim 2 correctly matches orphan messages in E1 and E2, whose historical STRUCTURAL summaries carry EXCESS_REPLICATION. The E1-L11-L18 citation covers orphan messages but omits its STRUCTURAL tag at L22; E2-L20-L23 covers both its orphan message and tag. E0 itself has no STRUCTURAL line, so the historical tag should not be treated as an explicit E0 annotation or independent proof of excess physical replicas. E3-E4 are not named in this claim and need not be cited. Claim 3 correctly contrasts the full E5-L1-L29 session, which has no does-not-belong-to-any-file message. E5 also carries EXCESS_REPLICATION, so the orphan message, not that tag alone, provides the supported distinction. Correctness=4 reflects the surrounding-operation count and overstatement of repeated post-orphan operations. Grounding=4 reflects these unsupported details and incomplete historical tag coverage despite correct core orphan evidence and full E5 contrast. Completeness=5 because the orphan signal and storage/cleanup context are covered without another explicit abnormal signal omitted. Actionable=Y because the block and reporting DataNode 10.251.106.10:50010 are identified for investigating reports of a block that no longer belongs to any file. Deletion INFO does not establish completed physical cleanup, and the observed sequence does not establish a root cause.",
+      "rated_at": "2026-10-28T16:10:35.803063"
+    },
+    "HDFS_blk_-4992142489380275774": {
+      "dataset": "HDFS",
+      "idx": 32,
+      "normalized_signature": "DATANODE__BLOCK_WRITE_FAILURE",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 correctly contains two Receiving block entries at L2-L3 and one writeBlock java.io.IOException: Could not read from stream at L4. The complete four-line session has no Received block, PacketResponder or blockMap update records. The explicit write exception and absent completion records support an incomplete write pipeline within this session, without establishing permanent data loss or excluding later retries. E1-E4 all contain two Receiving entries, the same write exception and no Received entries. Claim 2 cites only E1-L1-L4 despite naming E1-E4; E2-E4 are not cited, and the explicit INCOMPLETE_PIPELINE / WRITE_FAILURE annotation at E1-L5 is outside its span. Claim 3 cites only E0-L4 for the exception plus absence of Received block and PacketResponder acknowledgments. That line directly supports the exception but is too narrow to independently establish session-wide absence, although the full E0 confirms it. The complete cited E5-L1-L35 session contains multiple Received records, three PacketResponder termination records, blockMap updates and no writeBlock exception. Its deletion WARNs at L30 and L33 do not invalidate this write-flow contrast or its normal label. Received records provide reception completion context; PacketResponder termination alone does not establish global health, and the explanation does not claim an error-free E5. Correctness=5 and completeness=5 reflect accurate failure/count descriptions and coverage of all explicit abnormal signals. Grounding=4 reflects incomplete historical citations and the narrow E0 negative-claim span. Actionable=Y because the block, DataNode 10.250.10.176:50010 and stream-read IOException localize the failed write/transfer path for investigation.",
+      "rated_at": "2026-10-28T16:11:29.275049"
+    },
+    "HDFS_blk_4496671715259754328": {
+      "dataset": "HDFS",
+      "idx": 33,
+      "normalized_signature": "NAMENODE__ORPHAN_BLOCK_READD",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "The summary correctly describes the orphan message at E0-L19, the same-block and same-DataNode blockMap update at L20 and a subsequent deletion record at L21. Re-add is supported as a metadata update, not proof of rewriting physical block data. Claim 1 correctly counts three invalidSet additions at L14-L16 and three deletion records at L17, L18 and L21, with the orphan/update pair at L19-L20. Its full L14-L21 span covers all these events without claiming all deletions preceded the orphan report. Claim 2 correctly matches orphan messages, subsequent blockMap updates and multiple deletion records in E1-L11-L21. However, its E0-L19-L21 span contains only one deletion record; L17-L18 are needed to support multiple E0 deletion records. The full E0 confirms the pattern, so this is a grounding limitation rather than an incorrect lifecycle description. E2-E4 are not named in claim 2 and need not be cited. Claim 3 correctly contrasts the full E5-L1-L29 session, which has no does-not-belong-to-any-file message. Only standard describes the addStoredBlock/NameSystem.delete messages, not an absence of other replication, transfer or deletion INFO activity. No immediate-cleanup, actual-excess-replica or shared-root-cause inference is made. Deletion INFO establishes a recorded deletion action, not completed physical cleanup. Correctness=5 and completeness=5 reflect accurate core ordering, counts and coverage of the orphan/re-add signal and cleanup context. Grounding=4 reflects the narrow E0 span for multiple deletions, while the E1 pattern and full-session E5 negative comparison are supported. Actionable=Y because the specific block and DataNode 10.251.106.10:50010 localize an orphan report and metadata re-add after invalidation for investigation.",
+      "rated_at": "2026-10-28T16:12:15.816805"
+    },
+    "HDFS_blk_7940311323718933727": {
+      "dataset": "HDFS",
+      "idx": 34,
+      "normalized_signature": "DATANODE__SERVE_AND_DELETE_BLOCK_FAILURE",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "The summary and claim 1 correctly identify three WARNs for the same block: serving exceptions at E0-L14 and L16 and a BlockInfo-not-found-in-volumeMap deletion error at L23. However, they incorrectly describe verification as preceding all these anomalies. Received records occur at 11:02:31, serving exceptions at 12:42:26 and 13:14:23, verification succeeded at 16:12:53 and the deletion WARN at 21:06:10. Verification therefore precedes the deletion error but follows both serving exceptions. Verification provides block-integrity context, not proof of serving recovery; Served INFO at L15 does not negate the second serving exception. Claim 2 correctly matches serving and deletion WARN co-occurrence in E1-E4. Its E1-L14-L16 and L23 spans cover both message types, but E2-E4 are named without corresponding citations and the explicit HAS_EXCEPTION BLOCK_DELETION annotation at E1-L26 is outside the cited spans. The claim does not require identical warning counts, so the two historical deletion WARNs versus one in E0 do not invalidate the pattern. Claim 3 correctly cites the full E5-L1-L35 session for absence of serving exceptions. E5 deletion WARNs at L30 and L33 do not invalidate this serving-specific contrast or its normal label. No immediate timing or causal link between serving and deletion errors is established or required. Correctness=4 reflects the verification chronology error. Grounding=4 reflects that unsupported ordering and incomplete historical citation coverage despite correct core WARN evidence and full-session E5 contrast. Completeness=5 because all three explicit abnormal signals are covered. Actionable=Y because DataNode 10.251.214.67:50010, its serving clients and the block-specific volumeMap lookup failure provide concrete investigation targets.",
+      "rated_at": "2026-10-28T16:12:58.983624"
+    },
+    "HDFS_blk_-3521052861368836009": {
+      "dataset": "HDFS",
+      "idx": 35,
+      "normalized_signature": "NAMENODE__ORPHAN_BLOCK_REPORTED",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains one explicit orphan report at L19 from 10.251.106.10:50010 stating that the block does not belong to any file. Claim 1 correctly counts three invalidSet additions and three deletion records overall but incorrectly places the orphan report after all three deletions. The actual sequence is three invalidSet additions at L14-L16, two deletion records at L17-L18, the orphan report at L19, a blockMap update at L20 and the third deletion at L21. The report and update occur at 10:46:29; the final deletion record is at 10:49:29. Claim 2 correctly matches the orphan-message template in E1 and E2, but its multiple-lines description is incorrect for E2: E1 has four orphan messages at L11, L12, L15 and L18, while E2 has only one at L19. The cited spans directly expose both the ordering and historical multiplicity errors. E3-E4 are not named in the claim and need not be cited. Claim 3 correctly cites the full E5-L1-L29 session, which has no does-not-belong-to-any-file message and whose addStoredBlock entries are blockMap updates. Only is limited to addStoredBlock message types, not an absence of replication, transfer or cleanup activity. The INFO severity of the orphan report does not negate its explicit file-ownership inconsistency. Deletion INFO does not establish completed physical cleanup, and the sequence does not establish a root cause. Correctness=4 and grounding=4 reflect the misordered third deletion and unsupported repeated-orphan description for E2 despite correct core orphan evidence and full-session E5 contrast. Completeness=5 reflects coverage of the orphan signal and invalidation/deletion context. Actionable=Y because the specific block and reporting DataNode localize the metadata/reporting and cleanup flow for investigation.",
+      "rated_at": "2026-10-28T16:13:43.438246"
+    },
+    "HDFS_blk_-1053894180045313982": {
+      "dataset": "HDFS",
+      "idx": 36,
+      "normalized_signature": "NAMENODE__EXCESS_REPLICATION_INVALIDATION",
+      "correctness": 3,
+      "completeness": 5,
+      "evidence_grounding": 3,
+      "actionable": "N",
+      "notes": "E0 correctly contains four blockMap updates at L11-L12 and L18-L19, four invalidSet additions at L20-L23 and four deletion INFOs at L24-L27. The updates are not consecutive: replication and transfer activity at L13-L17 intervenes between the two update pairs. Claim 2 cites a nonexistent E0-L27 STRUCTURAL summary; that line is a deletion INFO. E2-L28 and E3-L28 genuinely contain the quoted metrics and EXCESS_REPLICATION tag, but those historical annotations are not an explicit E0 annotation or independent proof of an E0 anomaly. E0 has three PacketResponder termination records and three PacketResponder Received records, not nine literal PacketResponder log records; historical responder=9 must remain a derived metric rather than a raw-line count. Claim 3 correctly compares four E0 versus five E5 addStoredBlock updates and four invalidSet/deletion records each, but update counts do not establish distinct physical replica counts. E5 DataNodes are normalized, preventing verification that all five updates represent distinct replicas. The last E0 update at 21:24:21 precedes invalidation at 22:06:39 by 42 minutes and 18 seconds. No replication target, retention requirement or cleanup threshold supports aggressive invalidation or improper deletion. E5-L29 also carries EXCESS_REPLICATION; that tag alone is not an anomaly-exclusive distinction and does not invalidate the normal label. Deletion INFO does not prove completed physical cleanup. Correctness=3 and grounding=3 reflect the invented E0 annotation, nonconsecutive-update description and unsupported replica-count/aggressive-cleanup conclusions despite correct lifecycle counts. Completeness=5 reflects coverage of storage, invalidation and deletion without another explicit abnormal signal omitted. Actionable=N because actual excess replication or improper cleanup is not established. INFO severity alone does not prove health, but lifecycle counts and the signature alone do not establish a fault requiring intervention.",
+      "rated_at": "2026-10-28T16:14:59.382426"
+    },
+    "HDFS_blk_-2379784661603652308": {
+      "dataset": "HDFS",
+      "idx": 37,
+      "normalized_signature": "NAMENODE__INCOMPLETE_PIPELINE",
+      "correctness": 3,
+      "completeness": 5,
+      "evidence_grounding": 3,
+      "actionable": "Y",
+      "notes": "E0 contains exactly one Receiving block event at L1 and one allocateBlock event at L2, with no Received block, PacketResponder or addStoredBlock records in the visible session. All three claims incorrectly describe an explicit E0 STRUCTURAL annotation; E0 has only two raw lines and L2 is allocation, not a STRUCTURAL summary. The counts receives=1, received=0 and addstoredblock=0 can be inferred from visible records, but the quoted fields and INCOMPLETE_PIPELINE/MISSING_ACKNOWLEDGMENT tags are not present in E0. E1-E4 genuinely contain the matching two-event pattern and STRUCTURAL tags at their L3. Claim 2 fully cites E1-L1-L3 but names E2-E4 without corresponding citations. The full cited E5-L1-L14 session genuinely contains three Received records, three PacketResponder termination records, three blockMap updates and a NORMAL_FLOW summary with the quoted receives/received/addstoredblock counts. This supports a difference in visible completion signals, not global health. Both E0 events occur at 21:21:14; no timeout, exception or observation duration establishes a permanently failed write, data loss or actual lack of commit beyond the visible session. Follow-up logs, session completeness and block state require checking. Correctness=3 and grounding=3 reflect repeated reliance on a nonexistent E0 annotation despite correct raw-event counts and supported historical/E5 patterns. Completeness=5 because the receive start, allocation and missing completion signals are covered without another visible abnormal signal omitted. Actionable=Y because the specific block and DataNode 10.251.67.225:50010 provide a concrete target for tracing missing completion/metadata updates and checking capture completeness, not because a permanent pipeline failure has been proven.",
+      "rated_at": "2026-10-28T16:15:54.613667"
+    },
+    "HDFS_blk_4467026036003824565": {
+      "dataset": "HDFS",
+      "idx": 38,
+      "normalized_signature": "NAMENODE__EXCESS_REPLICATION",
+      "correctness": 3,
+      "completeness": 5,
+      "evidence_grounding": 3,
+      "actionable": "N",
+      "notes": "E0 has four blockMap updates at L11-L12 and L18-L19, four invalidSet additions at L20-L23 and four deletion INFOs at L24-L27. The updates genuinely name four distinct DataNodes, but no configured replication factor or retention requirement establishes over-replication or improper cleanup. The summary incorrectly says invalidation is immediate: the last update at 07:22:39 precedes invalidation at 08:59:07 by 1 hour 36 minutes 28 seconds. All three claims rely on an explicit E0 STRUCTURAL summary that does not exist in the 27 raw log lines; E0-L27 is a deletion INFO. The receives=4, received=4 and addstoredblock=4 counts can be derived from E0, but that does not make the quoted annotation or tag an E0 log record. E2-L28 and E3-L28 genuinely contain the quoted metrics and EXCESS_REPLICATION tag, supporting the historical pattern match. Claim 3 correctly contrasts four E0 versus five E5 updates, but its E0 spans omit the fourth update at L19 and cite only L27 for the four deletion records at L24-L27. The E5 update spans and L29 summary are correct. Update counts are not necessarily distinct simultaneous physical replicas, especially with normalized historical DataNodes. E5-L29 also carries EXCESS_REPLICATION, so the tag alone is not an anomaly-exclusive distinction. Neither INFO severity nor the normal label proves global health; deletion INFO also does not prove completed physical cleanup. Correctness=3 and grounding=3 reflect the invented annotation, incorrect timing, incomplete claim 3 spans and unsupported excess replication diagnosis despite correct lifecycle counts. Completeness=5 because the main storage, invalidation and deletion signals are covered without another explicit abnormal signal omitted. Actionable=N because a fault requiring intervention is not established by these counts and lifecycle events alone.",
+      "rated_at": "2026-10-28T16:18:00.992745"
+    },
+    "HDFS_blk_8516348879272449802": {
+      "dataset": "HDFS",
+      "idx": 39,
+      "normalized_signature": "DATANODE__BLOCK_SERVE_AND_DELETION_INCONSISTENCY",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "The summary incorrectly reports six serve exceptions plus two volumeMap deletion errors. E0 actually has four serving WARNs at L14, L17, L21 and L24, plus two deletion WARNs at L32-L33, for six abnormal records in total. Claim 1 correctly separates and cites all six records. Claim 2 correctly matches serving WARNs followed by volumeMap deletion WARNs in E1-E3, with spans covering the relevant events in each named historical session. This sequence does not establish a shared root cause. Claim 3 accurately contrasts two E0 volumeMap WARNs with the single E5-L32 warning; the full E5-L1-L33 citation supports the absence of a second warning. E5 also contains four serving WARNs and is not an error-free baseline; the claim does not assert otherwise. Successful Served records are interleaved with the E0 serving WARNs and do not prove that every failed request recovered, nor do the WARNs establish complete unavailability. Correctness=4 and grounding=4 reflect the unsupported serving count in the summary despite correct claim-level counts, spans and contrast. Completeness=5 because both main abnormal message types and repeated deletion errors are covered. Actionable=Y because explicit serving failures and missing volumeMap BlockInfo provide concrete investigation targets for this block, including serving nodes 10.251.91.15:50010 and 10.251.198.33:50010 and deletion-stage metadata state. No specific root cause or corrective operation is proven.",
+      "rated_at": "2026-10-28T16:18:43.973910"
+    },
+    "HDFS_blk_-5489092656703511677": {
+      "dataset": "HDFS",
+      "idx": 40,
+      "normalized_signature": "DATANODE__INCOMPLETE_PIPELINE_MISSING_ACK",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains one allocateBlock event at L1 and one Receiving block event at L2, both at 23:45:12, with no Received, PacketResponder or addStoredBlock records in the visible session. The full E0-L1-L2 span supports these observations and the corresponding derived counts. E0 has no explicit STRUCTURAL line, making claim 1 wording about a matching STRUCTURAL summary imprecise. Claim 3 explicitly describes STRUCTURAL behavior implied by missing records rather than asserting an actual E0 annotation; this distinction limits the deduction compared with explanations that repeatedly cite a nonexistent annotation as a raw log line. E1-E4 genuinely contain the same two-event pattern and matching STRUCTURAL tags at L3. Claim 2 names all four historical sessions but cites only E1-L1-L3. The full E5-L1-L14 span correctly supports three Received records, three PacketResponder termination records, three blockMap updates and its NORMAL_FLOW annotation. E5 responder=9 is a derived feature, not nine literal PacketResponder log records. No timeout, exception or observation duration establishes permanent write failure or actual missing acknowledgments outside the captured session. Missing completion signals must remain scoped to the visible logs; follow-up records, capture completeness and block metadata require checking. Correctness=4 and grounding=4 reflect imprecise annotation wording, the limitation of the missing-ack inference and uncited E2-E4 references despite correct event counts and a supported E5 contrast. Completeness=5 because allocation, receive start and missing completion signals are covered without another visible abnormal signal omitted. Actionable=Y because this block and DataNode 10.250.7.32:50010 identify concrete targets for tracing completion, metadata state and session completeness, not because a permanent pipeline failure has been proven.",
+      "rated_at": "2026-10-28T16:19:38.288063"
+    },
+    "HDFS_blk_8145061383134799293": {
+      "dataset": "HDFS",
+      "idx": 41,
+      "normalized_signature": "DATANODE__BLOCK_SERVE_AND_DELETE_FAILURE",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains two serving WARNs at L16 and L20 plus one volumeMap deletion WARN at L25, not three serving exceptions plus one deletion error as stated in the summary and claim 1. The cited lines identify the right message types but do not support the serving count. Claim 2 correctly identifies co-occurring serving and volumeMap deletion errors in E1-E4; each cited historical session includes both message types. This does not establish a common root cause. Claim 3 also miscounts E5 serving exceptions: only L16, L20, L22 and L25 are serving WARNs, while L33 is the sole deletion WARN and L34 is a STRUCTURAL summary. Its exceptions=5 is the combined count, not a fifth serving event. E5 still has more serving WARNs than E0, four versus two. The deletion ordering contrast is accurate: E0 has one Deleting INFO at L24 before the WARN at L25, whereas E5 has three Deleting INFOs at L30-L32 before its L33 WARN. E0 L24 at 02:30:58 and L25 at 02:33:01 are 2 minutes 3 seconds apart; immediately after can describe adjacency, not near-simultaneous timing. Aggregated cross-node record order does not establish a per-node retry count or an abnormal early-deletion threshold. The normal label does not make E5 error-free or its WARNs irrelevant. Correctness=4 and grounding=4 reflect the two serving count errors and incorrect use of E5-L34 despite actual supported serving and deletion errors. Completeness=5 because both main abnormal message types are covered. Actionable=Y because this block, serving nodes 10.251.123.20:50010 and 10.250.10.176:50010, and deletion-stage volumeMap state provide concrete investigation targets. No specific root cause, data loss or corrective operation is proven.",
+      "rated_at": "2026-10-28T16:20:34.307411"
+    },
+    "HDFS_blk_-5041486608587735736": {
+      "dataset": "HDFS",
+      "idx": 42,
+      "normalized_signature": "NAMENODE__ORPHAN_BLOCK_REPLICATION",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains one explicit orphan-block message at L19, three invalidSet additions at L14-L16 and three Deleting INFO records at L17-L18 and L21. The actual sequence is three invalidations, two deletion INFOs, the orphan request, a blockMap update at L20, then the third deletion INFO. The summary incorrectly places delete/invalidSet after the orphan request; no invalidSet record follows L19. Claim 1 correctly counts the events but incorrectly says all three deletion operations follow the orphan message; only L21 does. Claim 2 correctly identifies orphan messages coupled with deletion activity in E1 and E2. Its E1 spans include both message types, but E2-L19-L20 contains only the orphan message and blockMap update; E2 deletion INFOs are at L17-L18 and L21. E0-L19 alone likewise does not show its coupled deletion activity. Claim 3 accurately contrasts the explicit E0 orphan text with the full E5-L1-L29 session, which has only blockMap updates among its addStoredBlock records and no does-not-belong-to-any-file message. E5 EXCESS_REPLICATION annotation does not undermine this textual contrast or imply that E5 is error-free. Correctness=4 and grounding=4 reflect the incorrect event ordering and incomplete pattern-match spans despite correct counts and a directly supported orphan signal. Completeness=5 because the main orphan signal and related invalidation/deletion lifecycle are covered. Actionable=Y because the orphan request on 10.251.106.10:50010 at 10:46:28 and adjacent blockMap update provide concrete targets for checking NameNode file/block metadata, delayed block reports and cleanup state. No replication root cause, completed physical cleanup or data loss is proven.",
+      "rated_at": "2026-10-28T16:21:31.852318"
+    },
+    "HDFS_blk_-2981635085495510991": {
+      "dataset": "HDFS",
+      "idx": 43,
+      "normalized_signature": "DATANODE__BLOCK_SERVE_EXCEPTION_WITH_INVALID_REPLICATION",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 correctly contains four serving WARNs at L15, L18, L21 and L23, all targeting 10.251.214.175. These precede three invalidSet additions at L26-L28, two deletion INFOs at L29-L30 and the orphan request at L31. The blockMap update at L32 and third deletion INFO at L33 follow the orphan request; the summary and claim 1 do not assert that all three deletion records precede it. E1-E4 genuinely contain four serving WARNs followed by the same invalidation, deletion and orphan-message pattern. Claim 2 names all four sessions but cites only E1-L14-L21, covering the serving WARNs and first invalidSet addition, not the deletion/orphan records at L24-L28 or annotation at L29. Its E0-L15-L23 span likewise omits the later cleanup and orphan records. Claim 3 correctly acknowledges the E5 orphan message at L35 and fifteen serving WARNs at L14-L29, where only L16 is a Served INFO, consistent with exceptions=15 at L38. E5 shares the cleanup/orphan pattern and structural tags; four versus fifteen exceptions alone does not establish an anomaly threshold or make E5 a healthy baseline. Historical addstoredblock=6 is a derived feature and must not be interpreted as six literal blockMap updates or distinct physical replicas. Correctness=5 reflects accurate principal events, counts and ordering; completeness=5 reflects coverage of both serving errors and the orphan signal. Grounding=4 reflects incomplete pattern-match spans and uncited E2-E4 references. Actionable=Y because the common destination, the serving DataNodes and the orphan request on 10.251.106.10:50010 at 10:46:29 provide concrete targets for checking serving failures, block reports and NameNode metadata. Co-occurrence does not prove a shared root cause, actual excess replication, completed cleanup or data loss.",
+      "rated_at": "2026-10-28T16:22:24.692999"
+    },
+    "HDFS_blk_1264990085430840890": {
+      "dataset": "HDFS",
+      "idx": 44,
+      "normalized_signature": "DATANODE__BLOCK_SERVE_EXCEPTION_WITH_EXCESS_REPLICATION",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 correctly contains one redundant addStoredBlock WARN at L13, three serving WARNs at L16, L21 and L23, three invalidSet additions at L25-L27 and three Deleting INFOs at L28-L30. Claim 1 accurately counts and cites these events. Claim 2 correctly matches the redundant request, serving errors and subsequent cleanup in E1 and E2; the cited event spans cover these signals, but the structural tags at their L31 are outside the citations. Claim 3 incorrectly says E5 has only two serving WARNs: L17, L24 and L27 are all serving WARNs, consistent with exceptions=3 at L28. The omitted L27 means E0 and E5 have the same serving count, not three versus two. E5 genuinely has no redundant addStoredBlock WARN and no EXCESS_REPLICATION tag at L28, but the partial L11-L13 citation does not establish absence of a redundant WARN throughout the full session. The summary phrase leading to invalidation and deletion asserts unsupported causality. The last serving WARN at 08:29:42 precedes invalidation at 10:30:48 by 2 hours 1 minute 6 seconds; chronological association alone does not establish the deletion reason. The three serving errors share destination 10.251.75.79, but neither a common root cause nor tight temporal clustering is established. A redundant report or historical tag does not independently prove excess physical replicas. E5 is a normal-labeled auxiliary contrast, not an error-free baseline. Correctness=4 and grounding=4 reflect the E5 count error, unsupported causal wording and partial negative/tag citations despite correct E0 observations. Completeness=5 because the redundant request, serving errors and cleanup lifecycle are covered. Actionable=Y because actual serving failures, their common destination and the redundant request on 10.251.29.239:50010 provide concrete investigation targets. No specific repair, completed physical cleanup or data loss is proven.",
+      "rated_at": "2026-10-28T16:23:11.552271"
+    },
+    "HDFS_blk_7867768071437065903": {
+      "dataset": "HDFS",
+      "idx": 45,
+      "normalized_signature": "FSDATASET__BLOCKINFO_NOT_FOUND_ON_DELETE",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "The summary and claim 1 correctly identify one volumeMap deletion WARN at E0-L26 after three invalidSet additions at L20-L22 and three Deleting INFOs at L23-L25. The full L20-L26 citation supports the counts and ordering. Claim 2 correctly matches two serving WARNs at E0-L14-L15 followed by the deletion WARN with the cited E1/E2 serving WARNs at L14-L15 and deletion WARNs at L25-L26. The comparison does not require equal deletion-warning counts or prove a shared root cause. Claim 3 correctly identifies a single E5 deletion WARN at L33 and four serving WARNs at L17, L21, L24 and L26, compared with two serving WARNs in E0. However, its description of more numerous Deleting block and Served block entries is inaccurate for deletion: E5 has three Deleting INFOs at L31-L32 and L34, the same count as E0. Only Served INFOs are more numerous, eight in E5 versus one at E0-L16. The full E5-L1-L35 citation supports these counts but not an increased deletion count. E0 verification successes at L17-L19 do not establish recovery of all serving failures or successful deletion. Neither normal labeling nor successful Served records make E5 error-free. Correctness=4 and grounding=4 reflect the inaccurate deletion-count comparison despite accurate main observations and historical citations. Completeness=5 because deletion and serving errors are both covered. Actionable=Y because this block, its deletion-stage volumeMap state and serving nodes 10.251.110.68:50010 and 10.251.197.226:50010 provide concrete investigation targets. No shared root cause, specific repair, completed physical cleanup or data loss is proven.",
+      "rated_at": "2026-10-28T16:23:55.619520"
+    },
+    "HDFS_blk_4075612420384039974": {
+      "dataset": "HDFS",
+      "idx": 46,
+      "normalized_signature": "DATANODE__SERVE_BLOCK_EXCEPTION",
+      "correctness": 3,
+      "completeness": 5,
+      "evidence_grounding": 3,
+      "actionable": "Y",
+      "notes": "E0 correctly contains two serving WARNs at L15 and L34, five Receiving records and seven blockMap updates. Claim 1 correctly cites the serving WARNs, subsequent invalidSet additions at L36-L38 and Deleting INFOs at L39-L41. However, leading to asserts unsupported causality: the last WARN at 23:18:56 precedes invalidation at 02:30:10 the next day by 3 hours 11 minutes 14 seconds. Claims 2 and 3 repeatedly invent an explicit E0 STRUCTURAL summary at L41 with exceptions=2 EXCESS_REPLICATION HAS_EXCEPTION. E0 has 41 raw lines and no STRUCTURAL line; L41 is a Deleting INFO. Derived event counts do not make that citation valid or prove excess simultaneous physical replicas. The cited E1-E4 serving WARNs and structural lines are real and support a historical message-pattern match. E1 and E2 also contain a replication timeout WARN, but E0 does not, so that historical difference is not an omitted E0 signal. The full E5-L1-L46 contrast is accurate: no WARN or exception events appear, and L46 reports exceptions=0 EXCESS_REPLICATION without HAS_EXCEPTION. That contrast does not establish global health or a deletion cause. Correctness=3 and grounding=3 reflect the repeated nonexistent E0 annotation and unsupported causal inference despite correct serving observations and historical/E5 citations. Completeness=5 because both visible serving errors and their replication/cleanup context are covered. Actionable=Y because serving failures from 10.251.90.239:50010 to 10.251.90.64 and from 10.251.39.160:50010 to 10.251.198.33 provide concrete investigation targets independently of the false annotation. No common root cause, specific repair, completed physical cleanup or data loss is proven.",
+      "rated_at": "2026-10-28T16:24:57.517340"
+    },
+    "HDFS_blk_-1159287469209852763": {
+      "dataset": "HDFS",
+      "idx": 47,
+      "normalized_signature": "NAMENODE__ORPHAN_BLOCK_REAPPLIED",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "E0 contains three invalidSet additions at L14-L16, two Deleting INFOs at L17-L18, one orphan addStoredBlock request at L19, a blockMap update at L20 and a third Deleting INFO at L21. Claim 1 correctly counts and cites these events, and surrounded by is consistent with the deletions on both sides of the orphan report. The summary phrase followed by re-adding and repeated deletions misrepresents their distribution: only one of the three deletion records follows the orphan request and update. Claim 2 correctly matches the orphan-request and subsequent blockMap-update message pattern in E0-L19-L20, E1-L11-L16 and E2-L19-L20. However, the historical EXCESS_REPLICATION tags are at E1/E2-L22, outside the listed spans. The tag is not independent proof of excess simultaneous physical replicas. Claim 3 accurately contrasts the orphan message with the full E5-L1-L29 session, which contains blockMap updates but no does not belong to any file message. E5 still contains replication, invalidation and deletion records; absence of the orphan indication does not prove global health. Correctness=4 reflects the summary chronology issue; grounding=4 reflects the uncited historical tags despite correct event-pattern citations. Completeness=5 because the orphan request, re-add and invalidation/deletion context are covered. Actionable=Y because L19 identifies 10.251.106.10:50010 reporting the block after invalidation and two deletion records, providing a concrete target for investigating block-report and NameNode metadata consistency and timing. No specific root cause, repair, data loss or completed physical cleanup is proven, and separate deletion records do not alone prove redundant deletion of the same physical replica.",
+      "rated_at": "2026-10-28T16:25:49.285500"
+    },
+    "HDFS_blk_-6234614610992184549": {
+      "dataset": "HDFS",
+      "idx": 48,
+      "normalized_signature": "DATANODE__BLOCK_SERVE_EXCEPTION",
+      "correctness": 5,
+      "completeness": 5,
+      "evidence_grounding": 5,
+      "actionable": "Y",
+      "notes": "The summary and claim 1 correctly identify two serving WARNs at E0-L16 and L35, followed by three invalidSet additions at L37-L39 and three Deleting INFOs at L40-L42. Earlier deletion records at L25 and L33 do not contradict the explicitly subsequent three-record cleanup description. The event citations support the counts and ordering. Claim 2 correctly cites both serving WARNs and the subsequent invalidation/deletion spans in each of E1-E4. The historical message-pattern comparison does not invent an E0 STRUCTURAL line or assert identical original network values. Claim 3 accurately uses the full E5-L1-L46 range to establish absence of serving WARNs and NameSystem.delete invalidSet entries. E5 does contain Deleting INFOs at L21, L29, L37 and L45, but the claim does not deny those records. Followed by and subsequent describe chronology without claiming the serving failures caused invalidation or deletion. Successful Served and verification records do not establish full recovery, and a normal label does not establish global health. Correctness=5, completeness=5 and grounding=5 reflect accurate observations, coverage of both visible anomaly signals and supported historical/E5 comparisons. Actionable=Y because serving failures from 10.251.123.99:50010 and 10.250.19.16:50010 to the shared destination 10.251.111.37 provide concrete request and exception investigation targets. A shared destination does not prove a common root cause. No specific repair, data loss or completed physical cleanup is proven.",
+      "rated_at": "2026-10-28T16:26:40.943918"
+    },
+    "HDFS_blk_7129953017403442650": {
+      "dataset": "HDFS",
+      "idx": 49,
+      "normalized_signature": "NAMENODE__PENDING_REPLICATION_TIMEOUT",
+      "correctness": 4,
+      "completeness": 5,
+      "evidence_grounding": 4,
+      "actionable": "Y",
+      "notes": "Claim 1 correctly identifies the single PendingReplicationMonitor timeout WARN at E0-L16 and the subsequent three invalidSet additions at L25-L27 and three Deleting INFOs at L28-L30. The summary imprecisely places repeated replication requests after timeout: L14 is before L16 and only L17 is after it. Claim 3 incorrectly says invalidation immediately follows timeout. The WARN at 07:14:34 precedes invalidation at 07:56:23 by 41 minutes 49 seconds, with a new request, transfer, Received and blockMap updates in between. L24 is another Deleting INFO before invalidation, so L24-L30 cannot all be treated as deletions triggered by L25-L27. Claim 2 correctly matches the timeout, renewed request and cleanup sequence in the cited E1/E2 event spans, but their EXCESS_REPLICATION tags at L31 are outside those spans. The tag does not independently prove excess simultaneous physical replicas. The full E5-L1-L46 contrast correctly establishes no PendingReplicationMonitor WARN or invalidSet entries; E5 still has Deleting INFOs, which the claim does not deny. Correctness=4 and grounding=4 reflect the inaccurate immediacy, imprecise request/cleanup ordering and uncited historical tags despite correct main observations. Completeness=5 because the timeout, both replication requests and cleanup context are covered. Actionable=Y because source 10.251.111.80:50010 first targets 10.251.122.65:50010 before timeout and then 10.251.91.159:50010, with Transmitted, Received and blockMap-update records for the latter. These provide concrete transfer and block-report investigation targets. No specific timeout root cause, causal link to deletion, repair, data loss or completed physical cleanup is proven.",
+      "rated_at": "2026-10-28T16:27:57.860593"
+    }
+  }
+}

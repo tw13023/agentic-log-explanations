@@ -106,6 +106,7 @@ class Verifier:
         require_spans: bool = True,
         require_signature: bool = True,
         check_cited_severity: bool = True,
+        check_counts: bool = False,
         dataset: str = "BGL",
     ):
         """
@@ -119,6 +120,10 @@ class Verifier:
             require_signature: Whether to require a signature
             check_cited_severity: Whether to check that cited E0 lines
                 contain genuine error/warning keywords (Phase 3a)
+            check_counts: Whether to check stated counts of quoted messages
+                ("10 KERNEL FATAL 'data TLB error interrupt' entries") against
+                the cited lines (WARNING only; off by default so that the
+                published pipeline outputs are reproduced unchanged)
             dataset: Dataset name (severity check is most useful for HDFS)
         """
         self.min_evidence_coverage = min_evidence_coverage
@@ -127,6 +132,7 @@ class Verifier:
         self.require_spans = require_spans
         self.require_signature = require_signature
         self.check_cited_severity = check_cited_severity
+        self.check_counts = check_counts
         self.dataset = dataset.upper()
     
     def verify(
@@ -195,6 +201,12 @@ class Verifier:
         if self.check_cited_severity and query_session_text:
             issues.append(self._check_cited_severity(
                 explanation, query_session_text
+            ))
+        
+        # Check 10: Stated counts of quoted messages match the cited lines (WARNING only)
+        if self.check_counts and query_session_text:
+            issues.append(self._check_claim_counts(
+                explanation, evidence_hits, query_session_text
             ))
         
         # Calculate summary
@@ -706,13 +718,13 @@ class Verifier:
                 eid, line_num = self._parse_span(span)
                 if eid == "E0" and line_num is not None:
                     cited_line_nums.add(line_num)
-                # Handle ranges like "E0-L5 to E0-L10"
+                # Handle ranges like "E0-L5 to E0-L10" (only E0 ranges; "E5-L1 to E5-L10" is not E0)
                 if " to " in span:
                     parts = span.split(" to ")
                     if len(parts) == 2:
-                        _, start = self._parse_span(parts[0].strip())
-                        _, end = self._parse_span(parts[1].strip())
-                        if start is not None and end is not None:
+                        start_eid, start = self._parse_span(parts[0].strip())
+                        end_eid, end = self._parse_span(parts[1].strip())
+                        if start_eid == "E0" and end_eid == "E0" and start is not None and end is not None:
                             for n in range(start, end + 1):
                                 cited_line_nums.add(n)
 
@@ -782,6 +794,142 @@ class Verifier:
                 ),
                 details={"lines": severity_details},
             )
+
+    # Count words accepted in front of a quoted message ("2 'Receiving block' operations", "no 'Received block'")
+    COUNT_WORDS = {
+        'no': 0, 'zero': 0, 'single': 1, 'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6,
+        'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10, 'eleven': 11, 'twelve': 12,
+    }
+    _COUNT_RE = re.compile(
+        r"(?<![\w.:\-/<='\"])(\d{1,3}|" + "|".join(sorted(COUNT_WORDS, key=len, reverse=True)) + r")\s+"
+        r"((?:[^\s'\"\u2018\u2019\u201c\u201d]+\s+){0,6}?)['\"\u2018\u201c]([^'\"\u2019\u201d]{3,})['\"\u2019\u201d]",
+        re.IGNORECASE,
+    )
+    _SPAN_PAIR_RE = re.compile(r"\b(E\d+)-L(\d+)")
+    # Words between the count and the quoted message that break the binding ("no X and instead only 'Y'",
+    # "8 reports including 'Y'", "three more 'Y'")
+    _COUNT_BREAK_WORDS = {
+        'and', 'or', 'instead', 'including', 'include', 'includes', 'between', 'plus', 'then', 'followed',
+        'more', 'another', 'additional', 'other', 'further', 'such', 'e.g.', 'like', 'alongside', 'besides',
+        'where', 'multiple', 'several', 'many', 'times', 'together', 'except',
+    }
+
+    @classmethod
+    def _span_lines(cls, spans: List[str]) -> Dict[str, Set[int]]:
+        """Evidence ID -> line numbers of span strings (ranges expanded only within one ID)."""
+        out: Dict[str, Set[int]] = {}
+        for span in spans:
+            pairs = [(e, int(n)) for e, n in cls._SPAN_PAIR_RE.findall(str(span))]
+            if " to " in str(span) and len(pairs) == 2 and pairs[0][0] == pairs[1][0]:
+                out.setdefault(pairs[0][0], set()).update(range(pairs[0][1], pairs[1][1] + 1))
+            else:
+                for e, n in pairs:
+                    out.setdefault(e, set()).add(n)
+        return out
+
+    @classmethod
+    def _cited_line_numbers(cls, claim: Claim) -> Dict[str, Set[int]]:
+        """Evidence ID -> cited line numbers of one claim."""
+        return cls._span_lines([str(s) for s in (claim.evidence_spans or [])])
+
+    _REF = r"E\d+-L\d+(?:\s+to\s+E\d+-L\d+)?"
+    _INLINE_RE = re.compile(r"^[^'\"\u2018\u201c]{0,40}?(" + _REF + r"(?:\s*(?:,|;|,?\s*and)?\s*" + _REF + r")*)")
+
+    @classmethod
+    def _inline_lines(cls, text: str) -> Dict[str, Set[int]]:
+        """The first list of line references right after a quoted message: "(E0-L1, E0-L3 to E0-L5)", "at E0-L22 and
+        E0-L24". Only one contiguous list is taken, so "... and followed by another one at E0-L29" is not included."""
+        m = cls._INLINE_RE.match(text)
+        if not m:
+            return {}
+        return cls._span_lines(re.findall(cls._REF, m.group(1)))
+
+    def count_mentions(
+        self,
+        explanation: TraceExplanation,
+        evidence_hits: List[RetrievalHit],
+        query_session_text: str,
+    ) -> List[Dict]:
+        """Extract "<count> ... '<quoted message>'" mentions and count the matching lines.
+
+        The mention belongs to the evidence ID named last before the count (default E0). A line
+        matches when it contains every literal fragment of the quoted message (placeholders such
+        as <BLOCK> and ellipses are dropped). The count is compared with the lines the claim lists
+        for the message ("(E0-L1, E0-L3)") or, if none, with the claim's evidence spans; mentions
+        with a list, a group of evidence (E1-E4) or a clause break before the message are skipped.
+        Outcomes: ok (count = matching cited lines),
+        under_cited (count = matching lines in the whole evidence, not in the cited lines),
+        mismatch (neither), unresolved (the message does not occur literally in the evidence).
+        """
+        lines = self._build_evidence_lines(evidence_hits, query_session_text)
+        mentions = []
+        for ci, claim in enumerate(explanation.claims):
+            cited = self._cited_line_numbers(claim)
+            for m in self._COUNT_RE.finditer(claim.claim):
+                mid = [w for w in re.split(r"[\s\-\u2013\u2014]+", m.group(2)) if w]
+                if any(w.lower() in self.COUNT_WORDS or re.search(r"\d|\bE\d|[,:]", w)
+                       or w.lower().strip(".;:") in self._COUNT_BREAK_WORDS for w in mid):
+                    continue  # another count, evidence ID, clause break or list word in between: ambiguous
+                after = claim.claim[m.end():]
+                if re.match(r"\s*(?:,|and|or|/)\s*['\"\u2018\u201c]", after):
+                    continue  # one count for several quoted messages
+                if re.match(r"\s*(?:sequences?|clusters?|groups?|cycles?|blocks? of)\b", after, re.IGNORECASE):
+                    continue  # counts groups of lines, not lines
+                word = m.group(1).lower()
+                stated = int(word) if word.isdigit() else self.COUNT_WORDS[word]
+                before = claim.claim[:m.start()]
+                owners = list(re.finditer(r"\bE(\d+)\b", before))
+                if owners and re.search(r"E\d+\s*(?:\u2013|-|to|through|and|,)\s*$", before[:owners[-1].start()]):
+                    continue  # the count refers to a group of evidence (E1-E4, E2 and E3)
+                eid = f"E{owners[-1].group(1)}" if owners else "E0"
+                if eid not in lines:
+                    continue
+                # Lines the claim lists for this message (up to the next quoted message); else the claim's spans
+                inline = self._inline_lines(after).get(eid)
+                scope = inline if inline else cited.get(eid, set())
+                frags = [f.strip().lower() for f in re.split(r"<[^>]*>|\.\.\.|\u2026", m.group(3))]
+                frags = [f for f in frags if len(f) >= 3]
+                if not frags:
+                    continue
+                hit = [i for i, line in enumerate(lines[eid], 1) if all(f in line.lower() for f in frags)]
+                doc_n = len(hit)
+                cited_n = len([i for i in hit if i in scope])
+                if doc_n == 0 and stated > 0:
+                    outcome = "unresolved"
+                elif stated == cited_n:
+                    outcome = "ok"
+                elif stated == doc_n:
+                    outcome = "under_cited"
+                else:
+                    outcome = "mismatch"
+                mentions.append({"claim": ci, "evidence_id": eid, "stated": stated, "message": m.group(3),
+                                 "scope": "inline" if inline else "spans",
+                                 "cited_count": cited_n, "doc_count": doc_n, "outcome": outcome,
+                                 "matching_lines": hit, "scope_lines": sorted(scope)})
+        return mentions
+
+    def _check_claim_counts(
+        self,
+        explanation: TraceExplanation,
+        evidence_hits: List[RetrievalHit],
+        query_session_text: str,
+    ) -> VerificationIssue:
+        """WARNING when a stated count of a quoted message matches neither the cited lines nor the evidence."""
+        mentions = self.count_mentions(explanation, evidence_hits, query_session_text)
+        bad = [m for m in mentions if m["outcome"] == "mismatch"]
+        if bad:
+            return VerificationIssue(
+                check_name="claim_counts",
+                status=VerificationStatus.WARNING,
+                message=f"{len(bad)}/{len(mentions)} stated message counts do not match the evidence",
+                details={"mismatches": bad[:10]},
+            )
+        return VerificationIssue(
+            check_name="claim_counts",
+            status=VerificationStatus.PASS,
+            message=f"{len(mentions)} stated message counts checked",
+            details={"checked": len(mentions)},
+        )
 
     def verify_batch(
         self,

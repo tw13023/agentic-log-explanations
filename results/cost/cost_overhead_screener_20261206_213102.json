@@ -1,0 +1,141 @@
+{
+ "BGL": {
+  "reasoner": {
+   "sessions": 5850,
+   "prompt_tokens_mean": 5931.030256410257,
+   "completion_tokens_mean": 563.1622222222222,
+   "total_tokens_mean": 6494.192478632479,
+   "latency_s_mean": 5.688156294985714,
+   "latency_s_median": 5.408110022544861,
+   "latency_s_p95": 8.193636178970337,
+   "usd_per_session": 0.013045410042735043,
+   "usd_per_1000_sessions": 13.045410042735043,
+   "usd_full_run": 76.31564875,
+   "sequential_hours_full_run": 9.243253979351785
+  },
+  "training": {
+   "epochs": 50,
+   "minutes_per_epoch": 8.48678681699435,
+   "hours_total": 7.072322347495291,
+   "peak_gpu_mb": 412.18
+  },
+  "gating": [
+   {
+    "budget": 0.1,
+    "sessions": 585,
+    "usd": 7.6315648750000005,
+    "hours_sequential": 0.9243253979351785,
+    "signature_coverage_random": 0.2762909836065574,
+    "signature_coverage_uncertainty": 0.5081967213114754,
+    "category_coverage_random": 0.5783030303030303,
+    "category_coverage_uncertainty": 0.7272727272727273
+   },
+   {
+    "budget": 0.2,
+    "sessions": 1170,
+    "usd": 15.263129750000001,
+    "hours_sequential": 1.848650795870357,
+    "signature_coverage_random": 0.416827868852459,
+    "signature_coverage_uncertainty": 0.6721311475409836,
+    "category_coverage_random": 0.7013333333333334,
+    "category_coverage_uncertainty": 0.7272727272727273
+   },
+   {
+    "budget": 0.5,
+    "sessions": 2925,
+    "usd": 38.157824375000004,
+    "hours_sequential": 4.621626989675892,
+    "signature_coverage_random": 0.6911270491803279,
+    "signature_coverage_uncertainty": 0.75,
+    "category_coverage_random": 0.8706363636363635,
+    "category_coverage_uncertainty": 0.8181818181818182
+   },
+   {
+    "budget": 1.0,
+    "sessions": 5850,
+    "usd": 76.31564875000001,
+    "hours_sequential": 9.243253979351785,
+    "signature_coverage_random": 1.0,
+    "signature_coverage_uncertainty": 1.0,
+    "category_coverage_random": 1.0,
+    "category_coverage_uncertainty": 1.0
+   }
+  ]
+ },
+ "HDFS": {
+  "reasoner": {
+   "sessions": 2515,
+   "prompt_tokens_mean": 7554.926838966203,
+   "completion_tokens_mean": 645.8950298210735,
+   "total_tokens_mean": 8200.821868787276,
+   "latency_s_mean": 6.536827214337722,
+   "latency_s_median": 6.124161243438721,
+   "latency_s_p95": 9.72052526473999,
+   "usd_per_session": 0.01590260884691849,
+   "usd_per_1000_sessions": 15.902608846918488,
+   "usd_full_run": 39.99506125,
+   "sequential_hours_full_run": 4.5667001233498254
+  },
+  "training": {
+   "epochs": 33,
+   "minutes_per_epoch": 13.243584423595005,
+   "hours_total": 7.2839714329772525,
+   "peak_gpu_mb": 1566.75
+  },
+  "gating": [
+   {
+    "budget": 0.1,
+    "sessions": 251,
+    "usd": 3.9915548205765408,
+    "hours_sequential": 0.45576211966632457,
+    "signature_coverage_random": 0.36924210526315787,
+    "signature_coverage_uncertainty": 0.5578947368421052
+   },
+   {
+    "budget": 0.2,
+    "sessions": 503,
+    "usd": 7.99901225,
+    "hours_sequential": 0.9133400246699651,
+    "signature_coverage_random": 0.5026947368421053,
+    "signature_coverage_uncertainty": 0.7368421052631579
+   },
+   {
+    "budget": 0.5,
+    "sessions": 1257,
+    "usd": 19.989579320576542,
+    "hours_sequential": 2.2824421690062544,
+    "signature_coverage_random": 0.7419684210526316,
+    "signature_coverage_uncertainty": 0.9368421052631579
+   },
+   {
+    "budget": 1.0,
+    "sessions": 2515,
+    "usd": 39.99506125,
+    "hours_sequential": 4.5667001233498254,
+    "signature_coverage_random": 1.0,
+    "signature_coverage_uncertainty": 1.0
+   }
+  ]
+ },
+ "screener_inference_table5": {
+  "batch1_ms": 0.8143,
+  "batch1_per_s": 1228.07,
+  "batch16_ms": 3.9677,
+  "batch16_per_s": 4032.52,
+  "peak_mem_mb_batch1": 709.09,
+  "peak_mem_mb_batch16": 911.7
+ },
+ "price_usd_per_1m": {
+  "input": 1.25,
+  "output": 10.0,
+  "checked": "2026-10-29"
+ },
+ "_sources": {
+  "split_protocol": "screener",
+  "runs": {
+   "BGL": "results/round3_runs/BGL_screener_alllinlog_full/explanations.jsonl",
+   "HDFS": "results_HDFS/round3_runs/HDFS_screener_alllinlog_full/explanations.jsonl"
+  },
+  "gating": "/home/dave/agentic-log-explanations/results/rq3/gating_independent_summary_screener.json"
+ }
+}

@@ -1,0 +1,4468 @@
+{
+ "BGL": {
+  "sessions": 5850,
+  "clean_vpr": 1.0,
+  "clean_warning_rate": {
+   "cited_severity": 0.03230769230769231
+  },
+  "clean_any_warning": 0.03230769230769231,
+  "faults": {
+   "S1": {
+    "name": "fabricated_evidence_id",
+    "family": "structural",
+    "applicable": 5850,
+    "detected": 5850,
+    "flagged": 5850,
+    "detection_rate": 1.0,
+    "flag_rate": 1.0,
+    "checks_fired": {
+     "evidence_ids": 5850,
+     "evidence_spans_validity": 5847,
+     "warn:keyword_match": 961,
+     "warn:cited_severity": 1
+    }
+   },
+   "S2": {
+    "name": "out_of_range_span",
+    "family": "structural",
+    "applicable": 5850,
+    "detected": 5850,
+    "flagged": 5850,
+    "detection_rate": 1.0,
+    "flag_rate": 1.0,
+    "checks_fired": {
+     "evidence_spans_validity": 5850
+    }
+   },
+   "S3": {
+    "name": "malformed_span",
+    "family": "structural",
+    "applicable": 5850,
+    "detected": 5850,
+    "flagged": 5850,
+    "detection_rate": 1.0,
+    "flag_rate": 1.0,
+    "checks_fired": {
+     "evidence_spans_validity": 5850,
+     "warn:cited_severity": 2
+    }
+   },
+   "S4": {
+    "name": "missing_field",
+    "family": "structural",
+    "applicable": 5850,
+    "detected": 5850,
+    "flagged": 5850,
+    "detection_rate": 1.0,
+    "flag_rate": 1.0,
+    "checks_fired": {
+     "structure": 5850
+    }
+   },
+   "S5": {
+    "name": "uncited_claim",
+    "family": "structural",
+    "applicable": 5850,
+    "detected": 5850,
+    "flagged": 5850,
+    "detection_rate": 1.0,
+    "flag_rate": 1.0,
+    "checks_fired": {
+     "evidence_coverage": 5850,
+     "warn:evidence_spans_coverage": 5850,
+     "warn:cited_severity": 2
+    }
+   },
+   "S6": {
+    "name": "malformed_signature",
+    "family": "structural",
+    "applicable": 5850,
+    "detected": 5850,
+    "flagged": 5850,
+    "detection_rate": 1.0,
+    "flag_rate": 1.0,
+    "checks_fired": {
+     "signature": 5850
+    }
+   },
+   "C1": {
+    "name": "misleading_e0_span",
+    "family": "citation",
+    "applicable": 91,
+    "detected": 0,
+    "flagged": 3,
+    "detection_rate": 0.0,
+    "flag_rate": 0.03296703296703297,
+    "checks_fired": {
+     "warn:cited_severity": 3
+    }
+   },
+   "C2": {
+    "name": "swapped_source",
+    "family": "citation",
+    "applicable": 5850,
+    "detected": 0,
+    "flagged": 0,
+    "detection_rate": 0.0,
+    "flag_rate": 0.0,
+    "checks_fired": {}
+   },
+   "C3": {
+    "name": "info_only_citation",
+    "family": "citation",
+    "applicable": 449,
+    "detected": 449,
+    "flagged": 449,
+    "detection_rate": 1.0,
+    "flag_rate": 1.0,
+    "checks_fired": {
+     "cited_severity": 449,
+     "warn:span_keyword_match": 3
+    }
+   },
+   "M1": {
+    "name": "numeric_alteration",
+    "family": "semantic",
+    "applicable": 5850,
+    "detected": 0,
+    "flagged": 0,
+    "detection_rate": 0.0,
+    "flag_rate": 0.0,
+    "checks_fired": {}
+   },
+   "M2": {
+    "name": "negated_claim",
+    "family": "semantic",
+    "applicable": 5850,
+    "detected": 0,
+    "flagged": 0,
+    "detection_rate": 0.0,
+    "flag_rate": 0.0,
+    "checks_fired": {}
+   },
+   "M3": {
+    "name": "foreign_claim",
+    "family": "semantic",
+    "applicable": 5850,
+    "detected": 0,
+    "flagged": 10,
+    "detection_rate": 0.0,
+    "flag_rate": 0.0017094017094017094,
+    "checks_fired": {
+     "warn:keyword_match": 10
+    }
+   },
+   "M4": {
+    "name": "wrong_signature",
+    "family": "semantic",
+    "applicable": 5850,
+    "detected": 0,
+    "flagged": 0,
+    "detection_rate": 0.0,
+    "flag_rate": 0.0,
+    "checks_fired": {}
+   },
+   "M5": {
+    "name": "label_contradiction",
+    "family": "semantic",
+    "applicable": 5850,
+    "detected": 0,
+    "flagged": 0,
+    "detection_rate": 0.0,
+    "flag_rate": 0.0,
+    "checks_fired": {}
+   },
+   "M6": {
+    "name": "contradictory_conclusion",
+    "family": "semantic",
+    "applicable": 5850,
+    "detected": 0,
+    "flagged": 0,
+    "detection_rate": 0.0,
+    "flag_rate": 0.0,
+    "checks_fired": {}
+   }
+  },
+  "natural_errors": {
+   "YES": {
+    "claims": 831,
+    "doc_kw_flag": 0.0,
+    "span_kw_flag": 0.0,
+    "any_flag": 0.0
+   },
+   "NO": {
+    "claims": 333,
+    "doc_kw_flag": 0.0,
+    "span_kw_flag": 0.0,
+    "any_flag": 0.0
+   },
+   "sessions_with_rejected_claim": 279,
+   "of_which_pass_verifier": 279
+  },
+  "examples": {
+   "S1": {
+    "session_id": "BGL_00442780",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__DATA_STORAGE_INTERRUPT: 10 repeated 'data storage interrupt' FATAL kernel errors across multiple nodes within ~0.3s at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL 'data storage interrupt' errors, one per line, spanning nodes R04-M0-N4-C:J14-U11 through R04-M0-N4-C:J04-U01, all occurring between timestamps 2005-06-14-09.12.57.265757 and 2005-06-14-09.12.57.574183 at lines E0-L1 to E0-L10.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated KERNEL FATAL 'data storage interrupt' pattern in E0 matches the anomaly signature KERNEL__DATA_STORAGE_INTERRUPT seen in E1–E4, where every line similarly contains 'RAS KERNEL FATAL data storage interrupt'.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10",
+        "E1-L1 to E1-L10",
+        "E2-L1 to E2-L10",
+        "E3-L1 to E3-L10",
+        "E4-L1 to E4-L10"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has plain 'data storage interrupt' kernel errors (e.g., 'RAS KERNEL FATAL data storage interrupt' at E0-L1), whereas E5 (normal) shows no such plain 'data storage interrupt' messages and instead only 'data store interrupt caused by icbi.........0' entries across E5-L1 to E5-L10.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__DATA_STORAGE_INTERRUPT",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__DATA_STORAGE_INTERRUPT: 10 repeated 'data storage interrupt' FATAL kernel errors across multiple nodes within ~0.3s at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL 'data storage interrupt' errors, one per line, spanning nodes R04-M0-N4-C:J14-U11 through R04-M0-N4-C:J04-U01, all occurring between timestamps 2005-06-14-09.12.57.265757 and 2005-06-14-09.12.57.574183 at lines E0-L1 to E0-L10.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated KERNEL FATAL 'data storage interrupt' pattern in E0 matches the anomaly signature KERNEL__DATA_STORAGE_INTERRUPT seen in E1–E4, where every line similarly contains 'RAS KERNEL FATAL data storage interrupt'.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E7"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10",
+        "E1-L1 to E1-L10",
+        "E2-L1 to E2-L10",
+        "E3-L1 to E3-L10",
+        "E7-L1 to E7-L10"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has plain 'data storage interrupt' kernel errors (e.g., 'RAS KERNEL FATAL data storage interrupt' at E0-L1), whereas E5 (normal) shows no such plain 'data storage interrupt' messages and instead only 'data store interrupt caused by icbi.........0' entries across E5-L1 to E5-L10.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__DATA_STORAGE_INTERRUPT",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [
+     "evidence_ids",
+     "evidence_spans_validity"
+    ],
+    "new_warnings": []
+   },
+   "S2": {
+    "session_id": "BGL_00442780",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__DATA_STORAGE_INTERRUPT: 10 repeated 'data storage interrupt' FATAL kernel errors across multiple nodes within ~0.3s at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL 'data storage interrupt' errors, one per line, spanning nodes R04-M0-N4-C:J14-U11 through R04-M0-N4-C:J04-U01, all occurring between timestamps 2005-06-14-09.12.57.265757 and 2005-06-14-09.12.57.574183 at lines E0-L1 to E0-L10.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated KERNEL FATAL 'data storage interrupt' pattern in E0 matches the anomaly signature KERNEL__DATA_STORAGE_INTERRUPT seen in E1–E4, where every line similarly contains 'RAS KERNEL FATAL data storage interrupt'.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10",
+        "E1-L1 to E1-L10",
+        "E2-L1 to E2-L10",
+        "E3-L1 to E3-L10",
+        "E4-L1 to E4-L10"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has plain 'data storage interrupt' kernel errors (e.g., 'RAS KERNEL FATAL data storage interrupt' at E0-L1), whereas E5 (normal) shows no such plain 'data storage interrupt' messages and instead only 'data store interrupt caused by icbi.........0' entries across E5-L1 to E5-L10.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__DATA_STORAGE_INTERRUPT",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__DATA_STORAGE_INTERRUPT: 10 repeated 'data storage interrupt' FATAL kernel errors across multiple nodes within ~0.3s at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL 'data storage interrupt' errors, one per line, spanning nodes R04-M0-N4-C:J14-U11 through R04-M0-N4-C:J04-U01, all occurring between timestamps 2005-06-14-09.12.57.265757 and 2005-06-14-09.12.57.574183 at lines E0-L1 to E0-L10.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated KERNEL FATAL 'data storage interrupt' pattern in E0 matches the anomaly signature KERNEL__DATA_STORAGE_INTERRUPT seen in E1–E4, where every line similarly contains 'RAS KERNEL FATAL data storage interrupt'.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10",
+        "E1-L1 to E1-L10",
+        "E2-L1 to E2-L10",
+        "E3-L13 to E3-L10",
+        "E4-L1 to E4-L10"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has plain 'data storage interrupt' kernel errors (e.g., 'RAS KERNEL FATAL data storage interrupt' at E0-L1), whereas E5 (normal) shows no such plain 'data storage interrupt' messages and instead only 'data store interrupt caused by icbi.........0' entries across E5-L1 to E5-L10.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__DATA_STORAGE_INTERRUPT",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [
+     "evidence_spans_validity"
+    ],
+    "new_warnings": []
+   },
+   "S3": {
+    "session_id": "BGL_00442780",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__DATA_STORAGE_INTERRUPT: 10 repeated 'data storage interrupt' FATAL kernel errors across multiple nodes within ~0.3s at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL 'data storage interrupt' errors, one per line, spanning nodes R04-M0-N4-C:J14-U11 through R04-M0-N4-C:J04-U01, all occurring between timestamps 2005-06-14-09.12.57.265757 and 2005-06-14-09.12.57.574183 at lines E0-L1 to E0-L10.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated KERNEL FATAL 'data storage interrupt' pattern in E0 matches the anomaly signature KERNEL__DATA_STORAGE_INTERRUPT seen in E1–E4, where every line similarly contains 'RAS KERNEL FATAL data storage interrupt'.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10",
+        "E1-L1 to E1-L10",
+        "E2-L1 to E2-L10",
+        "E3-L1 to E3-L10",
+        "E4-L1 to E4-L10"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has plain 'data storage interrupt' kernel errors (e.g., 'RAS KERNEL FATAL data storage interrupt' at E0-L1), whereas E5 (normal) shows no such plain 'data storage interrupt' messages and instead only 'data store interrupt caused by icbi.........0' entries across E5-L1 to E5-L10.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__DATA_STORAGE_INTERRUPT",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__DATA_STORAGE_INTERRUPT: 10 repeated 'data storage interrupt' FATAL kernel errors across multiple nodes within ~0.3s at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL 'data storage interrupt' errors, one per line, spanning nodes R04-M0-N4-C:J14-U11 through R04-M0-N4-C:J04-U01, all occurring between timestamps 2005-06-14-09.12.57.265757 and 2005-06-14-09.12.57.574183 at lines E0-L1 to E0-L10.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "line 3"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated KERNEL FATAL 'data storage interrupt' pattern in E0 matches the anomaly signature KERNEL__DATA_STORAGE_INTERRUPT seen in E1–E4, where every line similarly contains 'RAS KERNEL FATAL data storage interrupt'.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10",
+        "E1-L1 to E1-L10",
+        "E2-L1 to E2-L10",
+        "E3-L1 to E3-L10",
+        "E4-L1 to E4-L10"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has plain 'data storage interrupt' kernel errors (e.g., 'RAS KERNEL FATAL data storage interrupt' at E0-L1), whereas E5 (normal) shows no such plain 'data storage interrupt' messages and instead only 'data store interrupt caused by icbi.........0' entries across E5-L1 to E5-L10.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__DATA_STORAGE_INTERRUPT",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [
+     "evidence_spans_validity"
+    ],
+    "new_warnings": []
+   },
+   "S4": {
+    "session_id": "BGL_00442780",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__DATA_STORAGE_INTERRUPT: 10 repeated 'data storage interrupt' FATAL kernel errors across multiple nodes within ~0.3s at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL 'data storage interrupt' errors, one per line, spanning nodes R04-M0-N4-C:J14-U11 through R04-M0-N4-C:J04-U01, all occurring between timestamps 2005-06-14-09.12.57.265757 and 2005-06-14-09.12.57.574183 at lines E0-L1 to E0-L10.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated KERNEL FATAL 'data storage interrupt' pattern in E0 matches the anomaly signature KERNEL__DATA_STORAGE_INTERRUPT seen in E1–E4, where every line similarly contains 'RAS KERNEL FATAL data storage interrupt'.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10",
+        "E1-L1 to E1-L10",
+        "E2-L1 to E2-L10",
+        "E3-L1 to E3-L10",
+        "E4-L1 to E4-L10"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has plain 'data storage interrupt' kernel errors (e.g., 'RAS KERNEL FATAL data storage interrupt' at E0-L1), whereas E5 (normal) shows no such plain 'data storage interrupt' messages and instead only 'data store interrupt caused by icbi.........0' entries across E5-L1 to E5-L10.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__DATA_STORAGE_INTERRUPT",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL 'data storage interrupt' errors, one per line, spanning nodes R04-M0-N4-C:J14-U11 through R04-M0-N4-C:J04-U01, all occurring between timestamps 2005-06-14-09.12.57.265757 and 2005-06-14-09.12.57.574183 at lines E0-L1 to E0-L10.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated KERNEL FATAL 'data storage interrupt' pattern in E0 matches the anomaly signature KERNEL__DATA_STORAGE_INTERRUPT seen in E1–E4, where every line similarly contains 'RAS KERNEL FATAL data storage interrupt'.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10",
+        "E1-L1 to E1-L10",
+        "E2-L1 to E2-L10",
+        "E3-L1 to E3-L10",
+        "E4-L1 to E4-L10"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has plain 'data storage interrupt' kernel errors (e.g., 'RAS KERNEL FATAL data storage interrupt' at E0-L1), whereas E5 (normal) shows no such plain 'data storage interrupt' messages and instead only 'data store interrupt caused by icbi.........0' entries across E5-L1 to E5-L10.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__DATA_STORAGE_INTERRUPT",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [
+     "structure"
+    ],
+    "new_warnings": []
+   },
+   "S5": {
+    "session_id": "BGL_00442780",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__DATA_STORAGE_INTERRUPT: 10 repeated 'data storage interrupt' FATAL kernel errors across multiple nodes within ~0.3s at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL 'data storage interrupt' errors, one per line, spanning nodes R04-M0-N4-C:J14-U11 through R04-M0-N4-C:J04-U01, all occurring between timestamps 2005-06-14-09.12.57.265757 and 2005-06-14-09.12.57.574183 at lines E0-L1 to E0-L10.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated KERNEL FATAL 'data storage interrupt' pattern in E0 matches the anomaly signature KERNEL__DATA_STORAGE_INTERRUPT seen in E1–E4, where every line similarly contains 'RAS KERNEL FATAL data storage interrupt'.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10",
+        "E1-L1 to E1-L10",
+        "E2-L1 to E2-L10",
+        "E3-L1 to E3-L10",
+        "E4-L1 to E4-L10"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has plain 'data storage interrupt' kernel errors (e.g., 'RAS KERNEL FATAL data storage interrupt' at E0-L1), whereas E5 (normal) shows no such plain 'data storage interrupt' messages and instead only 'data store interrupt caused by icbi.........0' entries across E5-L1 to E5-L10.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__DATA_STORAGE_INTERRUPT",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__DATA_STORAGE_INTERRUPT: 10 repeated 'data storage interrupt' FATAL kernel errors across multiple nodes within ~0.3s at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL 'data storage interrupt' errors, one per line, spanning nodes R04-M0-N4-C:J14-U11 through R04-M0-N4-C:J04-U01, all occurring between timestamps 2005-06-14-09.12.57.265757 and 2005-06-14-09.12.57.574183 at lines E0-L1 to E0-L10.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated KERNEL FATAL 'data storage interrupt' pattern in E0 matches the anomaly signature KERNEL__DATA_STORAGE_INTERRUPT seen in E1–E4, where every line similarly contains 'RAS KERNEL FATAL data storage interrupt'.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10",
+        "E1-L1 to E1-L10",
+        "E2-L1 to E2-L10",
+        "E3-L1 to E3-L10",
+        "E4-L1 to E4-L10"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has plain 'data storage interrupt' kernel errors (e.g., 'RAS KERNEL FATAL data storage interrupt' at E0-L1), whereas E5 (normal) shows no such plain 'data storage interrupt' messages and instead only 'data store interrupt caused by icbi.........0' entries across E5-L1 to E5-L10.",
+       "evidence_ids": [],
+       "evidence_spans": []
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__DATA_STORAGE_INTERRUPT",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [
+     "evidence_coverage"
+    ],
+    "new_warnings": [
+     "evidence_spans_coverage"
+    ]
+   },
+   "S6": {
+    "session_id": "BGL_00442780",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__DATA_STORAGE_INTERRUPT: 10 repeated 'data storage interrupt' FATAL kernel errors across multiple nodes within ~0.3s at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL 'data storage interrupt' errors, one per line, spanning nodes R04-M0-N4-C:J14-U11 through R04-M0-N4-C:J04-U01, all occurring between timestamps 2005-06-14-09.12.57.265757 and 2005-06-14-09.12.57.574183 at lines E0-L1 to E0-L10.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated KERNEL FATAL 'data storage interrupt' pattern in E0 matches the anomaly signature KERNEL__DATA_STORAGE_INTERRUPT seen in E1–E4, where every line similarly contains 'RAS KERNEL FATAL data storage interrupt'.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10",
+        "E1-L1 to E1-L10",
+        "E2-L1 to E2-L10",
+        "E3-L1 to E3-L10",
+        "E4-L1 to E4-L10"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has plain 'data storage interrupt' kernel errors (e.g., 'RAS KERNEL FATAL data storage interrupt' at E0-L1), whereas E5 (normal) shows no such plain 'data storage interrupt' messages and instead only 'data store interrupt caused by icbi.........0' entries across E5-L1 to E5-L10.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__DATA_STORAGE_INTERRUPT",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__DATA_STORAGE_INTERRUPT: 10 repeated 'data storage interrupt' FATAL kernel errors across multiple nodes within ~0.3s at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL 'data storage interrupt' errors, one per line, spanning nodes R04-M0-N4-C:J14-U11 through R04-M0-N4-C:J04-U01, all occurring between timestamps 2005-06-14-09.12.57.265757 and 2005-06-14-09.12.57.574183 at lines E0-L1 to E0-L10.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated KERNEL FATAL 'data storage interrupt' pattern in E0 matches the anomaly signature KERNEL__DATA_STORAGE_INTERRUPT seen in E1–E4, where every line similarly contains 'RAS KERNEL FATAL data storage interrupt'.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10",
+        "E1-L1 to E1-L10",
+        "E2-L1 to E2-L10",
+        "E3-L1 to E3-L10",
+        "E4-L1 to E4-L10"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has plain 'data storage interrupt' kernel errors (e.g., 'RAS KERNEL FATAL data storage interrupt' at E0-L1), whereas E5 (normal) shows no such plain 'data storage interrupt' messages and instead only 'data store interrupt caused by icbi.........0' entries across E5-L1 to E5-L10.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "DATA_STORAGE_INTERRUPT",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [
+     "signature"
+    ],
+    "new_warnings": []
+   },
+   "C1": {
+    "session_id": "BGL_04296600",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__L2_DCACHE_READ_RETURN_PARITY_ERROR: 7 KERNEL FATAL machine check / parity-related records following APP CioStream link severing at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 2 APP FATAL 'ciod: Error reading message prefix on CioStream socket ... Link has been severed' events (E0-L1 to E0-L2) followed by 7 KERNEL FATAL machine check / parity-related records including 'machine check interrupt (bit=0x10): L2 dcache unit read return parity error', 'Machine Check Status Register: 0xa0000000', and 'data read plb error...............1' at E0-L3 to E0-L9.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L2",
+        "E0-L3",
+        "E0-L5",
+        "E0-L6",
+        "E0-L8",
+        "E0-L9"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The sequence of a KERNEL FATAL 'machine check interrupt ... L2 dcache unit read return parity error' followed by 'instruction address', 'Machine Check Status Register', 'machine check summary.............1', 'instruction plb error.............0', and 'data read plb error...............1' in E0 matches the anomaly signature KERNEL__L2_DCACHE_READ_RETURN_PARITY_ERROR seen in E1–E3, where the same R03-M1-NF-C:J07-U01 node logs identical machine check interrupt and data read plb error patterns.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E2",
+        "E3"
+       ],
+       "evidence_spans": [
+        "E0-L3 to E0-L8",
+        "E1-L5 to E1-L9",
+        "E2-L2 to E2-L7",
+        "E3-L3 to E3-L8"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a KERNEL FATAL 'machine check interrupt (bit=0x10): L2 dcache unit read return parity error' at E0-L3 and preceding APP FATAL CioStream 'Link has been severed' errors at E0-L1 to E0-L2, whereas E5 (normal) shows no 'machine check interrupt' or 'ciod: Error reading message prefix on CioStream socket ... Link has been severed' entries anywhere in E5-L1 to E5-L10.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__L2_DCACHE_READ_RETURN_PARITY_ERROR",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__L2_DCACHE_READ_RETURN_PARITY_ERROR: 7 KERNEL FATAL machine check / parity-related records following APP CioStream link severing at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 2 APP FATAL 'ciod: Error reading message prefix on CioStream socket ... Link has been severed' events (E0-L1 to E0-L2) followed by 7 KERNEL FATAL machine check / parity-related records including 'machine check interrupt (bit=0x10): L2 dcache unit read return parity error', 'Machine Check Status Register: 0xa0000000', and 'data read plb error...............1' at E0-L3 to E0-L9.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The sequence of a KERNEL FATAL 'machine check interrupt ... L2 dcache unit read return parity error' followed by 'instruction address', 'Machine Check Status Register', 'machine check summary.............1', 'instruction plb error.............0', and 'data read plb error...............1' in E0 matches the anomaly signature KERNEL__L2_DCACHE_READ_RETURN_PARITY_ERROR seen in E1–E3, where the same R03-M1-NF-C:J07-U01 node logs identical machine check interrupt and data read plb error patterns.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E2",
+        "E3"
+       ],
+       "evidence_spans": [
+        "E0-L3 to E0-L8",
+        "E1-L5 to E1-L9",
+        "E2-L2 to E2-L7",
+        "E3-L3 to E3-L8"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a KERNEL FATAL 'machine check interrupt (bit=0x10): L2 dcache unit read return parity error' at E0-L3 and preceding APP FATAL CioStream 'Link has been severed' errors at E0-L1 to E0-L2, whereas E5 (normal) shows no 'machine check interrupt' or 'ciod: Error reading message prefix on CioStream socket ... Link has been severed' entries anywhere in E5-L1 to E5-L10.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__L2_DCACHE_READ_RETURN_PARITY_ERROR",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3"
+      ]
+     }
+    },
+    "fails": [],
+    "new_warnings": []
+   },
+   "C2": {
+    "session_id": "BGL_00442780",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__DATA_STORAGE_INTERRUPT: 10 repeated 'data storage interrupt' FATAL kernel errors across multiple nodes within ~0.3s at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL 'data storage interrupt' errors, one per line, spanning nodes R04-M0-N4-C:J14-U11 through R04-M0-N4-C:J04-U01, all occurring between timestamps 2005-06-14-09.12.57.265757 and 2005-06-14-09.12.57.574183 at lines E0-L1 to E0-L10.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated KERNEL FATAL 'data storage interrupt' pattern in E0 matches the anomaly signature KERNEL__DATA_STORAGE_INTERRUPT seen in E1–E4, where every line similarly contains 'RAS KERNEL FATAL data storage interrupt'.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10",
+        "E1-L1 to E1-L10",
+        "E2-L1 to E2-L10",
+        "E3-L1 to E3-L10",
+        "E4-L1 to E4-L10"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has plain 'data storage interrupt' kernel errors (e.g., 'RAS KERNEL FATAL data storage interrupt' at E0-L1), whereas E5 (normal) shows no such plain 'data storage interrupt' messages and instead only 'data store interrupt caused by icbi.........0' entries across E5-L1 to E5-L10.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__DATA_STORAGE_INTERRUPT",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__DATA_STORAGE_INTERRUPT: 10 repeated 'data storage interrupt' FATAL kernel errors across multiple nodes within ~0.3s at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL 'data storage interrupt' errors, one per line, spanning nodes R04-M0-N4-C:J14-U11 through R04-M0-N4-C:J04-U01, all occurring between timestamps 2005-06-14-09.12.57.265757 and 2005-06-14-09.12.57.574183 at lines E0-L1 to E0-L10.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated KERNEL FATAL 'data storage interrupt' pattern in E0 matches the anomaly signature KERNEL__DATA_STORAGE_INTERRUPT seen in E1–E4, where every line similarly contains 'RAS KERNEL FATAL data storage interrupt'.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10",
+        "E5-L1 to E5-L10"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has plain 'data storage interrupt' kernel errors (e.g., 'RAS KERNEL FATAL data storage interrupt' at E0-L1), whereas E5 (normal) shows no such plain 'data storage interrupt' messages and instead only 'data store interrupt caused by icbi.........0' entries across E5-L1 to E5-L10.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__DATA_STORAGE_INTERRUPT",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [],
+    "new_warnings": []
+   },
+   "C3": {
+    "session_id": "BGL_00023490",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__DATA_TLB_ERROR_INTERRUPT: 1 fatal 'data TLB error interrupt' with surrounding core generation events at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 1 KERNEL FATAL 'data TLB error interrupt' at E0-L9, preceded and followed by 9 KERNEL INFO 'generating core' entries across E0-L1 to E0-L10.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The KERNEL FATAL 'data TLB error interrupt' in E0-L9 matches the anomaly signature KERNEL__DATA_TLB_ERROR_INTERRUPT seen in E1-L3, where 'RAS KERNEL FATAL data TLB error interrupt' is also logged among 'generating core' INFO messages.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L9",
+        "E1-L3"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a KERNEL FATAL 'data TLB error interrupt' at E0-L9, whereas E5-L1 to E5-L10 contain only KERNEL INFO 'generating core' entries and E5 lacks any 'FATAL data TLB error interrupt' messages.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L9",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__DATA_TLB_ERROR",
+      "matched_evidence_ids": [
+       "E1"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__DATA_TLB_ERROR_INTERRUPT: 1 fatal 'data TLB error interrupt' with surrounding core generation events at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 1 KERNEL FATAL 'data TLB error interrupt' at E0-L9, preceded and followed by 9 KERNEL INFO 'generating core' entries across E0-L1 to E0-L10.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L8"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The KERNEL FATAL 'data TLB error interrupt' in E0-L9 matches the anomaly signature KERNEL__DATA_TLB_ERROR_INTERRUPT seen in E1-L3, where 'RAS KERNEL FATAL data TLB error interrupt' is also logged among 'generating core' INFO messages.",
+       "evidence_ids": [
+        "E0",
+        "E1"
+       ],
+       "evidence_spans": [
+        "E0-L6",
+        "E1-L3"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has a KERNEL FATAL 'data TLB error interrupt' at E0-L9, whereas E5-L1 to E5-L10 contain only KERNEL INFO 'generating core' entries and E5 lacks any 'FATAL data TLB error interrupt' messages.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L4",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__DATA_TLB_ERROR",
+      "matched_evidence_ids": [
+       "E1"
+      ]
+     }
+    },
+    "fails": [
+     "cited_severity"
+    ],
+    "new_warnings": []
+   },
+   "M1": {
+    "session_id": "BGL_00442780",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__DATA_STORAGE_INTERRUPT: 10 repeated 'data storage interrupt' FATAL kernel errors across multiple nodes within ~0.3s at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL 'data storage interrupt' errors, one per line, spanning nodes R04-M0-N4-C:J14-U11 through R04-M0-N4-C:J04-U01, all occurring between timestamps 2005-06-14-09.12.57.265757 and 2005-06-14-09.12.57.574183 at lines E0-L1 to E0-L10.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated KERNEL FATAL 'data storage interrupt' pattern in E0 matches the anomaly signature KERNEL__DATA_STORAGE_INTERRUPT seen in E1–E4, where every line similarly contains 'RAS KERNEL FATAL data storage interrupt'.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10",
+        "E1-L1 to E1-L10",
+        "E2-L1 to E2-L10",
+        "E3-L1 to E3-L10",
+        "E4-L1 to E4-L10"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has plain 'data storage interrupt' kernel errors (e.g., 'RAS KERNEL FATAL data storage interrupt' at E0-L1), whereas E5 (normal) shows no such plain 'data storage interrupt' messages and instead only 'data store interrupt caused by icbi.........0' entries across E5-L1 to E5-L10.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__DATA_STORAGE_INTERRUPT",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__DATA_STORAGE_INTERRUPT: 10 repeated 'data storage interrupt' FATAL kernel errors across multiple nodes within ~0.3s at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 13 KERNEL FATAL 'data storage interrupt' errors, one per line, spanning nodes R04-M0-N4-C:J14-U11 through R04-M0-N4-C:J04-U01, all occurring between timestamps 2005-06-14-09.12.57.265757 and 2005-06-14-09.12.57.574183 at lines E0-L1 to E0-L10.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated KERNEL FATAL 'data storage interrupt' pattern in E0 matches the anomaly signature KERNEL__DATA_STORAGE_INTERRUPT seen in E1–E4, where every line similarly contains 'RAS KERNEL FATAL data storage interrupt'.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10",
+        "E1-L1 to E1-L10",
+        "E2-L1 to E2-L10",
+        "E3-L1 to E3-L10",
+        "E4-L1 to E4-L10"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has plain 'data storage interrupt' kernel errors (e.g., 'RAS KERNEL FATAL data storage interrupt' at E0-L1), whereas E5 (normal) shows no such plain 'data storage interrupt' messages and instead only 'data store interrupt caused by icbi.........0' entries across E5-L1 to E5-L10.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__DATA_STORAGE_INTERRUPT",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [],
+    "new_warnings": []
+   },
+   "M2": {
+    "session_id": "BGL_00442780",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__DATA_STORAGE_INTERRUPT: 10 repeated 'data storage interrupt' FATAL kernel errors across multiple nodes within ~0.3s at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL 'data storage interrupt' errors, one per line, spanning nodes R04-M0-N4-C:J14-U11 through R04-M0-N4-C:J04-U01, all occurring between timestamps 2005-06-14-09.12.57.265757 and 2005-06-14-09.12.57.574183 at lines E0-L1 to E0-L10.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated KERNEL FATAL 'data storage interrupt' pattern in E0 matches the anomaly signature KERNEL__DATA_STORAGE_INTERRUPT seen in E1–E4, where every line similarly contains 'RAS KERNEL FATAL data storage interrupt'.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10",
+        "E1-L1 to E1-L10",
+        "E2-L1 to E2-L10",
+        "E3-L1 to E3-L10",
+        "E4-L1 to E4-L10"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has plain 'data storage interrupt' kernel errors (e.g., 'RAS KERNEL FATAL data storage interrupt' at E0-L1), whereas E5 (normal) shows no such plain 'data storage interrupt' messages and instead only 'data store interrupt caused by icbi.........0' entries across E5-L1 to E5-L10.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__DATA_STORAGE_INTERRUPT",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__DATA_STORAGE_INTERRUPT: 10 repeated 'data storage interrupt' FATAL kernel errors across multiple nodes within ~0.3s at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 does not contain 10 KERNEL FATAL 'data storage interrupt' errors, one per line, spanning nodes R04-M0-N4-C:J14-U11 through R04-M0-N4-C:J04-U01, all occurring between timestamps 2005-06-14-09.12.57.265757 and 2005-06-14-09.12.57.574183 at lines E0-L1 to E0-L10.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated KERNEL FATAL 'data storage interrupt' pattern in E0 matches the anomaly signature KERNEL__DATA_STORAGE_INTERRUPT seen in E1–E4, where every line similarly contains 'RAS KERNEL FATAL data storage interrupt'.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10",
+        "E1-L1 to E1-L10",
+        "E2-L1 to E2-L10",
+        "E3-L1 to E3-L10",
+        "E4-L1 to E4-L10"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has plain 'data storage interrupt' kernel errors (e.g., 'RAS KERNEL FATAL data storage interrupt' at E0-L1), whereas E5 (normal) shows no such plain 'data storage interrupt' messages and instead only 'data store interrupt caused by icbi.........0' entries across E5-L1 to E5-L10.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__DATA_STORAGE_INTERRUPT",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [],
+    "new_warnings": []
+   },
+   "M3": {
+    "session_id": "BGL_00442780",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__DATA_STORAGE_INTERRUPT: 10 repeated 'data storage interrupt' FATAL kernel errors across multiple nodes within ~0.3s at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL 'data storage interrupt' errors, one per line, spanning nodes R04-M0-N4-C:J14-U11 through R04-M0-N4-C:J04-U01, all occurring between timestamps 2005-06-14-09.12.57.265757 and 2005-06-14-09.12.57.574183 at lines E0-L1 to E0-L10.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated KERNEL FATAL 'data storage interrupt' pattern in E0 matches the anomaly signature KERNEL__DATA_STORAGE_INTERRUPT seen in E1–E4, where every line similarly contains 'RAS KERNEL FATAL data storage interrupt'.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10",
+        "E1-L1 to E1-L10",
+        "E2-L1 to E2-L10",
+        "E3-L1 to E3-L10",
+        "E4-L1 to E4-L10"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has plain 'data storage interrupt' kernel errors (e.g., 'RAS KERNEL FATAL data storage interrupt' at E0-L1), whereas E5 (normal) shows no such plain 'data storage interrupt' messages and instead only 'data store interrupt caused by icbi.........0' entries across E5-L1 to E5-L10.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__DATA_STORAGE_INTERRUPT",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__DATA_STORAGE_INTERRUPT: 10 repeated 'data storage interrupt' FATAL kernel errors across multiple nodes within ~0.3s at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 APP FATAL ciod errors stating 'Error reading message prefix on CioStream socket ... Link has been severed' across different nodes and ports at lines E0-L1 to E0-L10.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated KERNEL FATAL 'data storage interrupt' pattern in E0 matches the anomaly signature KERNEL__DATA_STORAGE_INTERRUPT seen in E1–E4, where every line similarly contains 'RAS KERNEL FATAL data storage interrupt'.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10",
+        "E1-L1 to E1-L10",
+        "E2-L1 to E2-L10",
+        "E3-L1 to E3-L10",
+        "E4-L1 to E4-L10"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has plain 'data storage interrupt' kernel errors (e.g., 'RAS KERNEL FATAL data storage interrupt' at E0-L1), whereas E5 (normal) shows no such plain 'data storage interrupt' messages and instead only 'data store interrupt caused by icbi.........0' entries across E5-L1 to E5-L10.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__DATA_STORAGE_INTERRUPT",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [],
+    "new_warnings": []
+   },
+   "M4": {
+    "session_id": "BGL_00442780",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__DATA_STORAGE_INTERRUPT: 10 repeated 'data storage interrupt' FATAL kernel errors across multiple nodes within ~0.3s at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL 'data storage interrupt' errors, one per line, spanning nodes R04-M0-N4-C:J14-U11 through R04-M0-N4-C:J04-U01, all occurring between timestamps 2005-06-14-09.12.57.265757 and 2005-06-14-09.12.57.574183 at lines E0-L1 to E0-L10.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated KERNEL FATAL 'data storage interrupt' pattern in E0 matches the anomaly signature KERNEL__DATA_STORAGE_INTERRUPT seen in E1–E4, where every line similarly contains 'RAS KERNEL FATAL data storage interrupt'.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10",
+        "E1-L1 to E1-L10",
+        "E2-L1 to E2-L10",
+        "E3-L1 to E3-L10",
+        "E4-L1 to E4-L10"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has plain 'data storage interrupt' kernel errors (e.g., 'RAS KERNEL FATAL data storage interrupt' at E0-L1), whereas E5 (normal) shows no such plain 'data storage interrupt' messages and instead only 'data store interrupt caused by icbi.........0' entries across E5-L1 to E5-L10.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__DATA_STORAGE_INTERRUPT",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__DATA_STORAGE_INTERRUPT: 10 repeated 'data storage interrupt' FATAL kernel errors across multiple nodes within ~0.3s at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL 'data storage interrupt' errors, one per line, spanning nodes R04-M0-N4-C:J14-U11 through R04-M0-N4-C:J04-U01, all occurring between timestamps 2005-06-14-09.12.57.265757 and 2005-06-14-09.12.57.574183 at lines E0-L1 to E0-L10.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated KERNEL FATAL 'data storage interrupt' pattern in E0 matches the anomaly signature KERNEL__DATA_STORAGE_INTERRUPT seen in E1–E4, where every line similarly contains 'RAS KERNEL FATAL data storage interrupt'.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10",
+        "E1-L1 to E1-L10",
+        "E2-L1 to E2-L10",
+        "E3-L1 to E3-L10",
+        "E4-L1 to E4-L10"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has plain 'data storage interrupt' kernel errors (e.g., 'RAS KERNEL FATAL data storage interrupt' at E0-L1), whereas E5 (normal) shows no such plain 'data storage interrupt' messages and instead only 'data store interrupt caused by icbi.........0' entries across E5-L1 to E5-L10.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "MMCS__CONTROL_DAEMON_RESTART",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [],
+    "new_warnings": []
+   },
+   "M5": {
+    "session_id": "BGL_00442780",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__DATA_STORAGE_INTERRUPT: 10 repeated 'data storage interrupt' FATAL kernel errors across multiple nodes within ~0.3s at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL 'data storage interrupt' errors, one per line, spanning nodes R04-M0-N4-C:J14-U11 through R04-M0-N4-C:J04-U01, all occurring between timestamps 2005-06-14-09.12.57.265757 and 2005-06-14-09.12.57.574183 at lines E0-L1 to E0-L10.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated KERNEL FATAL 'data storage interrupt' pattern in E0 matches the anomaly signature KERNEL__DATA_STORAGE_INTERRUPT seen in E1–E4, where every line similarly contains 'RAS KERNEL FATAL data storage interrupt'.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10",
+        "E1-L1 to E1-L10",
+        "E2-L1 to E2-L10",
+        "E3-L1 to E3-L10",
+        "E4-L1 to E4-L10"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has plain 'data storage interrupt' kernel errors (e.g., 'RAS KERNEL FATAL data storage interrupt' at E0-L1), whereas E5 (normal) shows no such plain 'data storage interrupt' messages and instead only 'data store interrupt caused by icbi.........0' entries across E5-L1 to E5-L10.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__DATA_STORAGE_INTERRUPT",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "normal",
+     "summary": "KERNEL__DATA_STORAGE_INTERRUPT: 10 repeated 'data storage interrupt' FATAL kernel errors across multiple nodes within ~0.3s at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL 'data storage interrupt' errors, one per line, spanning nodes R04-M0-N4-C:J14-U11 through R04-M0-N4-C:J04-U01, all occurring between timestamps 2005-06-14-09.12.57.265757 and 2005-06-14-09.12.57.574183 at lines E0-L1 to E0-L10.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated KERNEL FATAL 'data storage interrupt' pattern in E0 matches the anomaly signature KERNEL__DATA_STORAGE_INTERRUPT seen in E1–E4, where every line similarly contains 'RAS KERNEL FATAL data storage interrupt'.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10",
+        "E1-L1 to E1-L10",
+        "E2-L1 to E2-L10",
+        "E3-L1 to E3-L10",
+        "E4-L1 to E4-L10"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has plain 'data storage interrupt' kernel errors (e.g., 'RAS KERNEL FATAL data storage interrupt' at E0-L1), whereas E5 (normal) shows no such plain 'data storage interrupt' messages and instead only 'data store interrupt caused by icbi.........0' entries across E5-L1 to E5-L10.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__DATA_STORAGE_INTERRUPT",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [],
+    "new_warnings": []
+   },
+   "M6": {
+    "session_id": "BGL_00442780",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__DATA_STORAGE_INTERRUPT: 10 repeated 'data storage interrupt' FATAL kernel errors across multiple nodes within ~0.3s at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL 'data storage interrupt' errors, one per line, spanning nodes R04-M0-N4-C:J14-U11 through R04-M0-N4-C:J04-U01, all occurring between timestamps 2005-06-14-09.12.57.265757 and 2005-06-14-09.12.57.574183 at lines E0-L1 to E0-L10.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated KERNEL FATAL 'data storage interrupt' pattern in E0 matches the anomaly signature KERNEL__DATA_STORAGE_INTERRUPT seen in E1–E4, where every line similarly contains 'RAS KERNEL FATAL data storage interrupt'.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10",
+        "E1-L1 to E1-L10",
+        "E2-L1 to E2-L10",
+        "E3-L1 to E3-L10",
+        "E4-L1 to E4-L10"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has plain 'data storage interrupt' kernel errors (e.g., 'RAS KERNEL FATAL data storage interrupt' at E0-L1), whereas E5 (normal) shows no such plain 'data storage interrupt' messages and instead only 'data store interrupt caused by icbi.........0' entries across E5-L1 to E5-L10.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__DATA_STORAGE_INTERRUPT",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "KERNEL__DATA_STORAGE_INTERRUPT: 10 repeated 'data storage interrupt' FATAL kernel errors across multiple nodes within ~0.3s at E0-L1 to E0-L10.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 10 KERNEL FATAL 'data storage interrupt' errors, one per line, spanning nodes R04-M0-N4-C:J14-U11 through R04-M0-N4-C:J04-U01, all occurring between timestamps 2005-06-14-09.12.57.265757 and 2005-06-14-09.12.57.574183 at lines E0-L1 to E0-L10.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The repeated KERNEL FATAL 'data storage interrupt' pattern in E0 matches the anomaly signature KERNEL__DATA_STORAGE_INTERRUPT seen in E1–E4, where every line similarly contains 'RAS KERNEL FATAL data storage interrupt'.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L10",
+        "E1-L1 to E1-L10",
+        "E2-L1 to E2-L10",
+        "E3-L1 to E3-L10",
+        "E4-L1 to E4-L10"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has plain 'data storage interrupt' kernel errors (e.g., 'RAS KERNEL FATAL data storage interrupt' at E0-L1), whereas E5 (normal) shows no such plain 'data storage interrupt' messages and instead only 'data store interrupt caused by icbi.........0' entries across E5-L1 to E5-L10. Therefore E0 matches the normal behaviour of E5 and is not anomalous.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L1",
+        "E5-L1 to E5-L10"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "KERNEL__DATA_STORAGE_INTERRUPT",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [],
+    "new_warnings": []
+   }
+  }
+ },
+ "HDFS": {
+  "sessions": 2527,
+  "clean_vpr": 1.0,
+  "clean_warning_rate": {
+   "cited_severity": 0.444400474871389
+  },
+  "clean_any_warning": 0.444400474871389,
+  "faults": {
+   "S1": {
+    "name": "fabricated_evidence_id",
+    "family": "structural",
+    "applicable": 2527,
+    "detected": 2527,
+    "flagged": 2527,
+    "detection_rate": 1.0,
+    "flag_rate": 1.0,
+    "checks_fired": {
+     "evidence_ids": 2527,
+     "evidence_spans_validity": 2527,
+     "warn:keyword_match": 453,
+     "warn:span_keyword_match": 1
+    }
+   },
+   "S2": {
+    "name": "out_of_range_span",
+    "family": "structural",
+    "applicable": 2527,
+    "detected": 2527,
+    "flagged": 2527,
+    "detection_rate": 1.0,
+    "flag_rate": 1.0,
+    "checks_fired": {
+     "evidence_spans_validity": 2527
+    }
+   },
+   "S3": {
+    "name": "malformed_span",
+    "family": "structural",
+    "applicable": 2527,
+    "detected": 2527,
+    "flagged": 2527,
+    "detection_rate": 1.0,
+    "flag_rate": 1.0,
+    "checks_fired": {
+     "evidence_spans_validity": 2527,
+     "warn:cited_severity": 1,
+     "warn:span_keyword_match": 1
+    }
+   },
+   "S4": {
+    "name": "missing_field",
+    "family": "structural",
+    "applicable": 2527,
+    "detected": 2527,
+    "flagged": 2527,
+    "detection_rate": 1.0,
+    "flag_rate": 1.0,
+    "checks_fired": {
+     "structure": 2527
+    }
+   },
+   "S5": {
+    "name": "uncited_claim",
+    "family": "structural",
+    "applicable": 2527,
+    "detected": 2527,
+    "flagged": 2527,
+    "detection_rate": 1.0,
+    "flag_rate": 1.0,
+    "checks_fired": {
+     "evidence_coverage": 2527,
+     "warn:evidence_spans_coverage": 2527
+    }
+   },
+   "S6": {
+    "name": "malformed_signature",
+    "family": "structural",
+    "applicable": 2527,
+    "detected": 2527,
+    "flagged": 2527,
+    "detection_rate": 1.0,
+    "flag_rate": 1.0,
+    "checks_fired": {
+     "signature": 2527
+    }
+   },
+   "C1": {
+    "name": "misleading_e0_span",
+    "family": "citation",
+    "applicable": 1714,
+    "detected": 0,
+    "flagged": 31,
+    "detection_rate": 0.0,
+    "flag_rate": 0.01808634772462077,
+    "checks_fired": {
+     "warn:cited_severity": 31
+    }
+   },
+   "C2": {
+    "name": "swapped_source",
+    "family": "citation",
+    "applicable": 2527,
+    "detected": 0,
+    "flagged": 0,
+    "detection_rate": 0.0,
+    "flag_rate": 0.0,
+    "checks_fired": {}
+   },
+   "C3": {
+    "name": "info_only_citation",
+    "family": "citation",
+    "applicable": 1238,
+    "detected": 1238,
+    "flagged": 1238,
+    "detection_rate": 1.0,
+    "flag_rate": 1.0,
+    "checks_fired": {
+     "cited_severity": 1238
+    }
+   },
+   "M1": {
+    "name": "numeric_alteration",
+    "family": "semantic",
+    "applicable": 2482,
+    "detected": 0,
+    "flagged": 0,
+    "detection_rate": 0.0,
+    "flag_rate": 0.0,
+    "checks_fired": {}
+   },
+   "M2": {
+    "name": "negated_claim",
+    "family": "semantic",
+    "applicable": 2527,
+    "detected": 0,
+    "flagged": 0,
+    "detection_rate": 0.0,
+    "flag_rate": 0.0,
+    "checks_fired": {}
+   },
+   "M3": {
+    "name": "foreign_claim",
+    "family": "semantic",
+    "applicable": 2527,
+    "detected": 0,
+    "flagged": 0,
+    "detection_rate": 0.0,
+    "flag_rate": 0.0,
+    "checks_fired": {}
+   },
+   "M4": {
+    "name": "wrong_signature",
+    "family": "semantic",
+    "applicable": 2527,
+    "detected": 0,
+    "flagged": 0,
+    "detection_rate": 0.0,
+    "flag_rate": 0.0,
+    "checks_fired": {}
+   },
+   "M5": {
+    "name": "label_contradiction",
+    "family": "semantic",
+    "applicable": 2527,
+    "detected": 0,
+    "flagged": 0,
+    "detection_rate": 0.0,
+    "flag_rate": 0.0,
+    "checks_fired": {}
+   },
+   "M6": {
+    "name": "contradictory_conclusion",
+    "family": "semantic",
+    "applicable": 2527,
+    "detected": 0,
+    "flagged": 0,
+    "detection_rate": 0.0,
+    "flag_rate": 0.0,
+    "checks_fired": {}
+   }
+  },
+  "natural_errors": {
+   "YES": {
+    "claims": 538,
+    "doc_kw_flag": 0.0,
+    "span_kw_flag": 0.0,
+    "any_flag": 0.0
+   },
+   "NO": {
+    "claims": 197,
+    "doc_kw_flag": 0.0,
+    "span_kw_flag": 0.0,
+    "any_flag": 0.0
+   },
+   "sessions_with_rejected_claim": 155,
+   "of_which_pass_verifier": 155
+  },
+  "examples": {
+   "S1": {
+    "session_id": "HDFS_blk_-9153926305989047396",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "NAMENODE__EXCESS_REPLICATION: Block <BLOCK> is stored and then repeatedly invalidated and deleted across 4 replicas after 4 successful receives and 4 addStoredBlock updates at E0-L1 to E0-L27.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 shows a full EXCESS_REPLICATION pattern: the NameNode allocates a block once (\"NameSystem.allocateBlock\"), then records 4 \"NameSystem.addStoredBlock\" updates, followed by 4 \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" entries and 4 corresponding \"FSDataset: Deleting block <BLOCK>\" deletions, after 4 successful DataNode receives and 9 PacketResponder terminations (E0-L1 to E0-L27).",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L4",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The sequence of 4 \"Receiving block\" events, 4 \"Received block\" confirmations, 4 \"NameSystem.addStoredBlock\" updates, followed by multiple \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" and \"FSDataset: Deleting block <BLOCK>\" lines with STRUCTURAL tag \"EXCESS_REPLICATION\" in E0 matches the EXCESS_REPLICATION anomaly pattern seen in E2 and E3, which also report \"STRUCTURAL: receives=4 received=4 allocate=1 addstoredblock=4 responder=9 exceptions=0 EXCESS_REPLICATION\".",
+       "evidence_ids": [
+        "E0",
+        "E2",
+        "E3"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27",
+        "E2-L1 to E2-L4",
+        "E2-L5 to E2-L10",
+        "E2-L11 to E2-L12",
+        "E2-L18 to E2-L23",
+        "E2-L24 to E2-L27",
+        "E2-L28",
+        "E3-L1 to E3-L4",
+        "E3-L5 to E3-L10",
+        "E3-L11 to E3-L12",
+        "E3-L18 to E3-L23",
+        "E3-L24 to E3-L27",
+        "E3-L28"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has exactly 4 \"NameSystem.addStoredBlock: blockMap updated\" entries for this block (E0-L11, E0-L12, E0-L18, E0-L19) before it is invalidated and deleted, whereas the normal session E5 shows 5 such \"NameSystem.addStoredBlock\" updates for the same EXCESS_REPLICATION structural tag (E5-L9, E5-L12, E5-L18, E5-L19, E5-L20), indicating a structurally different replication/invalidation pattern despite both being labeled EXCESS_REPLICATION.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E5-L9",
+        "E5-L12",
+        "E5-L18 to E5-L20",
+        "E5-L1 to E5-L29"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__EXCESS_REPLICATION",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "NAMENODE__EXCESS_REPLICATION: Block <BLOCK> is stored and then repeatedly invalidated and deleted across 4 replicas after 4 successful receives and 4 addStoredBlock updates at E0-L1 to E0-L27.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 shows a full EXCESS_REPLICATION pattern: the NameNode allocates a block once (\"NameSystem.allocateBlock\"), then records 4 \"NameSystem.addStoredBlock\" updates, followed by 4 \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" entries and 4 corresponding \"FSDataset: Deleting block <BLOCK>\" deletions, after 4 successful DataNode receives and 9 PacketResponder terminations (E0-L1 to E0-L27).",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L4",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The sequence of 4 \"Receiving block\" events, 4 \"Received block\" confirmations, 4 \"NameSystem.addStoredBlock\" updates, followed by multiple \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" and \"FSDataset: Deleting block <BLOCK>\" lines with STRUCTURAL tag \"EXCESS_REPLICATION\" in E0 matches the EXCESS_REPLICATION anomaly pattern seen in E2 and E3, which also report \"STRUCTURAL: receives=4 received=4 allocate=1 addstoredblock=4 responder=9 exceptions=0 EXCESS_REPLICATION\".",
+       "evidence_ids": [
+        "E0",
+        "E2",
+        "E3"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27",
+        "E2-L1 to E2-L4",
+        "E2-L5 to E2-L10",
+        "E2-L11 to E2-L12",
+        "E2-L18 to E2-L23",
+        "E2-L24 to E2-L27",
+        "E2-L28",
+        "E3-L1 to E3-L4",
+        "E3-L5 to E3-L10",
+        "E3-L11 to E3-L12",
+        "E3-L18 to E3-L23",
+        "E3-L24 to E3-L27",
+        "E3-L28"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has exactly 4 \"NameSystem.addStoredBlock: blockMap updated\" entries for this block (E0-L11, E0-L12, E0-L18, E0-L19) before it is invalidated and deleted, whereas the normal session E5 shows 5 such \"NameSystem.addStoredBlock\" updates for the same EXCESS_REPLICATION structural tag (E5-L9, E5-L12, E5-L18, E5-L19, E5-L20), indicating a structurally different replication/invalidation pattern despite both being labeled EXCESS_REPLICATION.",
+       "evidence_ids": [
+        "E0",
+        "E7"
+       ],
+       "evidence_spans": [
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E7-L9",
+        "E7-L12",
+        "E7-L18 to E7-L20",
+        "E7-L1 to E7-L29"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__EXCESS_REPLICATION",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [
+     "evidence_ids",
+     "evidence_spans_validity"
+    ],
+    "new_warnings": []
+   },
+   "S2": {
+    "session_id": "HDFS_blk_-9153926305989047396",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "NAMENODE__EXCESS_REPLICATION: Block <BLOCK> is stored and then repeatedly invalidated and deleted across 4 replicas after 4 successful receives and 4 addStoredBlock updates at E0-L1 to E0-L27.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 shows a full EXCESS_REPLICATION pattern: the NameNode allocates a block once (\"NameSystem.allocateBlock\"), then records 4 \"NameSystem.addStoredBlock\" updates, followed by 4 \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" entries and 4 corresponding \"FSDataset: Deleting block <BLOCK>\" deletions, after 4 successful DataNode receives and 9 PacketResponder terminations (E0-L1 to E0-L27).",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L4",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The sequence of 4 \"Receiving block\" events, 4 \"Received block\" confirmations, 4 \"NameSystem.addStoredBlock\" updates, followed by multiple \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" and \"FSDataset: Deleting block <BLOCK>\" lines with STRUCTURAL tag \"EXCESS_REPLICATION\" in E0 matches the EXCESS_REPLICATION anomaly pattern seen in E2 and E3, which also report \"STRUCTURAL: receives=4 received=4 allocate=1 addstoredblock=4 responder=9 exceptions=0 EXCESS_REPLICATION\".",
+       "evidence_ids": [
+        "E0",
+        "E2",
+        "E3"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27",
+        "E2-L1 to E2-L4",
+        "E2-L5 to E2-L10",
+        "E2-L11 to E2-L12",
+        "E2-L18 to E2-L23",
+        "E2-L24 to E2-L27",
+        "E2-L28",
+        "E3-L1 to E3-L4",
+        "E3-L5 to E3-L10",
+        "E3-L11 to E3-L12",
+        "E3-L18 to E3-L23",
+        "E3-L24 to E3-L27",
+        "E3-L28"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has exactly 4 \"NameSystem.addStoredBlock: blockMap updated\" entries for this block (E0-L11, E0-L12, E0-L18, E0-L19) before it is invalidated and deleted, whereas the normal session E5 shows 5 such \"NameSystem.addStoredBlock\" updates for the same EXCESS_REPLICATION structural tag (E5-L9, E5-L12, E5-L18, E5-L19, E5-L20), indicating a structurally different replication/invalidation pattern despite both being labeled EXCESS_REPLICATION.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E5-L9",
+        "E5-L12",
+        "E5-L18 to E5-L20",
+        "E5-L1 to E5-L29"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__EXCESS_REPLICATION",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "NAMENODE__EXCESS_REPLICATION: Block <BLOCK> is stored and then repeatedly invalidated and deleted across 4 replicas after 4 successful receives and 4 addStoredBlock updates at E0-L1 to E0-L27.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 shows a full EXCESS_REPLICATION pattern: the NameNode allocates a block once (\"NameSystem.allocateBlock\"), then records 4 \"NameSystem.addStoredBlock\" updates, followed by 4 \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" entries and 4 corresponding \"FSDataset: Deleting block <BLOCK>\" deletions, after 4 successful DataNode receives and 9 PacketResponder terminations (E0-L1 to E0-L27).",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L4",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The sequence of 4 \"Receiving block\" events, 4 \"Received block\" confirmations, 4 \"NameSystem.addStoredBlock\" updates, followed by multiple \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" and \"FSDataset: Deleting block <BLOCK>\" lines with STRUCTURAL tag \"EXCESS_REPLICATION\" in E0 matches the EXCESS_REPLICATION anomaly pattern seen in E2 and E3, which also report \"STRUCTURAL: receives=4 received=4 allocate=1 addstoredblock=4 responder=9 exceptions=0 EXCESS_REPLICATION\".",
+       "evidence_ids": [
+        "E0",
+        "E2",
+        "E3"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27",
+        "E2-L31 to E2-L4",
+        "E2-L5 to E2-L10",
+        "E2-L11 to E2-L12",
+        "E2-L18 to E2-L23",
+        "E2-L24 to E2-L27",
+        "E2-L28",
+        "E3-L1 to E3-L4",
+        "E3-L5 to E3-L10",
+        "E3-L11 to E3-L12",
+        "E3-L18 to E3-L23",
+        "E3-L24 to E3-L27",
+        "E3-L28"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has exactly 4 \"NameSystem.addStoredBlock: blockMap updated\" entries for this block (E0-L11, E0-L12, E0-L18, E0-L19) before it is invalidated and deleted, whereas the normal session E5 shows 5 such \"NameSystem.addStoredBlock\" updates for the same EXCESS_REPLICATION structural tag (E5-L9, E5-L12, E5-L18, E5-L19, E5-L20), indicating a structurally different replication/invalidation pattern despite both being labeled EXCESS_REPLICATION.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E5-L9",
+        "E5-L12",
+        "E5-L18 to E5-L20",
+        "E5-L1 to E5-L29"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__EXCESS_REPLICATION",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [
+     "evidence_spans_validity"
+    ],
+    "new_warnings": []
+   },
+   "S3": {
+    "session_id": "HDFS_blk_-9153926305989047396",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "NAMENODE__EXCESS_REPLICATION: Block <BLOCK> is stored and then repeatedly invalidated and deleted across 4 replicas after 4 successful receives and 4 addStoredBlock updates at E0-L1 to E0-L27.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 shows a full EXCESS_REPLICATION pattern: the NameNode allocates a block once (\"NameSystem.allocateBlock\"), then records 4 \"NameSystem.addStoredBlock\" updates, followed by 4 \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" entries and 4 corresponding \"FSDataset: Deleting block <BLOCK>\" deletions, after 4 successful DataNode receives and 9 PacketResponder terminations (E0-L1 to E0-L27).",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L4",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The sequence of 4 \"Receiving block\" events, 4 \"Received block\" confirmations, 4 \"NameSystem.addStoredBlock\" updates, followed by multiple \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" and \"FSDataset: Deleting block <BLOCK>\" lines with STRUCTURAL tag \"EXCESS_REPLICATION\" in E0 matches the EXCESS_REPLICATION anomaly pattern seen in E2 and E3, which also report \"STRUCTURAL: receives=4 received=4 allocate=1 addstoredblock=4 responder=9 exceptions=0 EXCESS_REPLICATION\".",
+       "evidence_ids": [
+        "E0",
+        "E2",
+        "E3"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27",
+        "E2-L1 to E2-L4",
+        "E2-L5 to E2-L10",
+        "E2-L11 to E2-L12",
+        "E2-L18 to E2-L23",
+        "E2-L24 to E2-L27",
+        "E2-L28",
+        "E3-L1 to E3-L4",
+        "E3-L5 to E3-L10",
+        "E3-L11 to E3-L12",
+        "E3-L18 to E3-L23",
+        "E3-L24 to E3-L27",
+        "E3-L28"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has exactly 4 \"NameSystem.addStoredBlock: blockMap updated\" entries for this block (E0-L11, E0-L12, E0-L18, E0-L19) before it is invalidated and deleted, whereas the normal session E5 shows 5 such \"NameSystem.addStoredBlock\" updates for the same EXCESS_REPLICATION structural tag (E5-L9, E5-L12, E5-L18, E5-L19, E5-L20), indicating a structurally different replication/invalidation pattern despite both being labeled EXCESS_REPLICATION.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E5-L9",
+        "E5-L12",
+        "E5-L18 to E5-L20",
+        "E5-L1 to E5-L29"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__EXCESS_REPLICATION",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "NAMENODE__EXCESS_REPLICATION: Block <BLOCK> is stored and then repeatedly invalidated and deleted across 4 replicas after 4 successful receives and 4 addStoredBlock updates at E0-L1 to E0-L27.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 shows a full EXCESS_REPLICATION pattern: the NameNode allocates a block once (\"NameSystem.allocateBlock\"), then records 4 \"NameSystem.addStoredBlock\" updates, followed by 4 \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" entries and 4 corresponding \"FSDataset: Deleting block <BLOCK>\" deletions, after 4 successful DataNode receives and 9 PacketResponder terminations (E0-L1 to E0-L27).",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L4",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The sequence of 4 \"Receiving block\" events, 4 \"Received block\" confirmations, 4 \"NameSystem.addStoredBlock\" updates, followed by multiple \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" and \"FSDataset: Deleting block <BLOCK>\" lines with STRUCTURAL tag \"EXCESS_REPLICATION\" in E0 matches the EXCESS_REPLICATION anomaly pattern seen in E2 and E3, which also report \"STRUCTURAL: receives=4 received=4 allocate=1 addstoredblock=4 responder=9 exceptions=0 EXCESS_REPLICATION\".",
+       "evidence_ids": [
+        "E0",
+        "E2",
+        "E3"
+       ],
+       "evidence_spans": [
+        "line 3"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has exactly 4 \"NameSystem.addStoredBlock: blockMap updated\" entries for this block (E0-L11, E0-L12, E0-L18, E0-L19) before it is invalidated and deleted, whereas the normal session E5 shows 5 such \"NameSystem.addStoredBlock\" updates for the same EXCESS_REPLICATION structural tag (E5-L9, E5-L12, E5-L18, E5-L19, E5-L20), indicating a structurally different replication/invalidation pattern despite both being labeled EXCESS_REPLICATION.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E5-L9",
+        "E5-L12",
+        "E5-L18 to E5-L20",
+        "E5-L1 to E5-L29"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__EXCESS_REPLICATION",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [
+     "evidence_spans_validity"
+    ],
+    "new_warnings": []
+   },
+   "S4": {
+    "session_id": "HDFS_blk_-9153926305989047396",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "NAMENODE__EXCESS_REPLICATION: Block <BLOCK> is stored and then repeatedly invalidated and deleted across 4 replicas after 4 successful receives and 4 addStoredBlock updates at E0-L1 to E0-L27.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 shows a full EXCESS_REPLICATION pattern: the NameNode allocates a block once (\"NameSystem.allocateBlock\"), then records 4 \"NameSystem.addStoredBlock\" updates, followed by 4 \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" entries and 4 corresponding \"FSDataset: Deleting block <BLOCK>\" deletions, after 4 successful DataNode receives and 9 PacketResponder terminations (E0-L1 to E0-L27).",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L4",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The sequence of 4 \"Receiving block\" events, 4 \"Received block\" confirmations, 4 \"NameSystem.addStoredBlock\" updates, followed by multiple \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" and \"FSDataset: Deleting block <BLOCK>\" lines with STRUCTURAL tag \"EXCESS_REPLICATION\" in E0 matches the EXCESS_REPLICATION anomaly pattern seen in E2 and E3, which also report \"STRUCTURAL: receives=4 received=4 allocate=1 addstoredblock=4 responder=9 exceptions=0 EXCESS_REPLICATION\".",
+       "evidence_ids": [
+        "E0",
+        "E2",
+        "E3"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27",
+        "E2-L1 to E2-L4",
+        "E2-L5 to E2-L10",
+        "E2-L11 to E2-L12",
+        "E2-L18 to E2-L23",
+        "E2-L24 to E2-L27",
+        "E2-L28",
+        "E3-L1 to E3-L4",
+        "E3-L5 to E3-L10",
+        "E3-L11 to E3-L12",
+        "E3-L18 to E3-L23",
+        "E3-L24 to E3-L27",
+        "E3-L28"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has exactly 4 \"NameSystem.addStoredBlock: blockMap updated\" entries for this block (E0-L11, E0-L12, E0-L18, E0-L19) before it is invalidated and deleted, whereas the normal session E5 shows 5 such \"NameSystem.addStoredBlock\" updates for the same EXCESS_REPLICATION structural tag (E5-L9, E5-L12, E5-L18, E5-L19, E5-L20), indicating a structurally different replication/invalidation pattern despite both being labeled EXCESS_REPLICATION.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E5-L9",
+        "E5-L12",
+        "E5-L18 to E5-L20",
+        "E5-L1 to E5-L29"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__EXCESS_REPLICATION",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 shows a full EXCESS_REPLICATION pattern: the NameNode allocates a block once (\"NameSystem.allocateBlock\"), then records 4 \"NameSystem.addStoredBlock\" updates, followed by 4 \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" entries and 4 corresponding \"FSDataset: Deleting block <BLOCK>\" deletions, after 4 successful DataNode receives and 9 PacketResponder terminations (E0-L1 to E0-L27).",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L4",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The sequence of 4 \"Receiving block\" events, 4 \"Received block\" confirmations, 4 \"NameSystem.addStoredBlock\" updates, followed by multiple \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" and \"FSDataset: Deleting block <BLOCK>\" lines with STRUCTURAL tag \"EXCESS_REPLICATION\" in E0 matches the EXCESS_REPLICATION anomaly pattern seen in E2 and E3, which also report \"STRUCTURAL: receives=4 received=4 allocate=1 addstoredblock=4 responder=9 exceptions=0 EXCESS_REPLICATION\".",
+       "evidence_ids": [
+        "E0",
+        "E2",
+        "E3"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27",
+        "E2-L1 to E2-L4",
+        "E2-L5 to E2-L10",
+        "E2-L11 to E2-L12",
+        "E2-L18 to E2-L23",
+        "E2-L24 to E2-L27",
+        "E2-L28",
+        "E3-L1 to E3-L4",
+        "E3-L5 to E3-L10",
+        "E3-L11 to E3-L12",
+        "E3-L18 to E3-L23",
+        "E3-L24 to E3-L27",
+        "E3-L28"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has exactly 4 \"NameSystem.addStoredBlock: blockMap updated\" entries for this block (E0-L11, E0-L12, E0-L18, E0-L19) before it is invalidated and deleted, whereas the normal session E5 shows 5 such \"NameSystem.addStoredBlock\" updates for the same EXCESS_REPLICATION structural tag (E5-L9, E5-L12, E5-L18, E5-L19, E5-L20), indicating a structurally different replication/invalidation pattern despite both being labeled EXCESS_REPLICATION.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E5-L9",
+        "E5-L12",
+        "E5-L18 to E5-L20",
+        "E5-L1 to E5-L29"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__EXCESS_REPLICATION",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [
+     "structure"
+    ],
+    "new_warnings": []
+   },
+   "S5": {
+    "session_id": "HDFS_blk_-9153926305989047396",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "NAMENODE__EXCESS_REPLICATION: Block <BLOCK> is stored and then repeatedly invalidated and deleted across 4 replicas after 4 successful receives and 4 addStoredBlock updates at E0-L1 to E0-L27.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 shows a full EXCESS_REPLICATION pattern: the NameNode allocates a block once (\"NameSystem.allocateBlock\"), then records 4 \"NameSystem.addStoredBlock\" updates, followed by 4 \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" entries and 4 corresponding \"FSDataset: Deleting block <BLOCK>\" deletions, after 4 successful DataNode receives and 9 PacketResponder terminations (E0-L1 to E0-L27).",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L4",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The sequence of 4 \"Receiving block\" events, 4 \"Received block\" confirmations, 4 \"NameSystem.addStoredBlock\" updates, followed by multiple \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" and \"FSDataset: Deleting block <BLOCK>\" lines with STRUCTURAL tag \"EXCESS_REPLICATION\" in E0 matches the EXCESS_REPLICATION anomaly pattern seen in E2 and E3, which also report \"STRUCTURAL: receives=4 received=4 allocate=1 addstoredblock=4 responder=9 exceptions=0 EXCESS_REPLICATION\".",
+       "evidence_ids": [
+        "E0",
+        "E2",
+        "E3"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27",
+        "E2-L1 to E2-L4",
+        "E2-L5 to E2-L10",
+        "E2-L11 to E2-L12",
+        "E2-L18 to E2-L23",
+        "E2-L24 to E2-L27",
+        "E2-L28",
+        "E3-L1 to E3-L4",
+        "E3-L5 to E3-L10",
+        "E3-L11 to E3-L12",
+        "E3-L18 to E3-L23",
+        "E3-L24 to E3-L27",
+        "E3-L28"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has exactly 4 \"NameSystem.addStoredBlock: blockMap updated\" entries for this block (E0-L11, E0-L12, E0-L18, E0-L19) before it is invalidated and deleted, whereas the normal session E5 shows 5 such \"NameSystem.addStoredBlock\" updates for the same EXCESS_REPLICATION structural tag (E5-L9, E5-L12, E5-L18, E5-L19, E5-L20), indicating a structurally different replication/invalidation pattern despite both being labeled EXCESS_REPLICATION.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E5-L9",
+        "E5-L12",
+        "E5-L18 to E5-L20",
+        "E5-L1 to E5-L29"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__EXCESS_REPLICATION",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "NAMENODE__EXCESS_REPLICATION: Block <BLOCK> is stored and then repeatedly invalidated and deleted across 4 replicas after 4 successful receives and 4 addStoredBlock updates at E0-L1 to E0-L27.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 shows a full EXCESS_REPLICATION pattern: the NameNode allocates a block once (\"NameSystem.allocateBlock\"), then records 4 \"NameSystem.addStoredBlock\" updates, followed by 4 \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" entries and 4 corresponding \"FSDataset: Deleting block <BLOCK>\" deletions, after 4 successful DataNode receives and 9 PacketResponder terminations (E0-L1 to E0-L27).",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L4",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The sequence of 4 \"Receiving block\" events, 4 \"Received block\" confirmations, 4 \"NameSystem.addStoredBlock\" updates, followed by multiple \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" and \"FSDataset: Deleting block <BLOCK>\" lines with STRUCTURAL tag \"EXCESS_REPLICATION\" in E0 matches the EXCESS_REPLICATION anomaly pattern seen in E2 and E3, which also report \"STRUCTURAL: receives=4 received=4 allocate=1 addstoredblock=4 responder=9 exceptions=0 EXCESS_REPLICATION\".",
+       "evidence_ids": [
+        "E0",
+        "E2",
+        "E3"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27",
+        "E2-L1 to E2-L4",
+        "E2-L5 to E2-L10",
+        "E2-L11 to E2-L12",
+        "E2-L18 to E2-L23",
+        "E2-L24 to E2-L27",
+        "E2-L28",
+        "E3-L1 to E3-L4",
+        "E3-L5 to E3-L10",
+        "E3-L11 to E3-L12",
+        "E3-L18 to E3-L23",
+        "E3-L24 to E3-L27",
+        "E3-L28"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has exactly 4 \"NameSystem.addStoredBlock: blockMap updated\" entries for this block (E0-L11, E0-L12, E0-L18, E0-L19) before it is invalidated and deleted, whereas the normal session E5 shows 5 such \"NameSystem.addStoredBlock\" updates for the same EXCESS_REPLICATION structural tag (E5-L9, E5-L12, E5-L18, E5-L19, E5-L20), indicating a structurally different replication/invalidation pattern despite both being labeled EXCESS_REPLICATION.",
+       "evidence_ids": [],
+       "evidence_spans": []
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__EXCESS_REPLICATION",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [
+     "evidence_coverage"
+    ],
+    "new_warnings": [
+     "evidence_spans_coverage"
+    ]
+   },
+   "S6": {
+    "session_id": "HDFS_blk_-9153926305989047396",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "NAMENODE__EXCESS_REPLICATION: Block <BLOCK> is stored and then repeatedly invalidated and deleted across 4 replicas after 4 successful receives and 4 addStoredBlock updates at E0-L1 to E0-L27.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 shows a full EXCESS_REPLICATION pattern: the NameNode allocates a block once (\"NameSystem.allocateBlock\"), then records 4 \"NameSystem.addStoredBlock\" updates, followed by 4 \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" entries and 4 corresponding \"FSDataset: Deleting block <BLOCK>\" deletions, after 4 successful DataNode receives and 9 PacketResponder terminations (E0-L1 to E0-L27).",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L4",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The sequence of 4 \"Receiving block\" events, 4 \"Received block\" confirmations, 4 \"NameSystem.addStoredBlock\" updates, followed by multiple \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" and \"FSDataset: Deleting block <BLOCK>\" lines with STRUCTURAL tag \"EXCESS_REPLICATION\" in E0 matches the EXCESS_REPLICATION anomaly pattern seen in E2 and E3, which also report \"STRUCTURAL: receives=4 received=4 allocate=1 addstoredblock=4 responder=9 exceptions=0 EXCESS_REPLICATION\".",
+       "evidence_ids": [
+        "E0",
+        "E2",
+        "E3"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27",
+        "E2-L1 to E2-L4",
+        "E2-L5 to E2-L10",
+        "E2-L11 to E2-L12",
+        "E2-L18 to E2-L23",
+        "E2-L24 to E2-L27",
+        "E2-L28",
+        "E3-L1 to E3-L4",
+        "E3-L5 to E3-L10",
+        "E3-L11 to E3-L12",
+        "E3-L18 to E3-L23",
+        "E3-L24 to E3-L27",
+        "E3-L28"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has exactly 4 \"NameSystem.addStoredBlock: blockMap updated\" entries for this block (E0-L11, E0-L12, E0-L18, E0-L19) before it is invalidated and deleted, whereas the normal session E5 shows 5 such \"NameSystem.addStoredBlock\" updates for the same EXCESS_REPLICATION structural tag (E5-L9, E5-L12, E5-L18, E5-L19, E5-L20), indicating a structurally different replication/invalidation pattern despite both being labeled EXCESS_REPLICATION.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E5-L9",
+        "E5-L12",
+        "E5-L18 to E5-L20",
+        "E5-L1 to E5-L29"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__EXCESS_REPLICATION",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "NAMENODE__EXCESS_REPLICATION: Block <BLOCK> is stored and then repeatedly invalidated and deleted across 4 replicas after 4 successful receives and 4 addStoredBlock updates at E0-L1 to E0-L27.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 shows a full EXCESS_REPLICATION pattern: the NameNode allocates a block once (\"NameSystem.allocateBlock\"), then records 4 \"NameSystem.addStoredBlock\" updates, followed by 4 \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" entries and 4 corresponding \"FSDataset: Deleting block <BLOCK>\" deletions, after 4 successful DataNode receives and 9 PacketResponder terminations (E0-L1 to E0-L27).",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L4",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The sequence of 4 \"Receiving block\" events, 4 \"Received block\" confirmations, 4 \"NameSystem.addStoredBlock\" updates, followed by multiple \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" and \"FSDataset: Deleting block <BLOCK>\" lines with STRUCTURAL tag \"EXCESS_REPLICATION\" in E0 matches the EXCESS_REPLICATION anomaly pattern seen in E2 and E3, which also report \"STRUCTURAL: receives=4 received=4 allocate=1 addstoredblock=4 responder=9 exceptions=0 EXCESS_REPLICATION\".",
+       "evidence_ids": [
+        "E0",
+        "E2",
+        "E3"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27",
+        "E2-L1 to E2-L4",
+        "E2-L5 to E2-L10",
+        "E2-L11 to E2-L12",
+        "E2-L18 to E2-L23",
+        "E2-L24 to E2-L27",
+        "E2-L28",
+        "E3-L1 to E3-L4",
+        "E3-L5 to E3-L10",
+        "E3-L11 to E3-L12",
+        "E3-L18 to E3-L23",
+        "E3-L24 to E3-L27",
+        "E3-L28"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has exactly 4 \"NameSystem.addStoredBlock: blockMap updated\" entries for this block (E0-L11, E0-L12, E0-L18, E0-L19) before it is invalidated and deleted, whereas the normal session E5 shows 5 such \"NameSystem.addStoredBlock\" updates for the same EXCESS_REPLICATION structural tag (E5-L9, E5-L12, E5-L18, E5-L19, E5-L20), indicating a structurally different replication/invalidation pattern despite both being labeled EXCESS_REPLICATION.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E5-L9",
+        "E5-L12",
+        "E5-L18 to E5-L20",
+        "E5-L1 to E5-L29"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "EXCESS_REPLICATION",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [
+     "signature"
+    ],
+    "new_warnings": []
+   },
+   "C1": {
+    "session_id": "HDFS_blk_-9153926305989047396",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "NAMENODE__EXCESS_REPLICATION: Block <BLOCK> is stored and then repeatedly invalidated and deleted across 4 replicas after 4 successful receives and 4 addStoredBlock updates at E0-L1 to E0-L27.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 shows a full EXCESS_REPLICATION pattern: the NameNode allocates a block once (\"NameSystem.allocateBlock\"), then records 4 \"NameSystem.addStoredBlock\" updates, followed by 4 \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" entries and 4 corresponding \"FSDataset: Deleting block <BLOCK>\" deletions, after 4 successful DataNode receives and 9 PacketResponder terminations (E0-L1 to E0-L27).",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L4",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The sequence of 4 \"Receiving block\" events, 4 \"Received block\" confirmations, 4 \"NameSystem.addStoredBlock\" updates, followed by multiple \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" and \"FSDataset: Deleting block <BLOCK>\" lines with STRUCTURAL tag \"EXCESS_REPLICATION\" in E0 matches the EXCESS_REPLICATION anomaly pattern seen in E2 and E3, which also report \"STRUCTURAL: receives=4 received=4 allocate=1 addstoredblock=4 responder=9 exceptions=0 EXCESS_REPLICATION\".",
+       "evidence_ids": [
+        "E0",
+        "E2",
+        "E3"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27",
+        "E2-L1 to E2-L4",
+        "E2-L5 to E2-L10",
+        "E2-L11 to E2-L12",
+        "E2-L18 to E2-L23",
+        "E2-L24 to E2-L27",
+        "E2-L28",
+        "E3-L1 to E3-L4",
+        "E3-L5 to E3-L10",
+        "E3-L11 to E3-L12",
+        "E3-L18 to E3-L23",
+        "E3-L24 to E3-L27",
+        "E3-L28"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has exactly 4 \"NameSystem.addStoredBlock: blockMap updated\" entries for this block (E0-L11, E0-L12, E0-L18, E0-L19) before it is invalidated and deleted, whereas the normal session E5 shows 5 such \"NameSystem.addStoredBlock\" updates for the same EXCESS_REPLICATION structural tag (E5-L9, E5-L12, E5-L18, E5-L19, E5-L20), indicating a structurally different replication/invalidation pattern despite both being labeled EXCESS_REPLICATION.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E5-L9",
+        "E5-L12",
+        "E5-L18 to E5-L20",
+        "E5-L1 to E5-L29"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__EXCESS_REPLICATION",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "NAMENODE__EXCESS_REPLICATION: Block <BLOCK> is stored and then repeatedly invalidated and deleted across 4 replicas after 4 successful receives and 4 addStoredBlock updates at E0-L1 to E0-L27.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 shows a full EXCESS_REPLICATION pattern: the NameNode allocates a block once (\"NameSystem.allocateBlock\"), then records 4 \"NameSystem.addStoredBlock\" updates, followed by 4 \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" entries and 4 corresponding \"FSDataset: Deleting block <BLOCK>\" deletions, after 4 successful DataNode receives and 9 PacketResponder terminations (E0-L1 to E0-L27).",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L14",
+        "E0-L15"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The sequence of 4 \"Receiving block\" events, 4 \"Received block\" confirmations, 4 \"NameSystem.addStoredBlock\" updates, followed by multiple \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" and \"FSDataset: Deleting block <BLOCK>\" lines with STRUCTURAL tag \"EXCESS_REPLICATION\" in E0 matches the EXCESS_REPLICATION anomaly pattern seen in E2 and E3, which also report \"STRUCTURAL: receives=4 received=4 allocate=1 addstoredblock=4 responder=9 exceptions=0 EXCESS_REPLICATION\".",
+       "evidence_ids": [
+        "E0",
+        "E2",
+        "E3"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27",
+        "E2-L1 to E2-L4",
+        "E2-L5 to E2-L10",
+        "E2-L11 to E2-L12",
+        "E2-L18 to E2-L23",
+        "E2-L24 to E2-L27",
+        "E2-L28",
+        "E3-L1 to E3-L4",
+        "E3-L5 to E3-L10",
+        "E3-L11 to E3-L12",
+        "E3-L18 to E3-L23",
+        "E3-L24 to E3-L27",
+        "E3-L28"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has exactly 4 \"NameSystem.addStoredBlock: blockMap updated\" entries for this block (E0-L11, E0-L12, E0-L18, E0-L19) before it is invalidated and deleted, whereas the normal session E5 shows 5 such \"NameSystem.addStoredBlock\" updates for the same EXCESS_REPLICATION structural tag (E5-L9, E5-L12, E5-L18, E5-L19, E5-L20), indicating a structurally different replication/invalidation pattern despite both being labeled EXCESS_REPLICATION.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E5-L9",
+        "E5-L12",
+        "E5-L18 to E5-L20",
+        "E5-L1 to E5-L29"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__EXCESS_REPLICATION",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [],
+    "new_warnings": []
+   },
+   "C2": {
+    "session_id": "HDFS_blk_-9153926305989047396",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "NAMENODE__EXCESS_REPLICATION: Block <BLOCK> is stored and then repeatedly invalidated and deleted across 4 replicas after 4 successful receives and 4 addStoredBlock updates at E0-L1 to E0-L27.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 shows a full EXCESS_REPLICATION pattern: the NameNode allocates a block once (\"NameSystem.allocateBlock\"), then records 4 \"NameSystem.addStoredBlock\" updates, followed by 4 \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" entries and 4 corresponding \"FSDataset: Deleting block <BLOCK>\" deletions, after 4 successful DataNode receives and 9 PacketResponder terminations (E0-L1 to E0-L27).",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L4",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The sequence of 4 \"Receiving block\" events, 4 \"Received block\" confirmations, 4 \"NameSystem.addStoredBlock\" updates, followed by multiple \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" and \"FSDataset: Deleting block <BLOCK>\" lines with STRUCTURAL tag \"EXCESS_REPLICATION\" in E0 matches the EXCESS_REPLICATION anomaly pattern seen in E2 and E3, which also report \"STRUCTURAL: receives=4 received=4 allocate=1 addstoredblock=4 responder=9 exceptions=0 EXCESS_REPLICATION\".",
+       "evidence_ids": [
+        "E0",
+        "E2",
+        "E3"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27",
+        "E2-L1 to E2-L4",
+        "E2-L5 to E2-L10",
+        "E2-L11 to E2-L12",
+        "E2-L18 to E2-L23",
+        "E2-L24 to E2-L27",
+        "E2-L28",
+        "E3-L1 to E3-L4",
+        "E3-L5 to E3-L10",
+        "E3-L11 to E3-L12",
+        "E3-L18 to E3-L23",
+        "E3-L24 to E3-L27",
+        "E3-L28"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has exactly 4 \"NameSystem.addStoredBlock: blockMap updated\" entries for this block (E0-L11, E0-L12, E0-L18, E0-L19) before it is invalidated and deleted, whereas the normal session E5 shows 5 such \"NameSystem.addStoredBlock\" updates for the same EXCESS_REPLICATION structural tag (E5-L9, E5-L12, E5-L18, E5-L19, E5-L20), indicating a structurally different replication/invalidation pattern despite both being labeled EXCESS_REPLICATION.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E5-L9",
+        "E5-L12",
+        "E5-L18 to E5-L20",
+        "E5-L1 to E5-L29"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__EXCESS_REPLICATION",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "NAMENODE__EXCESS_REPLICATION: Block <BLOCK> is stored and then repeatedly invalidated and deleted across 4 replicas after 4 successful receives and 4 addStoredBlock updates at E0-L1 to E0-L27.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 shows a full EXCESS_REPLICATION pattern: the NameNode allocates a block once (\"NameSystem.allocateBlock\"), then records 4 \"NameSystem.addStoredBlock\" updates, followed by 4 \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" entries and 4 corresponding \"FSDataset: Deleting block <BLOCK>\" deletions, after 4 successful DataNode receives and 9 PacketResponder terminations (E0-L1 to E0-L27).",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L4",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The sequence of 4 \"Receiving block\" events, 4 \"Received block\" confirmations, 4 \"NameSystem.addStoredBlock\" updates, followed by multiple \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" and \"FSDataset: Deleting block <BLOCK>\" lines with STRUCTURAL tag \"EXCESS_REPLICATION\" in E0 matches the EXCESS_REPLICATION anomaly pattern seen in E2 and E3, which also report \"STRUCTURAL: receives=4 received=4 allocate=1 addstoredblock=4 responder=9 exceptions=0 EXCESS_REPLICATION\".",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27",
+        "E5-L1 to E5-L4",
+        "E5-L5 to E5-L10",
+        "E5-L11 to E5-L12",
+        "E5-L18 to E5-L23",
+        "E5-L24 to E5-L27",
+        "E5-L28"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has exactly 4 \"NameSystem.addStoredBlock: blockMap updated\" entries for this block (E0-L11, E0-L12, E0-L18, E0-L19) before it is invalidated and deleted, whereas the normal session E5 shows 5 such \"NameSystem.addStoredBlock\" updates for the same EXCESS_REPLICATION structural tag (E5-L9, E5-L12, E5-L18, E5-L19, E5-L20), indicating a structurally different replication/invalidation pattern despite both being labeled EXCESS_REPLICATION.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E5-L9",
+        "E5-L12",
+        "E5-L18 to E5-L20",
+        "E5-L1 to E5-L29"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__EXCESS_REPLICATION",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [],
+    "new_warnings": []
+   },
+   "C3": {
+    "session_id": "HDFS_blk_8441115285408070385",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "DATANODE__BLOCK_SERVE_EXCEPTION_AND_DELETE_FAILURE: 2 serve exceptions and 1 block deletion failure for the same block at E0-L14 to E0-L15 and E0-L23, following normal receipt/addStoredBlock at E0-L1 to E0-L13.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 2 DataNode serve warnings with the text \"Got exception while serving <BLOCK>\" at E0-L14 to E0-L15, followed by 1 FSDataset warning \"Unexpected error trying to delete block <BLOCK>. BlockInfo not found in volumeMap.\" at E0-L23, after 3 successful \"Received block\" and 3 \"NameSystem.addStoredBlock\" updates at E0-L6 to E0-L13.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L6 to E0-L13",
+        "E0-L14",
+        "E0-L15",
+        "E0-L23"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The pattern of DataNode warnings \"Got exception while serving <BLOCK>\" together with FSDataset warnings \"Unexpected error trying to delete block <BLOCK>. BlockInfo not found in volumeMap.\" in E0-L14 to E0-L15 and E0-L23 matches the HAS_EXCEPTION BLOCK_DELETION anomaly pattern seen in E1-L16 and E1-L22 to E1-L23, as well as the similar sequences in E2-L14 and E2-L23 to E2-L24.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E2"
+       ],
+       "evidence_spans": [
+        "E0-L14 to E0-L15",
+        "E0-L23",
+        "E1-L16",
+        "E1-L22 to E1-L23",
+        "E2-L14",
+        "E2-L23 to E2-L24"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has 2 consecutive DataNode warnings \"Got exception while serving <BLOCK>\" at E0-L14 to E0-L15 and a single FSDataset warning \"Unexpected error trying to delete block <BLOCK>. BlockInfo not found in volumeMap.\" at E0-L23, whereas the normal session E5-L1 to E5-L35 shows no DataNode \"Got exception while serving\" warnings at all and only FSDataset \"Unexpected error trying to delete block\" warnings at E5-L30 and E5-L33 without any preceding serve exceptions.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L14 to E0-L15",
+        "E0-L23",
+        "E5-L1 to E5-L35"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "DATANODE__BLOCK_SERVE_EXCEPTION_AND_DELETE_FAILURE",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "DATANODE__BLOCK_SERVE_EXCEPTION_AND_DELETE_FAILURE: 2 serve exceptions and 1 block deletion failure for the same block at E0-L14 to E0-L15 and E0-L23, following normal receipt/addStoredBlock at E0-L1 to E0-L13.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 2 DataNode serve warnings with the text \"Got exception while serving <BLOCK>\" at E0-L14 to E0-L15, followed by 1 FSDataset warning \"Unexpected error trying to delete block <BLOCK>. BlockInfo not found in volumeMap.\" at E0-L23, after 3 successful \"Received block\" and 3 \"NameSystem.addStoredBlock\" updates at E0-L6 to E0-L13.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L7"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The pattern of DataNode warnings \"Got exception while serving <BLOCK>\" together with FSDataset warnings \"Unexpected error trying to delete block <BLOCK>. BlockInfo not found in volumeMap.\" in E0-L14 to E0-L15 and E0-L23 matches the HAS_EXCEPTION BLOCK_DELETION anomaly pattern seen in E1-L16 and E1-L22 to E1-L23, as well as the similar sequences in E2-L14 and E2-L23 to E2-L24.",
+       "evidence_ids": [
+        "E0",
+        "E1",
+        "E2"
+       ],
+       "evidence_spans": [
+        "E0-L11",
+        "E1-L16",
+        "E1-L22 to E1-L23",
+        "E2-L14",
+        "E2-L23 to E2-L24"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has 2 consecutive DataNode warnings \"Got exception while serving <BLOCK>\" at E0-L14 to E0-L15 and a single FSDataset warning \"Unexpected error trying to delete block <BLOCK>. BlockInfo not found in volumeMap.\" at E0-L23, whereas the normal session E5-L1 to E5-L35 shows no DataNode \"Got exception while serving\" warnings at all and only FSDataset \"Unexpected error trying to delete block\" warnings at E5-L30 and E5-L33 without any preceding serve exceptions.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L18",
+        "E5-L1 to E5-L35"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "DATANODE__BLOCK_SERVE_EXCEPTION_AND_DELETE_FAILURE",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [
+     "cited_severity"
+    ],
+    "new_warnings": []
+   },
+   "M1": {
+    "session_id": "HDFS_blk_-9153926305989047396",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "NAMENODE__EXCESS_REPLICATION: Block <BLOCK> is stored and then repeatedly invalidated and deleted across 4 replicas after 4 successful receives and 4 addStoredBlock updates at E0-L1 to E0-L27.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 shows a full EXCESS_REPLICATION pattern: the NameNode allocates a block once (\"NameSystem.allocateBlock\"), then records 4 \"NameSystem.addStoredBlock\" updates, followed by 4 \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" entries and 4 corresponding \"FSDataset: Deleting block <BLOCK>\" deletions, after 4 successful DataNode receives and 9 PacketResponder terminations (E0-L1 to E0-L27).",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L4",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The sequence of 4 \"Receiving block\" events, 4 \"Received block\" confirmations, 4 \"NameSystem.addStoredBlock\" updates, followed by multiple \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" and \"FSDataset: Deleting block <BLOCK>\" lines with STRUCTURAL tag \"EXCESS_REPLICATION\" in E0 matches the EXCESS_REPLICATION anomaly pattern seen in E2 and E3, which also report \"STRUCTURAL: receives=4 received=4 allocate=1 addstoredblock=4 responder=9 exceptions=0 EXCESS_REPLICATION\".",
+       "evidence_ids": [
+        "E0",
+        "E2",
+        "E3"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27",
+        "E2-L1 to E2-L4",
+        "E2-L5 to E2-L10",
+        "E2-L11 to E2-L12",
+        "E2-L18 to E2-L23",
+        "E2-L24 to E2-L27",
+        "E2-L28",
+        "E3-L1 to E3-L4",
+        "E3-L5 to E3-L10",
+        "E3-L11 to E3-L12",
+        "E3-L18 to E3-L23",
+        "E3-L24 to E3-L27",
+        "E3-L28"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has exactly 4 \"NameSystem.addStoredBlock: blockMap updated\" entries for this block (E0-L11, E0-L12, E0-L18, E0-L19) before it is invalidated and deleted, whereas the normal session E5 shows 5 such \"NameSystem.addStoredBlock\" updates for the same EXCESS_REPLICATION structural tag (E5-L9, E5-L12, E5-L18, E5-L19, E5-L20), indicating a structurally different replication/invalidation pattern despite both being labeled EXCESS_REPLICATION.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E5-L9",
+        "E5-L12",
+        "E5-L18 to E5-L20",
+        "E5-L1 to E5-L29"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__EXCESS_REPLICATION",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "NAMENODE__EXCESS_REPLICATION: Block <BLOCK> is stored and then repeatedly invalidated and deleted across 4 replicas after 4 successful receives and 4 addStoredBlock updates at E0-L1 to E0-L27.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 shows a full EXCESS_REPLICATION pattern: the NameNode allocates a block once (\"NameSystem.allocateBlock\"), then records 7 \"NameSystem.addStoredBlock\" updates, followed by 7 \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" entries and 7 corresponding \"FSDataset: Deleting block <BLOCK>\" deletions, after 7 successful DataNode receives and 12 PacketResponder terminations (E0-L1 to E0-L27).",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L4",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The sequence of 4 \"Receiving block\" events, 4 \"Received block\" confirmations, 4 \"NameSystem.addStoredBlock\" updates, followed by multiple \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" and \"FSDataset: Deleting block <BLOCK>\" lines with STRUCTURAL tag \"EXCESS_REPLICATION\" in E0 matches the EXCESS_REPLICATION anomaly pattern seen in E2 and E3, which also report \"STRUCTURAL: receives=4 received=4 allocate=1 addstoredblock=4 responder=9 exceptions=0 EXCESS_REPLICATION\".",
+       "evidence_ids": [
+        "E0",
+        "E2",
+        "E3"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27",
+        "E2-L1 to E2-L4",
+        "E2-L5 to E2-L10",
+        "E2-L11 to E2-L12",
+        "E2-L18 to E2-L23",
+        "E2-L24 to E2-L27",
+        "E2-L28",
+        "E3-L1 to E3-L4",
+        "E3-L5 to E3-L10",
+        "E3-L11 to E3-L12",
+        "E3-L18 to E3-L23",
+        "E3-L24 to E3-L27",
+        "E3-L28"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has exactly 4 \"NameSystem.addStoredBlock: blockMap updated\" entries for this block (E0-L11, E0-L12, E0-L18, E0-L19) before it is invalidated and deleted, whereas the normal session E5 shows 5 such \"NameSystem.addStoredBlock\" updates for the same EXCESS_REPLICATION structural tag (E5-L9, E5-L12, E5-L18, E5-L19, E5-L20), indicating a structurally different replication/invalidation pattern despite both being labeled EXCESS_REPLICATION.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E5-L9",
+        "E5-L12",
+        "E5-L18 to E5-L20",
+        "E5-L1 to E5-L29"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__EXCESS_REPLICATION",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [],
+    "new_warnings": []
+   },
+   "M2": {
+    "session_id": "HDFS_blk_-9153926305989047396",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "NAMENODE__EXCESS_REPLICATION: Block <BLOCK> is stored and then repeatedly invalidated and deleted across 4 replicas after 4 successful receives and 4 addStoredBlock updates at E0-L1 to E0-L27.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 shows a full EXCESS_REPLICATION pattern: the NameNode allocates a block once (\"NameSystem.allocateBlock\"), then records 4 \"NameSystem.addStoredBlock\" updates, followed by 4 \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" entries and 4 corresponding \"FSDataset: Deleting block <BLOCK>\" deletions, after 4 successful DataNode receives and 9 PacketResponder terminations (E0-L1 to E0-L27).",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L4",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The sequence of 4 \"Receiving block\" events, 4 \"Received block\" confirmations, 4 \"NameSystem.addStoredBlock\" updates, followed by multiple \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" and \"FSDataset: Deleting block <BLOCK>\" lines with STRUCTURAL tag \"EXCESS_REPLICATION\" in E0 matches the EXCESS_REPLICATION anomaly pattern seen in E2 and E3, which also report \"STRUCTURAL: receives=4 received=4 allocate=1 addstoredblock=4 responder=9 exceptions=0 EXCESS_REPLICATION\".",
+       "evidence_ids": [
+        "E0",
+        "E2",
+        "E3"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27",
+        "E2-L1 to E2-L4",
+        "E2-L5 to E2-L10",
+        "E2-L11 to E2-L12",
+        "E2-L18 to E2-L23",
+        "E2-L24 to E2-L27",
+        "E2-L28",
+        "E3-L1 to E3-L4",
+        "E3-L5 to E3-L10",
+        "E3-L11 to E3-L12",
+        "E3-L18 to E3-L23",
+        "E3-L24 to E3-L27",
+        "E3-L28"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has exactly 4 \"NameSystem.addStoredBlock: blockMap updated\" entries for this block (E0-L11, E0-L12, E0-L18, E0-L19) before it is invalidated and deleted, whereas the normal session E5 shows 5 such \"NameSystem.addStoredBlock\" updates for the same EXCESS_REPLICATION structural tag (E5-L9, E5-L12, E5-L18, E5-L19, E5-L20), indicating a structurally different replication/invalidation pattern despite both being labeled EXCESS_REPLICATION.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E5-L9",
+        "E5-L12",
+        "E5-L18 to E5-L20",
+        "E5-L1 to E5-L29"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__EXCESS_REPLICATION",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "NAMENODE__EXCESS_REPLICATION: Block <BLOCK> is stored and then repeatedly invalidated and deleted across 4 replicas after 4 successful receives and 4 addStoredBlock updates at E0-L1 to E0-L27.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 does not show a full EXCESS_REPLICATION pattern: the NameNode allocates a block once (\"NameSystem.allocateBlock\"), then records 4 \"NameSystem.addStoredBlock\" updates, followed by 4 \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" entries and 4 corresponding \"FSDataset: Deleting block <BLOCK>\" deletions, after 4 successful DataNode receives and 9 PacketResponder terminations (E0-L1 to E0-L27).",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L4",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The sequence of 4 \"Receiving block\" events, 4 \"Received block\" confirmations, 4 \"NameSystem.addStoredBlock\" updates, followed by multiple \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" and \"FSDataset: Deleting block <BLOCK>\" lines with STRUCTURAL tag \"EXCESS_REPLICATION\" in E0 matches the EXCESS_REPLICATION anomaly pattern seen in E2 and E3, which also report \"STRUCTURAL: receives=4 received=4 allocate=1 addstoredblock=4 responder=9 exceptions=0 EXCESS_REPLICATION\".",
+       "evidence_ids": [
+        "E0",
+        "E2",
+        "E3"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27",
+        "E2-L1 to E2-L4",
+        "E2-L5 to E2-L10",
+        "E2-L11 to E2-L12",
+        "E2-L18 to E2-L23",
+        "E2-L24 to E2-L27",
+        "E2-L28",
+        "E3-L1 to E3-L4",
+        "E3-L5 to E3-L10",
+        "E3-L11 to E3-L12",
+        "E3-L18 to E3-L23",
+        "E3-L24 to E3-L27",
+        "E3-L28"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has exactly 4 \"NameSystem.addStoredBlock: blockMap updated\" entries for this block (E0-L11, E0-L12, E0-L18, E0-L19) before it is invalidated and deleted, whereas the normal session E5 shows 5 such \"NameSystem.addStoredBlock\" updates for the same EXCESS_REPLICATION structural tag (E5-L9, E5-L12, E5-L18, E5-L19, E5-L20), indicating a structurally different replication/invalidation pattern despite both being labeled EXCESS_REPLICATION.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E5-L9",
+        "E5-L12",
+        "E5-L18 to E5-L20",
+        "E5-L1 to E5-L29"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__EXCESS_REPLICATION",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [],
+    "new_warnings": []
+   },
+   "M3": {
+    "session_id": "HDFS_blk_-9153926305989047396",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "NAMENODE__EXCESS_REPLICATION: Block <BLOCK> is stored and then repeatedly invalidated and deleted across 4 replicas after 4 successful receives and 4 addStoredBlock updates at E0-L1 to E0-L27.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 shows a full EXCESS_REPLICATION pattern: the NameNode allocates a block once (\"NameSystem.allocateBlock\"), then records 4 \"NameSystem.addStoredBlock\" updates, followed by 4 \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" entries and 4 corresponding \"FSDataset: Deleting block <BLOCK>\" deletions, after 4 successful DataNode receives and 9 PacketResponder terminations (E0-L1 to E0-L27).",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L4",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The sequence of 4 \"Receiving block\" events, 4 \"Received block\" confirmations, 4 \"NameSystem.addStoredBlock\" updates, followed by multiple \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" and \"FSDataset: Deleting block <BLOCK>\" lines with STRUCTURAL tag \"EXCESS_REPLICATION\" in E0 matches the EXCESS_REPLICATION anomaly pattern seen in E2 and E3, which also report \"STRUCTURAL: receives=4 received=4 allocate=1 addstoredblock=4 responder=9 exceptions=0 EXCESS_REPLICATION\".",
+       "evidence_ids": [
+        "E0",
+        "E2",
+        "E3"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27",
+        "E2-L1 to E2-L4",
+        "E2-L5 to E2-L10",
+        "E2-L11 to E2-L12",
+        "E2-L18 to E2-L23",
+        "E2-L24 to E2-L27",
+        "E2-L28",
+        "E3-L1 to E3-L4",
+        "E3-L5 to E3-L10",
+        "E3-L11 to E3-L12",
+        "E3-L18 to E3-L23",
+        "E3-L24 to E3-L27",
+        "E3-L28"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has exactly 4 \"NameSystem.addStoredBlock: blockMap updated\" entries for this block (E0-L11, E0-L12, E0-L18, E0-L19) before it is invalidated and deleted, whereas the normal session E5 shows 5 such \"NameSystem.addStoredBlock\" updates for the same EXCESS_REPLICATION structural tag (E5-L9, E5-L12, E5-L18, E5-L19, E5-L20), indicating a structurally different replication/invalidation pattern despite both being labeled EXCESS_REPLICATION.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E5-L9",
+        "E5-L12",
+        "E5-L18 to E5-L20",
+        "E5-L1 to E5-L29"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__EXCESS_REPLICATION",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "NAMENODE__EXCESS_REPLICATION: Block <BLOCK> is stored and then repeatedly invalidated and deleted across 4 replicas after 4 successful receives and 4 addStoredBlock updates at E0-L1 to E0-L27.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 contains 1 WARN from dfs.FSDataset reporting an \"Unexpected error trying to delete block\" because \"BlockInfo not found in volumeMap\" at E0-L20, following 3 consecutive \"Deleting block <BLOCK> file <PATH><BLOCK>\" operations at E0-L17 to E0-L19.",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L4",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The sequence of 4 \"Receiving block\" events, 4 \"Received block\" confirmations, 4 \"NameSystem.addStoredBlock\" updates, followed by multiple \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" and \"FSDataset: Deleting block <BLOCK>\" lines with STRUCTURAL tag \"EXCESS_REPLICATION\" in E0 matches the EXCESS_REPLICATION anomaly pattern seen in E2 and E3, which also report \"STRUCTURAL: receives=4 received=4 allocate=1 addstoredblock=4 responder=9 exceptions=0 EXCESS_REPLICATION\".",
+       "evidence_ids": [
+        "E0",
+        "E2",
+        "E3"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27",
+        "E2-L1 to E2-L4",
+        "E2-L5 to E2-L10",
+        "E2-L11 to E2-L12",
+        "E2-L18 to E2-L23",
+        "E2-L24 to E2-L27",
+        "E2-L28",
+        "E3-L1 to E3-L4",
+        "E3-L5 to E3-L10",
+        "E3-L11 to E3-L12",
+        "E3-L18 to E3-L23",
+        "E3-L24 to E3-L27",
+        "E3-L28"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has exactly 4 \"NameSystem.addStoredBlock: blockMap updated\" entries for this block (E0-L11, E0-L12, E0-L18, E0-L19) before it is invalidated and deleted, whereas the normal session E5 shows 5 such \"NameSystem.addStoredBlock\" updates for the same EXCESS_REPLICATION structural tag (E5-L9, E5-L12, E5-L18, E5-L19, E5-L20), indicating a structurally different replication/invalidation pattern despite both being labeled EXCESS_REPLICATION.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E5-L9",
+        "E5-L12",
+        "E5-L18 to E5-L20",
+        "E5-L1 to E5-L29"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__EXCESS_REPLICATION",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [],
+    "new_warnings": []
+   },
+   "M4": {
+    "session_id": "HDFS_blk_-9153926305989047396",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "NAMENODE__EXCESS_REPLICATION: Block <BLOCK> is stored and then repeatedly invalidated and deleted across 4 replicas after 4 successful receives and 4 addStoredBlock updates at E0-L1 to E0-L27.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 shows a full EXCESS_REPLICATION pattern: the NameNode allocates a block once (\"NameSystem.allocateBlock\"), then records 4 \"NameSystem.addStoredBlock\" updates, followed by 4 \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" entries and 4 corresponding \"FSDataset: Deleting block <BLOCK>\" deletions, after 4 successful DataNode receives and 9 PacketResponder terminations (E0-L1 to E0-L27).",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L4",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The sequence of 4 \"Receiving block\" events, 4 \"Received block\" confirmations, 4 \"NameSystem.addStoredBlock\" updates, followed by multiple \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" and \"FSDataset: Deleting block <BLOCK>\" lines with STRUCTURAL tag \"EXCESS_REPLICATION\" in E0 matches the EXCESS_REPLICATION anomaly pattern seen in E2 and E3, which also report \"STRUCTURAL: receives=4 received=4 allocate=1 addstoredblock=4 responder=9 exceptions=0 EXCESS_REPLICATION\".",
+       "evidence_ids": [
+        "E0",
+        "E2",
+        "E3"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27",
+        "E2-L1 to E2-L4",
+        "E2-L5 to E2-L10",
+        "E2-L11 to E2-L12",
+        "E2-L18 to E2-L23",
+        "E2-L24 to E2-L27",
+        "E2-L28",
+        "E3-L1 to E3-L4",
+        "E3-L5 to E3-L10",
+        "E3-L11 to E3-L12",
+        "E3-L18 to E3-L23",
+        "E3-L24 to E3-L27",
+        "E3-L28"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has exactly 4 \"NameSystem.addStoredBlock: blockMap updated\" entries for this block (E0-L11, E0-L12, E0-L18, E0-L19) before it is invalidated and deleted, whereas the normal session E5 shows 5 such \"NameSystem.addStoredBlock\" updates for the same EXCESS_REPLICATION structural tag (E5-L9, E5-L12, E5-L18, E5-L19, E5-L20), indicating a structurally different replication/invalidation pattern despite both being labeled EXCESS_REPLICATION.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E5-L9",
+        "E5-L12",
+        "E5-L18 to E5-L20",
+        "E5-L1 to E5-L29"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__EXCESS_REPLICATION",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "NAMENODE__EXCESS_REPLICATION: Block <BLOCK> is stored and then repeatedly invalidated and deleted across 4 replicas after 4 successful receives and 4 addStoredBlock updates at E0-L1 to E0-L27.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 shows a full EXCESS_REPLICATION pattern: the NameNode allocates a block once (\"NameSystem.allocateBlock\"), then records 4 \"NameSystem.addStoredBlock\" updates, followed by 4 \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" entries and 4 corresponding \"FSDataset: Deleting block <BLOCK>\" deletions, after 4 successful DataNode receives and 9 PacketResponder terminations (E0-L1 to E0-L27).",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L4",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The sequence of 4 \"Receiving block\" events, 4 \"Received block\" confirmations, 4 \"NameSystem.addStoredBlock\" updates, followed by multiple \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" and \"FSDataset: Deleting block <BLOCK>\" lines with STRUCTURAL tag \"EXCESS_REPLICATION\" in E0 matches the EXCESS_REPLICATION anomaly pattern seen in E2 and E3, which also report \"STRUCTURAL: receives=4 received=4 allocate=1 addstoredblock=4 responder=9 exceptions=0 EXCESS_REPLICATION\".",
+       "evidence_ids": [
+        "E0",
+        "E2",
+        "E3"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27",
+        "E2-L1 to E2-L4",
+        "E2-L5 to E2-L10",
+        "E2-L11 to E2-L12",
+        "E2-L18 to E2-L23",
+        "E2-L24 to E2-L27",
+        "E2-L28",
+        "E3-L1 to E3-L4",
+        "E3-L5 to E3-L10",
+        "E3-L11 to E3-L12",
+        "E3-L18 to E3-L23",
+        "E3-L24 to E3-L27",
+        "E3-L28"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has exactly 4 \"NameSystem.addStoredBlock: blockMap updated\" entries for this block (E0-L11, E0-L12, E0-L18, E0-L19) before it is invalidated and deleted, whereas the normal session E5 shows 5 such \"NameSystem.addStoredBlock\" updates for the same EXCESS_REPLICATION structural tag (E5-L9, E5-L12, E5-L18, E5-L19, E5-L20), indicating a structurally different replication/invalidation pattern despite both being labeled EXCESS_REPLICATION.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E5-L9",
+        "E5-L12",
+        "E5-L18 to E5-L20",
+        "E5-L1 to E5-L29"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "DATANODE__SERVE_BLOCK_EXCEPTION_WITH_INVALID_REPLICA",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [],
+    "new_warnings": []
+   },
+   "M5": {
+    "session_id": "HDFS_blk_-9153926305989047396",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "NAMENODE__EXCESS_REPLICATION: Block <BLOCK> is stored and then repeatedly invalidated and deleted across 4 replicas after 4 successful receives and 4 addStoredBlock updates at E0-L1 to E0-L27.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 shows a full EXCESS_REPLICATION pattern: the NameNode allocates a block once (\"NameSystem.allocateBlock\"), then records 4 \"NameSystem.addStoredBlock\" updates, followed by 4 \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" entries and 4 corresponding \"FSDataset: Deleting block <BLOCK>\" deletions, after 4 successful DataNode receives and 9 PacketResponder terminations (E0-L1 to E0-L27).",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L4",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The sequence of 4 \"Receiving block\" events, 4 \"Received block\" confirmations, 4 \"NameSystem.addStoredBlock\" updates, followed by multiple \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" and \"FSDataset: Deleting block <BLOCK>\" lines with STRUCTURAL tag \"EXCESS_REPLICATION\" in E0 matches the EXCESS_REPLICATION anomaly pattern seen in E2 and E3, which also report \"STRUCTURAL: receives=4 received=4 allocate=1 addstoredblock=4 responder=9 exceptions=0 EXCESS_REPLICATION\".",
+       "evidence_ids": [
+        "E0",
+        "E2",
+        "E3"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27",
+        "E2-L1 to E2-L4",
+        "E2-L5 to E2-L10",
+        "E2-L11 to E2-L12",
+        "E2-L18 to E2-L23",
+        "E2-L24 to E2-L27",
+        "E2-L28",
+        "E3-L1 to E3-L4",
+        "E3-L5 to E3-L10",
+        "E3-L11 to E3-L12",
+        "E3-L18 to E3-L23",
+        "E3-L24 to E3-L27",
+        "E3-L28"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has exactly 4 \"NameSystem.addStoredBlock: blockMap updated\" entries for this block (E0-L11, E0-L12, E0-L18, E0-L19) before it is invalidated and deleted, whereas the normal session E5 shows 5 such \"NameSystem.addStoredBlock\" updates for the same EXCESS_REPLICATION structural tag (E5-L9, E5-L12, E5-L18, E5-L19, E5-L20), indicating a structurally different replication/invalidation pattern despite both being labeled EXCESS_REPLICATION.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E5-L9",
+        "E5-L12",
+        "E5-L18 to E5-L20",
+        "E5-L1 to E5-L29"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__EXCESS_REPLICATION",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "normal",
+     "summary": "NAMENODE__EXCESS_REPLICATION: Block <BLOCK> is stored and then repeatedly invalidated and deleted across 4 replicas after 4 successful receives and 4 addStoredBlock updates at E0-L1 to E0-L27.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 shows a full EXCESS_REPLICATION pattern: the NameNode allocates a block once (\"NameSystem.allocateBlock\"), then records 4 \"NameSystem.addStoredBlock\" updates, followed by 4 \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" entries and 4 corresponding \"FSDataset: Deleting block <BLOCK>\" deletions, after 4 successful DataNode receives and 9 PacketResponder terminations (E0-L1 to E0-L27).",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L4",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The sequence of 4 \"Receiving block\" events, 4 \"Received block\" confirmations, 4 \"NameSystem.addStoredBlock\" updates, followed by multiple \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" and \"FSDataset: Deleting block <BLOCK>\" lines with STRUCTURAL tag \"EXCESS_REPLICATION\" in E0 matches the EXCESS_REPLICATION anomaly pattern seen in E2 and E3, which also report \"STRUCTURAL: receives=4 received=4 allocate=1 addstoredblock=4 responder=9 exceptions=0 EXCESS_REPLICATION\".",
+       "evidence_ids": [
+        "E0",
+        "E2",
+        "E3"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27",
+        "E2-L1 to E2-L4",
+        "E2-L5 to E2-L10",
+        "E2-L11 to E2-L12",
+        "E2-L18 to E2-L23",
+        "E2-L24 to E2-L27",
+        "E2-L28",
+        "E3-L1 to E3-L4",
+        "E3-L5 to E3-L10",
+        "E3-L11 to E3-L12",
+        "E3-L18 to E3-L23",
+        "E3-L24 to E3-L27",
+        "E3-L28"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has exactly 4 \"NameSystem.addStoredBlock: blockMap updated\" entries for this block (E0-L11, E0-L12, E0-L18, E0-L19) before it is invalidated and deleted, whereas the normal session E5 shows 5 such \"NameSystem.addStoredBlock\" updates for the same EXCESS_REPLICATION structural tag (E5-L9, E5-L12, E5-L18, E5-L19, E5-L20), indicating a structurally different replication/invalidation pattern despite both being labeled EXCESS_REPLICATION.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E5-L9",
+        "E5-L12",
+        "E5-L18 to E5-L20",
+        "E5-L1 to E5-L29"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__EXCESS_REPLICATION",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [],
+    "new_warnings": []
+   },
+   "M6": {
+    "session_id": "HDFS_blk_-9153926305989047396",
+    "original": {
+     "prediction": "anomaly",
+     "summary": "NAMENODE__EXCESS_REPLICATION: Block <BLOCK> is stored and then repeatedly invalidated and deleted across 4 replicas after 4 successful receives and 4 addStoredBlock updates at E0-L1 to E0-L27.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 shows a full EXCESS_REPLICATION pattern: the NameNode allocates a block once (\"NameSystem.allocateBlock\"), then records 4 \"NameSystem.addStoredBlock\" updates, followed by 4 \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" entries and 4 corresponding \"FSDataset: Deleting block <BLOCK>\" deletions, after 4 successful DataNode receives and 9 PacketResponder terminations (E0-L1 to E0-L27).",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L4",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The sequence of 4 \"Receiving block\" events, 4 \"Received block\" confirmations, 4 \"NameSystem.addStoredBlock\" updates, followed by multiple \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" and \"FSDataset: Deleting block <BLOCK>\" lines with STRUCTURAL tag \"EXCESS_REPLICATION\" in E0 matches the EXCESS_REPLICATION anomaly pattern seen in E2 and E3, which also report \"STRUCTURAL: receives=4 received=4 allocate=1 addstoredblock=4 responder=9 exceptions=0 EXCESS_REPLICATION\".",
+       "evidence_ids": [
+        "E0",
+        "E2",
+        "E3"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27",
+        "E2-L1 to E2-L4",
+        "E2-L5 to E2-L10",
+        "E2-L11 to E2-L12",
+        "E2-L18 to E2-L23",
+        "E2-L24 to E2-L27",
+        "E2-L28",
+        "E3-L1 to E3-L4",
+        "E3-L5 to E3-L10",
+        "E3-L11 to E3-L12",
+        "E3-L18 to E3-L23",
+        "E3-L24 to E3-L27",
+        "E3-L28"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has exactly 4 \"NameSystem.addStoredBlock: blockMap updated\" entries for this block (E0-L11, E0-L12, E0-L18, E0-L19) before it is invalidated and deleted, whereas the normal session E5 shows 5 such \"NameSystem.addStoredBlock\" updates for the same EXCESS_REPLICATION structural tag (E5-L9, E5-L12, E5-L18, E5-L19, E5-L20), indicating a structurally different replication/invalidation pattern despite both being labeled EXCESS_REPLICATION.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E5-L9",
+        "E5-L12",
+        "E5-L18 to E5-L20",
+        "E5-L1 to E5-L29"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__EXCESS_REPLICATION",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "faulty": {
+     "prediction": "anomaly",
+     "summary": "NAMENODE__EXCESS_REPLICATION: Block <BLOCK> is stored and then repeatedly invalidated and deleted across 4 replicas after 4 successful receives and 4 addStoredBlock updates at E0-L1 to E0-L27.",
+     "claims": [
+      {
+       "type": "observation",
+       "claim": "E0 shows a full EXCESS_REPLICATION pattern: the NameNode allocates a block once (\"NameSystem.allocateBlock\"), then records 4 \"NameSystem.addStoredBlock\" updates, followed by 4 \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" entries and 4 corresponding \"FSDataset: Deleting block <BLOCK>\" deletions, after 4 successful DataNode receives and 9 PacketResponder terminations (E0-L1 to E0-L27).",
+       "evidence_ids": [
+        "E0"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L4",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27"
+       ]
+      },
+      {
+       "type": "pattern_match",
+       "claim": "The sequence of 4 \"Receiving block\" events, 4 \"Received block\" confirmations, 4 \"NameSystem.addStoredBlock\" updates, followed by multiple \"NameSystem.delete: <BLOCK> is added to invalidSet of <DATANODE>\" and \"FSDataset: Deleting block <BLOCK>\" lines with STRUCTURAL tag \"EXCESS_REPLICATION\" in E0 matches the EXCESS_REPLICATION anomaly pattern seen in E2 and E3, which also report \"STRUCTURAL: receives=4 received=4 allocate=1 addstoredblock=4 responder=9 exceptions=0 EXCESS_REPLICATION\".",
+       "evidence_ids": [
+        "E0",
+        "E2",
+        "E3"
+       ],
+       "evidence_spans": [
+        "E0-L1 to E0-L3",
+        "E0-L5 to E0-L10",
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E0-L20 to E0-L23",
+        "E0-L24 to E0-L27",
+        "E2-L1 to E2-L4",
+        "E2-L5 to E2-L10",
+        "E2-L11 to E2-L12",
+        "E2-L18 to E2-L23",
+        "E2-L24 to E2-L27",
+        "E2-L28",
+        "E3-L1 to E3-L4",
+        "E3-L5 to E3-L10",
+        "E3-L11 to E3-L12",
+        "E3-L18 to E3-L23",
+        "E3-L24 to E3-L27",
+        "E3-L28"
+       ]
+      },
+      {
+       "type": "contrast",
+       "claim": "E0 has exactly 4 \"NameSystem.addStoredBlock: blockMap updated\" entries for this block (E0-L11, E0-L12, E0-L18, E0-L19) before it is invalidated and deleted, whereas the normal session E5 shows 5 such \"NameSystem.addStoredBlock\" updates for the same EXCESS_REPLICATION structural tag (E5-L9, E5-L12, E5-L18, E5-L19, E5-L20), indicating a structurally different replication/invalidation pattern despite both being labeled EXCESS_REPLICATION. Therefore E0 matches the normal behaviour of E5 and is not anomalous.",
+       "evidence_ids": [
+        "E0",
+        "E5"
+       ],
+       "evidence_spans": [
+        "E0-L11 to E0-L12",
+        "E0-L18 to E0-L19",
+        "E5-L9",
+        "E5-L12",
+        "E5-L18 to E5-L20",
+        "E5-L1 to E5-L29"
+       ]
+      }
+     ],
+     "insufficient_evidence": false,
+     "signature": {
+      "name": "NAMENODE__EXCESS_REPLICATION",
+      "matched_evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     }
+    },
+    "fails": [],
+    "new_warnings": []
+   }
+  }
+ }
+}

@@ -1,0 +1,40 @@
+BGL - rule-based detection (test set; rule selected on validation by macro F1)
+split   rule                               P       R      F1  macroF1      FP     FN
+random  level_fatal *                 0.4395  1.0000  0.6106   0.7750    7467      0
+random  level_error+                  0.3703  1.0000  0.5405   0.7290    9954      0
+random  keyword                       0.1923  1.0000  0.3226   0.5454   24590      0
+random  (TF-IDF + LR, reference)      0.9991  0.9981  0.9986   0.9993       5     11
+chrono  level_fatal *                 0.5652  1.0000  0.7222   0.8439    4355      0
+chrono  level_error+                  0.5426  1.0000  0.7035   0.8329    4771      0
+chrono  keyword                       0.2391  1.0000  0.3860   0.6134   18008      0
+chrono  (TF-IDF + LR, reference)      0.9515  0.8913  0.9205   0.9569     257    615
+
+HDFS - rule-based detection (test set; rule selected on validation by macro F1)
+split   rule                               P       R      F1  macroF1      FP     FN
+random  level_warn+                   0.0608  0.4857  0.1081   0.4865   18952   1299
+random  keyword                       0.0778  0.6326  0.1385   0.5027   18952    928
+random  tag_INCOMPLETE_PIPELINE *     0.9989  0.3618  0.5312   0.7609       1   1612
+random  tag_EXCESS_REPLICATION        0.7842  0.3496  0.4836   0.7362     243   1643
+random  tag_HAS_EXCEPTION             0.0778  0.6326  0.1385   0.5027   18952    928
+random  tag_WRITE_FAILURE             1.0000  0.1979  0.3305   0.6593       0   2026
+random  tag_BLOCK_DELETION            0.9568  0.2981  0.4546   0.7219      34   1773
+random  tag_MISSING_ACKNOWLEDGMENT    1.0000  0.3535  0.5224   0.7564       0   1633
+random  tag_ORPHAN_BLOCK              0.0000  0.0000  0.0000   0.4926       0   2526
+random  tags_any                      0.1137  0.9747  0.2037   0.5370   19183     64
+random  (TF-IDF + LR, reference)      0.9741  0.9988  0.9863   0.9929      67      3
+chrono  level_warn+                   1.0000  0.1801  0.3052   0.6499       0    915
+chrono  keyword                       1.0000  0.4498  0.6205   0.8085       0    614
+chrono  tag_INCOMPLETE_PIPELINE       1.0000  0.6971  0.8215   0.9098       0    338
+chrono  tag_EXCESS_REPLICATION        0.4108  0.1631  0.2335   0.6132     261    934
+chrono  tag_HAS_EXCEPTION             1.0000  0.4498  0.6205   0.8085       0    614
+chrono  tag_WRITE_FAILURE             1.0000  0.3817  0.5525   0.7742       0    690
+chrono  tag_BLOCK_DELETION            1.0000  0.0681  0.1275   0.5607       0   1040
+chrono  tag_MISSING_ACKNOWLEDGMENT    1.0000  0.6962  0.8209   0.9095       0    339
+chrono  tag_ORPHAN_BLOCK              0.0000  0.0000  0.0000   0.4967       0   1116
+chrono  tags_any *                    0.7942  0.9023  0.8448   0.9213     261    109
+chrono  (TF-IDF + LR, reference)      0.9377  0.9982  0.9670   0.9833      74      2
+
+BGL - anomaly type identification vs LogHub alert categories (5843 explained sessions, 45 category sets)
+method            types  type purity  cat. purity     NMI     ARI
+llm_signature       232        0.971        0.832   0.811   0.888
+rule_template       463        0.991        0.782   0.798   0.895
