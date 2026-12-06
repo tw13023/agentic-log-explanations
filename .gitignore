@@ -60,3 +60,9 @@ kowledged_base_systems_submission/
 results/screener_chrono/**/*.pth
 results/screener_chrono/**/train*.log
 results/rq2_fair/*.lock
+
+# Round 3 run directories: keep metrics/config/novelty scores in git; large per-session JSONL stay local
+results/round3_runs/*/explanations.jsonl
+results/round3_runs/*/screener_outputs.jsonl
+results_HDFS/round3_runs/*/explanations.jsonl
+results_HDFS/round3_runs/*/screener_outputs.jsonl

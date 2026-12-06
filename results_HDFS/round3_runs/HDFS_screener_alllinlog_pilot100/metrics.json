@@ -1,0 +1,79 @@
+{
+  "config": {
+    "dataset": "HDFS",
+    "log_file": "./logs/HDFS.log",
+    "model_path": "./best_model_HDFS/best_model_HDFS20250804_201746.pth",
+    "top_k": 5,
+    "top_k_anomaly": 4,
+    "top_k_normal": 1,
+    "use_mixed_retrieval": true,
+    "retriever_method": "bm25",
+    "llm_provider": "openai",
+    "llm_model": "gpt-5.1",
+    "llm_temperature": 0.1,
+    "llm_max_tokens": 2048,
+    "patterns_dir": null,
+    "split_protocol": "screener",
+    "verifier_min_keyword_match_ratio": 0.0,
+    "mock_llm": false,
+    "max_sessions": null,
+    "gating_mode": "explain_all",
+    "gating_budget": 1.0
+  },
+  "complete": true,
+  "screener_test": {
+    "sessions": 86260,
+    "tp": 2501,
+    "fp": 14,
+    "fn": 25,
+    "tn": 83720,
+    "macro_precision": 0.997067437158647,
+    "macro_recall": 0.9949678667059041,
+    "macro_f1": 0.9960152873888897
+  },
+  "explanations": {
+    "selected": 100,
+    "done": 100,
+    "missing_or_failed": 0,
+    "verification_passed": 100,
+    "vpr": 1.0,
+    "warning_checks": 47
+  },
+  "signatures": {
+    "unique": 20,
+    "distribution": {
+      "FSDATASET__BLOCK_DELETION_METADATA_MISS": 14,
+      "NAMENODE__INCOMPLETE_PIPELINE": 13,
+      "DATANODE__BLOCK_WRITE_STREAM_READ_FAILURE": 12,
+      "FSDATASET__BLOCK_DELETION_METADATA_MISMATCH": 11,
+      "DATANODE__BLOCK_WRITE_FAILURE": 11,
+      "DATANODE__SERVE_BLOCK_EXCEPTION": 9,
+      "NAMENODE__EXCESS_REPLICATION": 8,
+      "DATANODE__BLOCK_SERVE_EXCEPTION": 5,
+      "NAMENODE__REDUNDANT_STORED_BLOCK": 3,
+      "DATANODE__EMPTY_PACKET_PATTERN": 3,
+      "DATANODE__BLOCK_SERVE_EXCEPTION_EXCESS_REPLICATION": 2,
+      "NAMENODE__ADDSTOREDBLOCK_ORPHAN_BLOCK": 1,
+      "NAMENODE__EXCESS_REPLICATION_CLEANUP": 1,
+      "DATANODE__SERVE_AND_DELETE_BLOCK_FAILURE": 1,
+      "DATANODE__BLOCK_WRITE_TIMEOUT": 1,
+      "DATANODE__BLOCK_SERVE_EXCEPTIONS": 1,
+      "NAMENODE__EXCESS_REPLICATION_INVALIDATION": 1,
+      "DATANODE__SERVE_BLOCK_EXCEPTION_WITH_INVALID_REPLICA": 1,
+      "DATANODE__SERVE_BLOCK_EXCEPTIONS_WITH_INVALID_BLOCK_DELETION": 1,
+      "DATANODE__SERVE_BLOCK_EXCEPTION_WITH_REDUNDANT_REPLICATION": 1
+    }
+  },
+  "tokens": {
+    "prompt_mean": 7700.41,
+    "completion_mean": 648.16,
+    "prompt_total": 770041,
+    "completion_total": 64816
+  },
+  "latency_ms": {
+    "mean": 8270.18860578537,
+    "median": 7861.774921417236,
+    "p95": 11719.491708278656
+  },
+  "cost_usd_table22_price": 1.61071125
+}
