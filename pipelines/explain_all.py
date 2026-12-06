@@ -57,7 +57,7 @@ class PipelineConfig:
     llm_timeout: int = 120
     
     # Patterns (data-driven signature cards)
-    patterns_dir: str = "./patterns"  # directory with {dataset}_patterns.json
+    patterns_dir: Optional[str] = None  # default: ./patterns (legacy) or ./patterns/screener_split
     
     # Output
     output_dir: str = "./results/explanations"
@@ -67,6 +67,9 @@ class PipelineConfig:
     gating_mode: str = "explain_all"  # "explain_all" or "top_k"
     gating_budget: float = 1.0         # fraction of anomalies to explain
     
+    # "screener" = the Screener's own train/val/test split; "legacy" only reproduces Round 1/2 results
+    split_protocol: str = "screener"
+
     # Limits (for testing)
     max_sessions: Optional[int] = None  # None = process all
     session_ids: Optional[List[str]] = None  # Filter to specific session IDs
@@ -135,6 +138,7 @@ class PipelineConfig:
             "llm_temperature": self.llm_temperature,
             "llm_max_tokens": self.llm_max_tokens,
             "patterns_dir": self.patterns_dir,
+            "split_protocol": self.split_protocol,
             "max_sessions": self.max_sessions,
             "gating_mode": self.gating_mode,
             "gating_budget": self.gating_budget,
@@ -292,12 +296,15 @@ class ExplainAllPipeline:
         # 1. Data Loader
         print(f"\n[1/6] Loading {self.config.dataset} data...")
         if self.config.dataset.upper() == "BGL":
-            self.data_loader = BGLDataLoader(log_file=self.config.log_file)
+            self.data_loader = BGLDataLoader(
+                log_file=self.config.log_file, split_protocol=self.config.split_protocol
+            )
         else:
             # For HDFS, need label file too
             self.data_loader = HDFSDataLoader(
                 log_file=self.config.log_file,
-                label_file="./logs/anomaly_label_HDFS.csv"
+                label_file="./logs/anomaly_label_HDFS.csv",
+                split_protocol=self.config.split_protocol,
             )
         self.data_loader.load()
         self.data_loader.print_stats()
@@ -309,13 +316,22 @@ class ExplainAllPipeline:
             model_path=self.config.model_path
         )
         
-        # 3. Evidence Store
+        # 3. Evidence Store (train split only; a cached store is reused only if it was built from this train split)
         print(f"\n[3/6] Building Evidence Store...")
-        evidence_path = Path(self.config.output_dir) / f"evidence_store_{self.config.dataset}.json"
+        suffix = "" if self.config.split_protocol == "legacy" else f"_{self.config.split_protocol}"
+        evidence_path = Path(self.config.output_dir) / f"evidence_store_{self.config.dataset}{suffix}.json"
+        train_ids = {s.session_id for s in self.data_loader.get_train()}
         if evidence_path.exists():
             print(f"  Loading from {evidence_path}")
             self.evidence_store = EvidenceStore(self.config.dataset)
             self.evidence_store.load(str(evidence_path))
+            cached_ids = {d.session_id for d in self.evidence_store.get_documents_by_type("session")}
+            if cached_ids != train_ids:
+                raise RuntimeError(
+                    f"[FAIL] {evidence_path} was not built from the current '{self.config.split_protocol}' train "
+                    f"split ({len(cached_ids - train_ids):,} extra, {len(train_ids - cached_ids):,} missing "
+                    f"sessions). Delete or move it to rebuild."
+                )
         else:
             self.evidence_store = build_evidence_store(
                 self.data_loader,
@@ -383,14 +399,22 @@ class ExplainAllPipeline:
         signature cards are included in the BM25 index and can be retrieved.
         """
         dataset = self.config.dataset.lower()
-        patterns_file = Path(self.config.patterns_dir) / f"{dataset}_patterns.json"
+        patterns_dir = self.config.patterns_dir or (
+            "./patterns" if self.config.split_protocol == "legacy" else f"./patterns/{self.config.split_protocol}_split"
+        )
+        patterns_file = Path(patterns_dir) / f"{dataset}_patterns.json"
         
         if not patterns_file.exists():
+            if self.config.split_protocol != "legacy":
+                raise FileNotFoundError(
+                    f"[FAIL] {patterns_file} missing. Signature cards must be derived from the "
+                    f"'{self.config.split_protocol}' train split (notebooks/05_signature_audit.ipynb)."
+                )
             print(f"\n[SIG] No patterns file found at {patterns_file} -- skipping signature cards")
             return
         
         print(f"\n[SIG] Loading signature cards from {patterns_file}...")
-        with open(patterns_file, 'r') as f:
+        with open(patterns_file, 'r', encoding='utf-8') as f:
             patterns = json.load(f)
         for pattern_id, info in patterns.items():
             # BGL uses 'fingerprint', HDFS uses 'merge_key'

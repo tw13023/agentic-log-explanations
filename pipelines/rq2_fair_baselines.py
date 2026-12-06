@@ -212,11 +212,11 @@ class Context:
         log(f"[{ds}] sample: {len(self.sample_ids)} sessions", out_log)
         if ds == "BGL":
             loader = BGLDataLoader(log_file=str(REPO_ROOT / "logs" / "BGL.log"), windows_size=10, step_size=10,
-                                   train_ratio=0.7).load()
+                                   train_ratio=0.7, split_protocol="legacy").load()
         else:
             loader = HDFSDataLoader(log_file=str(REPO_ROOT / "logs" / "HDFS.log"),
                                     label_file=str(REPO_ROOT / "logs" / "anomaly_label_HDFS.csv"),
-                                    train_ratio=0.7).load()
+                                    train_ratio=0.7, split_protocol="legacy").load()
         self.sessions = {s.session_id: s for s in loader.get_sessions()}
         self.store = EvidenceStore(ds).load(str(STORE[ds]))
         self.docs = {d.evidence_id: d for d in self.store.documents}
@@ -544,10 +544,10 @@ def judge(args):
         return 0
     if ds == "BGL":
         loader = BGLDataLoader(log_file=str(REPO_ROOT / "logs" / "BGL.log"), windows_size=10, step_size=10,
-                               train_ratio=0.7).load()
+                               train_ratio=0.7, split_protocol="legacy").load()
     else:
         loader = HDFSDataLoader(log_file=str(REPO_ROOT / "logs" / "HDFS.log"),
-                                label_file=str(REPO_ROOT / "logs" / "anomaly_label_HDFS.csv"), train_ratio=0.7).load()
+                                label_file=str(REPO_ROOT / "logs" / "anomaly_label_HDFS.csv"), train_ratio=0.7, split_protocol="legacy").load()
     sid_to_lines = {s.session_id: s.lines for s in loader.get_sessions()}
     for cond in args.conditions:
         records = condition_records(ds, cond, out_dir)

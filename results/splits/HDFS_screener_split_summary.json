@@ -1,0 +1,82 @@
+{
+  "dataset": "HDFS",
+  "split_protocol": "screener",
+  "created": "2026-12-06T11:01:11",
+  "checks": [
+    {
+      "ok": true,
+      "check": "loader split == notebook-code split for all 575,061 sessions"
+    },
+    {
+      "ok": true,
+      "check": "per-class counts == notebook output {'train': (390755, 11787), 'val': (83734, 2525), 'test': (83734, 2526)}"
+    },
+    {
+      "ok": true,
+      "check": "train, val and test are pairwise disjoint"
+    },
+    {
+      "ok": true,
+      "check": "evidence store: 402,542 source sessions, all train, none val/test"
+    },
+    {
+      "ok": true,
+      "check": "legacy protocol reproduces the frozen run (2,527 queries in legacy test, 412 cited evidence sessions in legacy train)"
+    }
+  ],
+  "splits": {
+    "train": {
+      "total": 402542,
+      "normal": 390755,
+      "anomalous": 11787,
+      "sha256_sorted_ids": "d6c0cb04f03e4a222380b8b63f6f80be229a12989e3c87cbd946f3d1a77ef3b9"
+    },
+    "val": {
+      "total": 86259,
+      "normal": 83734,
+      "anomalous": 2525,
+      "sha256_sorted_ids": "b6fb667c7ea0e17677a4bc1067da907b5c91d8dd4585a0d0bbb7ea80bd625b8d"
+    },
+    "test": {
+      "total": 86260,
+      "normal": 83734,
+      "anomalous": 2526,
+      "sha256_sorted_ids": "19e604b6d05b5248a49225729820498bdff58a3fd07d8df870e63f634ca48913"
+    }
+  },
+  "legacy_test_vs_unified": {
+    "train": {
+      "all": 60453,
+      "anomalous": 1738
+    },
+    "val": {
+      "all": 12853,
+      "anomalous": 384
+    },
+    "test": {
+      "all": 12954,
+      "anomalous": 404
+    },
+    "legacy_test_total": 86260,
+    "legacy_test_anomalous": 2526
+  },
+  "frozen_queries_in_unified": {
+    "val": 382,
+    "test": 402,
+    "train": 1743
+  },
+  "frozen_evidence_in_unified": {
+    "train": 302,
+    "val": 57,
+    "test": 53
+  },
+  "hdfs_session_content": {
+    "unified_sessions": 575061,
+    "legacy_sessions": 575061,
+    "sessions_with_different_lines": 0,
+    "frozen_queries_with_different_lines": 0
+  },
+  "manifest": "results/splits/HDFS_screener_split_manifest.csv.gz",
+  "manifest_sha256": "82a54a5bb8e59b2d83c42a45d3a416451215342bfe608a187b29a6d5cf0ae776",
+  "all_checks_ok": true
+}

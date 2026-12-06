@@ -338,7 +338,7 @@ Input files (all committed to this repository):
 
 | Module | Purpose |
 |--------|---------|
-| **DataLoader** | Loads raw logs into `Session` objects. BGL uses sliding windows; HDFS groups by block ID. Stratified train/val/test split. |
+| **DataLoader** | Loads raw logs into `Session` objects. BGL uses sliding windows; HDFS groups by block ID. Uses the Screener's own stratified 70/15/15 split (`split_protocol="screener"`, default; verified by `pipelines/build_split_manifest.py`). `split_protocol="legacy"` only reproduces the Round 1/2 results. |
 | **Normalizer** | Replaces dynamic values (IPs, hex, paths, timestamps, block IDs) with placeholders for pattern-level RAG matching. Dataset-specific patterns. |
 | **Screener** | AllLinLog model wrapper — Linformer encoder with GPT-4 BPE tokenization. Returns predictions, probabilities, and confidence margins. |
 | **EvidenceStore** | Builds RAG corpus from train-split sessions and signature cards. Serializable to JSON. |

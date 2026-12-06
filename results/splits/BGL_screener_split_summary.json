@@ -1,0 +1,76 @@
+{
+  "dataset": "BGL",
+  "split_protocol": "screener",
+  "created": "2026-12-06T10:59:26",
+  "checks": [
+    {
+      "ok": true,
+      "check": "loader split == notebook-code split for all 474,796 sessions"
+    },
+    {
+      "ok": true,
+      "check": "per-class counts == notebook output {'train': (305042, 27315), 'val': (65366, 5853), 'test': (65366, 5854)}"
+    },
+    {
+      "ok": true,
+      "check": "train, val and test are pairwise disjoint"
+    },
+    {
+      "ok": true,
+      "check": "evidence store: 332,357 source sessions, all train, none val/test"
+    },
+    {
+      "ok": true,
+      "check": "legacy protocol reproduces the frozen run (5,850 queries in legacy test, 6,801 cited evidence sessions in legacy train)"
+    }
+  ],
+  "splits": {
+    "train": {
+      "total": 332357,
+      "normal": 305042,
+      "anomalous": 27315,
+      "sha256_sorted_ids": "b3faf636b1c0efe404a3823b1976bbf0b925be238d184d7f1d3274456a76d18b"
+    },
+    "val": {
+      "total": 71219,
+      "normal": 65366,
+      "anomalous": 5853,
+      "sha256_sorted_ids": "dffb8fbfdbeaf7d816954f7c8d26a474c19ed25eaed64616078bf4be17153cc4"
+    },
+    "test": {
+      "total": 71220,
+      "normal": 65366,
+      "anomalous": 5854,
+      "sha256_sorted_ids": "c4fb4cfe1c4685d8c9d031e23a0d911fee17e03de4de64425c3540e94e4f8a3c"
+    }
+  },
+  "legacy_test_vs_unified": {
+    "train": {
+      "all": 49802,
+      "anomalous": 4121
+    },
+    "val": {
+      "all": 10768,
+      "anomalous": 893
+    },
+    "test": {
+      "all": 10651,
+      "anomalous": 840
+    },
+    "legacy_test_total": 71221,
+    "legacy_test_anomalous": 5854
+  },
+  "frozen_queries_in_unified": {
+    "train": 4123,
+    "val": 887,
+    "test": 840
+  },
+  "frozen_evidence_in_unified": {
+    "train": 4762,
+    "val": 990,
+    "test": 1049
+  },
+  "manifest": "results/splits/BGL_screener_split_manifest.csv.gz",
+  "manifest_sha256": "097094ee1689be70e0f815c953931089d9e89cdc7e2c82b209e21c3d4d1acc82",
+  "all_checks_ok": true
+}

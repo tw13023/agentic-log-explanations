@@ -172,7 +172,7 @@ def main():
     print("[1/7] Loading BGL data loader (~475k sessions, takes ~2 min)...")
     bgl_loader = BGLDataLoader(
         log_file=str(PROJECT_ROOT / 'logs' / 'BGL.log'),
-        windows_size=10, step_size=10, train_ratio=0.7,
+        windows_size=10, step_size=10, train_ratio=0.7, split_protocol="legacy",
     )
     bgl_loader.load()
     bgl_sid_to_lines = {s.session_id: s.lines for s in bgl_loader.get_sessions()}
@@ -182,7 +182,7 @@ def main():
     hdfs_loader = HDFSDataLoader(
         log_file=str(PROJECT_ROOT / 'logs' / 'HDFS.log'),
         label_file=str(PROJECT_ROOT / 'logs' / 'anomaly_label_HDFS.csv'),
-        train_ratio=0.7,
+        train_ratio=0.7, split_protocol="legacy",
     )
     hdfs_loader.load()
     hdfs_sid_to_lines = {s.session_id: s.lines for s in hdfs_loader.get_sessions()}

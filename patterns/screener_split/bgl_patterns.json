@@ -1,0 +1,649 @@
+{
+  "bgl_auto_01": {
+    "name": "KERNEL__DATA_TLB_ERROR",
+    "description": "Data TLB (translation lookaside buffer) error interrupt (11067 sessions)",
+    "keywords": [
+      "data",
+      "error",
+      "fatal",
+      "interrupt",
+      "tlb"
+    ],
+    "patterns": [
+      "\\bdata\\b",
+      "\\berror\\b",
+      "\\bfatal\\b",
+      "\\binterrupt\\b",
+      "tlb"
+    ],
+    "frequency": 11067,
+    "fingerprint": "data+error+fatal+interrupt+tlb"
+  },
+  "bgl_auto_02": {
+    "name": "KERNEL__DATA_STORAGE_INTERRUPT",
+    "description": "Data storage interrupt \u2014 memory/bus fault (5150 sessions)",
+    "keywords": [
+      "data",
+      "fatal",
+      "interrupt",
+      "storage"
+    ],
+    "patterns": [
+      "\\bdata\\b",
+      "\\bfatal\\b",
+      "\\binterrupt\\b",
+      "\\bstorage\\b"
+    ],
+    "frequency": 5150,
+    "fingerprint": "data+fatal+interrupt+storage"
+  },
+  "bgl_auto_03": {
+    "name": "APP__CIOD_SOCKET_ERROR",
+    "description": "CIOD stream socket communication failure (4522 sessions)",
+    "keywords": [
+      "app",
+      "been",
+      "ciod",
+      "ciostream",
+      "error",
+      "fatal",
+      "has",
+      "message",
+      "prefix",
+      "reading",
+      "socket"
+    ],
+    "patterns": [
+      "app",
+      "\\bbeen\\b",
+      "\\bciod\\b",
+      "\\bciostream\\b",
+      "\\berror\\b"
+    ],
+    "frequency": 4522,
+    "fingerprint": "app+been+ciod+ciostream+error+fatal+has+message+prefix+reading+socket"
+  },
+  "bgl_auto_04": {
+    "name": "KERNEL__FATAL_ERROR",
+    "description": "Fatal error \u2014 unrecoverable fault (3901 sessions)",
+    "keywords": [
+      "fatal"
+    ],
+    "patterns": [
+      "\\bfatal\\b"
+    ],
+    "frequency": 3901,
+    "fingerprint": "fatal"
+  },
+  "bgl_auto_05": {
+    "name": "KERNEL__HARDWARE_ERROR",
+    "description": "Hardware error detected (650 sessions)",
+    "keywords": [
+      "error",
+      "fatal"
+    ],
+    "patterns": [
+      "\\berror\\b",
+      "\\bfatal\\b"
+    ],
+    "frequency": 650,
+    "fingerprint": "error+fatal"
+  },
+  "bgl_auto_06": {
+    "name": "APP__CIOD_SOCKET_ERROR",
+    "description": "CIOD stream socket communication failure (424 sessions)",
+    "keywords": [
+      "app",
+      "ciod",
+      "ciostream",
+      "fatal",
+      "message",
+      "prefix",
+      "socket"
+    ],
+    "patterns": [
+      "app",
+      "\\bciod\\b",
+      "\\bciostream\\b",
+      "\\bfatal\\b",
+      "\\bmessage\\b"
+    ],
+    "frequency": 424,
+    "fingerprint": "app+ciod+ciostream+fatal+message+prefix+socket"
+  },
+  "bgl_auto_07": {
+    "name": "APP__CIOD_ERROR",
+    "description": "CIOD (compute I/O daemon) error (384 sessions)",
+    "keywords": [
+      "app",
+      "ciod",
+      "error",
+      "fatal"
+    ],
+    "patterns": [
+      "app",
+      "\\bciod\\b",
+      "\\berror\\b",
+      "\\bfatal\\b"
+    ],
+    "frequency": 384,
+    "fingerprint": "app+ciod+error+fatal"
+  },
+  "bgl_auto_08": {
+    "name": "KERNEL__FATAL_MESSAGE",
+    "description": "Fatal message \u2014 unrecoverable error reported (363 sessions)",
+    "keywords": [
+      "fatal",
+      "message"
+    ],
+    "patterns": [
+      "\\bfatal\\b",
+      "\\bmessage\\b"
+    ],
+    "frequency": 363,
+    "fingerprint": "fatal+message"
+  },
+  "bgl_auto_09": {
+    "name": "APP__CIOD_SOCKET_ERROR",
+    "description": "CIOD stream socket communication failure (319 sessions)",
+    "keywords": [
+      "app",
+      "ciod",
+      "ciostream",
+      "error",
+      "fatal",
+      "message",
+      "prefix",
+      "reading",
+      "socket"
+    ],
+    "patterns": [
+      "app",
+      "\\bciod\\b",
+      "\\bciostream\\b",
+      "\\berror\\b",
+      "\\bfatal\\b"
+    ],
+    "frequency": 319,
+    "fingerprint": "app+ciod+ciostream+error+fatal+message+prefix+reading+socket"
+  },
+  "bgl_auto_10": {
+    "name": "KERNEL__PROGRAM_INTERRUPT",
+    "description": "Program interrupt exception (226 sessions)",
+    "keywords": [
+      "error",
+      "fatal",
+      "interrupt"
+    ],
+    "patterns": [
+      "\\berror\\b",
+      "\\bfatal\\b",
+      "\\binterrupt\\b"
+    ],
+    "frequency": 226,
+    "fingerprint": "error+fatal+interrupt"
+  },
+  "bgl_auto_11": {
+    "name": "KERNEL__DATA_INTERRUPT",
+    "description": "Data interrupt \u2014 memory or bus error (50 sessions)",
+    "keywords": [
+      "data",
+      "error",
+      "fatal",
+      "interrupt"
+    ],
+    "patterns": [
+      "\\bdata\\b",
+      "\\berror\\b",
+      "\\bfatal\\b",
+      "\\binterrupt\\b"
+    ],
+    "frequency": 50,
+    "fingerprint": "data+error+fatal+interrupt"
+  },
+  "bgl_auto_12": {
+    "name": "KERNEL__PROGRAM_INTERRUPT",
+    "description": "Program interrupt exception (44 sessions)",
+    "keywords": [
+      "fatal",
+      "interrupt"
+    ],
+    "patterns": [
+      "\\bfatal\\b",
+      "\\binterrupt\\b"
+    ],
+    "frequency": 44,
+    "fingerprint": "fatal+interrupt"
+  },
+  "bgl_auto_13": {
+    "name": "KERNEL__CIOD_SOCKET_ERROR",
+    "description": "CIOD stream socket communication failure (34 sessions)",
+    "keywords": [
+      "app",
+      "been",
+      "ciod",
+      "ciostream",
+      "error",
+      "fatal",
+      "has",
+      "interrupt",
+      "message",
+      "prefix",
+      "reading",
+      "socket"
+    ],
+    "patterns": [
+      "app",
+      "\\bbeen\\b",
+      "\\bciod\\b",
+      "\\bciostream\\b",
+      "\\berror\\b"
+    ],
+    "frequency": 34,
+    "fingerprint": "app+been+ciod+ciostream+error+fatal+has+interrupt+message+prefix+reading+socket"
+  },
+  "bgl_auto_14": {
+    "name": "APP__CIOD_ERROR",
+    "description": "CIOD (compute I/O daemon) error (13 sessions)",
+    "keywords": [
+      "ciod",
+      "fatal"
+    ],
+    "patterns": [
+      "\\bciod\\b",
+      "\\bfatal\\b"
+    ],
+    "frequency": 13,
+    "fingerprint": "ciod+fatal"
+  },
+  "bgl_auto_15": {
+    "name": "KERNEL__DATA_TLB_ERROR",
+    "description": "Data TLB (translation lookaside buffer) error interrupt (12 sessions)",
+    "keywords": [
+      "data",
+      "error",
+      "fatal",
+      "interrupt",
+      "message",
+      "tlb"
+    ],
+    "patterns": [
+      "\\bdata\\b",
+      "\\berror\\b",
+      "\\bfatal\\b",
+      "\\binterrupt\\b",
+      "\\bmessage\\b"
+    ],
+    "frequency": 12,
+    "fingerprint": "data+error+fatal+interrupt+message+tlb"
+  },
+  "bgl_auto_16": {
+    "name": "KERNEL__CIOD_SOCKET_ERROR",
+    "description": "CIOD stream socket communication failure (11 sessions)",
+    "keywords": [
+      "app",
+      "been",
+      "ciod",
+      "ciostream",
+      "data",
+      "error",
+      "fatal",
+      "has",
+      "interrupt",
+      "message",
+      "prefix",
+      "reading",
+      "socket"
+    ],
+    "patterns": [
+      "app",
+      "\\bbeen\\b",
+      "\\bciod\\b",
+      "\\bciostream\\b",
+      "\\bdata\\b"
+    ],
+    "frequency": 11,
+    "fingerprint": "app+been+ciod+ciostream+data+error+fatal+has+interrupt+message+prefix+reading+socket"
+  },
+  "bgl_auto_17": {
+    "name": "KERNEL__FATAL_MESSAGE",
+    "description": "Fatal message \u2014 unrecoverable error reported (11 sessions)",
+    "keywords": [
+      "error",
+      "fatal",
+      "message"
+    ],
+    "patterns": [
+      "\\berror\\b",
+      "\\bfatal\\b",
+      "\\bmessage\\b"
+    ],
+    "frequency": 11,
+    "fingerprint": "error+fatal+message"
+  },
+  "bgl_auto_18": {
+    "name": "KERNEL__HARDWARE_ERROR",
+    "description": "Hardware error detected (10 sessions)",
+    "keywords": [
+      "error",
+      "fatal",
+      "socket"
+    ],
+    "patterns": [
+      "\\berror\\b",
+      "\\bfatal\\b",
+      "\\bsocket\\b"
+    ],
+    "frequency": 10,
+    "fingerprint": "error+fatal+socket"
+  },
+  "bgl_auto_19": {
+    "name": "APP__CIOD_SOCKET_ERROR",
+    "description": "CIOD stream socket communication failure (10 sessions)",
+    "keywords": [
+      "app",
+      "been",
+      "ciod",
+      "ciostream",
+      "data",
+      "error",
+      "fatal",
+      "has",
+      "message",
+      "prefix",
+      "reading",
+      "socket"
+    ],
+    "patterns": [
+      "app",
+      "\\bbeen\\b",
+      "\\bciod\\b",
+      "\\bciostream\\b",
+      "\\bdata\\b"
+    ],
+    "frequency": 10,
+    "fingerprint": "app+been+ciod+ciostream+data+error+fatal+has+message+prefix+reading+socket"
+  },
+  "bgl_auto_20": {
+    "name": "APP__CIOD_ERROR",
+    "description": "CIOD (compute I/O daemon) error (9 sessions)",
+    "keywords": [
+      "ciod",
+      "error",
+      "fatal"
+    ],
+    "patterns": [
+      "\\bciod\\b",
+      "\\berror\\b",
+      "\\bfatal\\b"
+    ],
+    "frequency": 9,
+    "fingerprint": "ciod+error+fatal"
+  },
+  "bgl_auto_21": {
+    "name": "MMCS__CIOD_SOCKET_ERROR",
+    "description": "CIOD socket error (8 sessions)",
+    "keywords": [
+      "been",
+      "ciod",
+      "data",
+      "error",
+      "fatal",
+      "has",
+      "socket"
+    ],
+    "patterns": [
+      "\\bbeen\\b",
+      "\\bciod\\b",
+      "\\bdata\\b",
+      "\\berror\\b",
+      "\\bfatal\\b"
+    ],
+    "frequency": 8,
+    "fingerprint": "been+ciod+data+error+fatal+has+socket"
+  },
+  "bgl_auto_22": {
+    "name": "APP__CIOD_ERROR",
+    "description": "CIOD (compute I/O daemon) error (7 sessions)",
+    "keywords": [
+      "app",
+      "ciod",
+      "fatal"
+    ],
+    "patterns": [
+      "app",
+      "\\bciod\\b",
+      "\\bfatal\\b"
+    ],
+    "frequency": 7,
+    "fingerprint": "app+ciod+fatal"
+  },
+  "bgl_auto_23": {
+    "name": "KERNEL__CIOD_SOCKET_ERROR",
+    "description": "CIOD stream socket communication failure (6 sessions)",
+    "keywords": [
+      "app",
+      "ciod",
+      "ciostream",
+      "error",
+      "fatal",
+      "message",
+      "prefix",
+      "socket"
+    ],
+    "patterns": [
+      "app",
+      "\\bciod\\b",
+      "\\bciostream\\b",
+      "\\berror\\b",
+      "\\bfatal\\b"
+    ],
+    "frequency": 6,
+    "fingerprint": "app+ciod+ciostream+error+fatal+message+prefix+socket"
+  },
+  "bgl_auto_24": {
+    "name": "KERNEL__DATA_ERROR",
+    "description": "Data error \u2014 correctable or uncorrectable memory fault (5 sessions)",
+    "keywords": [
+      "data",
+      "error",
+      "fatal"
+    ],
+    "patterns": [
+      "\\bdata\\b",
+      "\\berror\\b",
+      "\\bfatal\\b"
+    ],
+    "frequency": 5,
+    "fingerprint": "data+error+fatal"
+  },
+  "bgl_auto_25": {
+    "name": "APP__CIOD_ERROR",
+    "description": "CIOD (compute I/O daemon) error (4 sessions)",
+    "keywords": [
+      "ciod",
+      "data",
+      "error",
+      "fatal",
+      "interrupt"
+    ],
+    "patterns": [
+      "\\bciod\\b",
+      "\\bdata\\b",
+      "\\berror\\b",
+      "\\bfatal\\b",
+      "\\binterrupt\\b"
+    ],
+    "frequency": 4,
+    "fingerprint": "ciod+data+error+fatal+interrupt"
+  },
+  "bgl_auto_26": {
+    "name": "KERNEL__HARDWARE_ERROR",
+    "description": "Hardware error detected (4 sessions)",
+    "keywords": [
+      "error"
+    ],
+    "patterns": [
+      "\\berror\\b"
+    ],
+    "frequency": 4,
+    "fingerprint": "error"
+  },
+  "bgl_auto_27": {
+    "name": "APP__PROGRAM_INTERRUPT",
+    "description": "Program interrupt exception (4 sessions)",
+    "keywords": [
+      "app",
+      "error",
+      "fatal",
+      "interrupt"
+    ],
+    "patterns": [
+      "app",
+      "\\berror\\b",
+      "\\bfatal\\b",
+      "\\binterrupt\\b"
+    ],
+    "frequency": 4,
+    "fingerprint": "app+error+fatal+interrupt"
+  },
+  "bgl_auto_28": {
+    "name": "APP__CIOD_ERROR",
+    "description": "CIOD (compute I/O daemon) error (4 sessions)",
+    "keywords": [
+      "ciod"
+    ],
+    "patterns": [
+      "\\bciod\\b"
+    ],
+    "frequency": 4,
+    "fingerprint": "ciod"
+  },
+  "bgl_auto_29": {
+    "name": "KERNEL__HARDWARE_ERROR",
+    "description": "Hardware error detected (3 sessions)",
+    "keywords": [
+      "been",
+      "error",
+      "fatal",
+      "has",
+      "socket"
+    ],
+    "patterns": [
+      "\\bbeen\\b",
+      "\\berror\\b",
+      "\\bfatal\\b",
+      "has",
+      "\\bsocket\\b"
+    ],
+    "frequency": 3,
+    "fingerprint": "been+error+fatal+has+socket"
+  },
+  "bgl_auto_30": {
+    "name": "KERNEL__CIOD_MESSAGE_ERROR",
+    "description": "CIOD message prefix read/write error (3 sessions)",
+    "keywords": [
+      "ciod",
+      "fatal",
+      "message"
+    ],
+    "patterns": [
+      "\\bciod\\b",
+      "\\bfatal\\b",
+      "\\bmessage\\b"
+    ],
+    "frequency": 3,
+    "fingerprint": "ciod+fatal+message"
+  },
+  "bgl_auto_31": {
+    "name": "KERNEL__FATAL_MESSAGE",
+    "description": "Fatal message \u2014 unrecoverable error reported (3 sessions)",
+    "keywords": [
+      "data",
+      "fatal",
+      "message"
+    ],
+    "patterns": [
+      "\\bdata\\b",
+      "\\bfatal\\b",
+      "\\bmessage\\b"
+    ],
+    "frequency": 3,
+    "fingerprint": "data+fatal+message"
+  },
+  "bgl_auto_32": {
+    "name": "KERNEL__DATA_ERROR",
+    "description": "Data error \u2014 correctable or uncorrectable memory fault (3 sessions)",
+    "keywords": [
+      "been",
+      "data",
+      "error",
+      "has"
+    ],
+    "patterns": [
+      "\\bbeen\\b",
+      "\\bdata\\b",
+      "\\berror\\b",
+      "has"
+    ],
+    "frequency": 3,
+    "fingerprint": "been+data+error+has"
+  },
+  "bgl_auto_33": {
+    "name": "KERNEL__CIOD_SIGNAL_DELIVERED",
+    "description": "CIOD signal delivered \u2014 process killed or interrupted (3 sessions)",
+    "keywords": [
+      "been",
+      "ciod",
+      "data",
+      "error",
+      "fatal",
+      "has"
+    ],
+    "patterns": [
+      "\\bbeen\\b",
+      "\\bciod\\b",
+      "\\bdata\\b",
+      "\\berror\\b",
+      "\\bfatal\\b"
+    ],
+    "frequency": 3,
+    "fingerprint": "been+ciod+data+error+fatal+has"
+  },
+  "bgl_auto_34": {
+    "name": "KERNEL__DATA_INTERRUPT",
+    "description": "Data interrupt \u2014 memory or bus error (3 sessions)",
+    "keywords": [
+      "data",
+      "fatal",
+      "interrupt"
+    ],
+    "patterns": [
+      "\\bdata\\b",
+      "\\bfatal\\b",
+      "\\binterrupt\\b"
+    ],
+    "frequency": 3,
+    "fingerprint": "data+fatal+interrupt"
+  },
+  "bgl_auto_35": {
+    "name": "APP__CIOD_ERROR",
+    "description": "CIOD (compute I/O daemon) error (3 sessions)",
+    "keywords": [
+      "app",
+      "ciod",
+      "error",
+      "fatal",
+      "interrupt"
+    ],
+    "patterns": [
+      "app",
+      "\\bciod\\b",
+      "\\berror\\b",
+      "\\bfatal\\b",
+      "\\binterrupt\\b"
+    ],
+    "frequency": 3,
+    "fingerprint": "app+ciod+error+fatal+interrupt"
+  }
+}

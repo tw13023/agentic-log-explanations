@@ -86,10 +86,10 @@ def load_jsonl(p):
 def sessions(ds):
     if ds == "BGL":
         loader = BGLDataLoader(log_file=str(ROOT / "logs" / "BGL.log"), windows_size=10, step_size=10,
-                               train_ratio=0.7).load()
+                               train_ratio=0.7, split_protocol="legacy").load()
     else:
         loader = HDFSDataLoader(log_file=str(ROOT / "logs" / "HDFS.log"),
-                                label_file=str(ROOT / "logs" / "anomaly_label_HDFS.csv"), train_ratio=0.7).load()
+                                label_file=str(ROOT / "logs" / "anomaly_label_HDFS.csv"), train_ratio=0.7, split_protocol="legacy").load()
     return {s.session_id: s.lines for s in loader.get_sessions()}
 
 
