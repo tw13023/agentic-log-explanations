@@ -1,0 +1,154 @@
+RQ2 fair baselines - BGL (n = 389 sample sessions; judge GPT-4.1, paper prompt)
+======================================================================================================================
+Condition                     Faith.  Support Claims/s    Obs    Pat    Con     GB E1-4 cite  E5 cite Phantom  $/sess
+----------------------------------------------------------------------------------------------------------------------
+RAG-on (Round 3)        0.715 +/-0.22    0.715     3.00   0.85   0.95   0.34  0.667     0.333    0.333       0       -
+no-RAG (Round 3)        0.596 +/-0.15    0.596     3.00   0.89   0.90   0.00  0.000     0.000    0.333     389  0.0098
+C1 no-RAG, E0-only      0.872 +/-0.22    0.872     3.00   0.86   0.87   0.89  0.000     0.000    0.000       0  0.0105
+C2 no-RAG, omit         0.907 +/-0.29    0.907     1.00   0.91      -      -  0.000     0.000    0.000       0  0.0076
+C3 random evidence      0.694 +/-0.24    0.694     3.00   0.88   0.79   0.40  0.667     0.333    0.333       0  0.0176
+C4 E1-E4 only           0.849 +/-0.21    0.849     3.00   0.88   0.91   0.72  0.442     0.442    0.000       0  0.0170
+C5 E5 only              0.680 +/-0.23    0.684     2.87   0.86   0.85   0.37  0.357     0.000    0.350       0  0.0116
+C7 rule retrieval       0.769 +/-0.23    0.769     3.00   0.88   0.89   0.53  0.667     0.333    0.333       0  0.0179
+C8 RAG, omit            0.736 +/-0.21    0.736     3.00   0.87   0.94   0.40  0.667     0.333    0.333       0  0.0184
+----------------------------------------------------------------------------------------------------------------------
+Paired per-session faithfulness difference (condition - reference), bootstrap 95% CI, Wilcoxon signed-rank, Holm-corrected
+Condition                               vs RAG-on (Round 3)                  vs no-RAG (Round 3)
+C1 no-RAG, E0-only          +0.158 [+0.130,+0.185] p=<0.001      +0.277 [+0.255,+0.298] p=<0.001
+C2 no-RAG, omit             +0.193 [+0.160,+0.225] p=<0.001      +0.312 [+0.283,+0.339] p=<0.001
+C3 random evidence           -0.021 [-0.050,+0.008] p=0.590      +0.099 [+0.073,+0.124] p=<0.001
+C4 E1-E4 only               +0.135 [+0.108,+0.162] p=<0.001      +0.254 [+0.231,+0.275] p=<0.001
+C5 E5 only                   -0.035 [-0.063,-0.008] p=0.264      +0.084 [+0.060,+0.108] p=<0.001
+C7 rule retrieval           +0.055 [+0.027,+0.081] p=<0.001      +0.174 [+0.150,+0.198] p=<0.001
+C8 RAG, omit                 +0.021 [-0.003,+0.047] p=0.264      +0.141 [+0.117,+0.164] p=<0.001
+Sensitivity, vs RAG-on on sessions with reproduced full-run E1-E5 (388/389; uncorrected p):
+  C3 random evidence   n=388  -0.021 [-0.051,+0.009] p=0.590
+  C4 E1-E4 only        n=388  +0.134 [+0.107,+0.162] p=<0.001
+  C5 E5 only           n=388  -0.035 [-0.062,-0.008] p=0.088
+  C7 rule retrieval    n=388  +0.055 [+0.027,+0.082] p=<0.001
+  C8 RAG, omit         n=388  +0.021 [-0.003,+0.047] p=0.092
+Claim-type support, paired difference vs RAG-on (condition - RAG-on), bootstrap 95% CI, Wilcoxon p Holm-corrected over 26 tests (no-RAG (Round 3) row: uncorrected)
+Condition                                     observation                      pattern_match                           contrast              obs+pat (no contrast)
+no-RAG (Round 3)             +0.036 [+0.00,+0.07] p=0.052       -0.049 [-0.09,-0.01] p=0.009      -0.344 [-0.39,-0.30] p=<0.001       -0.006 [-0.03,+0.02] p=0.629
+C1 no-RAG, E0-only           +0.003 [-0.04,+0.04] p=1.000       -0.077 [-0.12,-0.04] p=0.001      +0.548 [+0.49,+0.61] p=<0.001       -0.037 [-0.07,-0.01] p=0.151
+C2 no-RAG, omit              +0.054 [+0.02,+0.09] p=0.074                                  -                                  -       +0.008 [-0.02,+0.04] p=1.000
+C3 random evidence           +0.031 [-0.01,+0.07] p=1.000      -0.152 [-0.20,-0.11] p=<0.001       +0.059 [-0.01,+0.12] p=0.996       -0.060 [-0.09,-0.03] p=0.002
+C4 E1-E4 only                +0.023 [-0.01,+0.06] p=1.000       -0.021 [-0.05,+0.01] p=1.000      +0.389 [+0.32,+0.46] p=<0.001       +0.002 [-0.02,+0.03] p=1.000
+C5 E5 only                   +0.005 [-0.04,+0.05] p=1.000      -0.098 [-0.14,-0.05] p=<0.001       +0.023 [-0.03,+0.08] p=1.000       -0.042 [-0.07,-0.01] p=0.084
+C7 rule retrieval            +0.028 [-0.01,+0.06] p=1.000       -0.051 [-0.09,-0.02] p=0.074      +0.188 [+0.13,+0.25] p=<0.001       -0.012 [-0.04,+0.01] p=1.000
+C8 RAG, omit                 +0.018 [-0.02,+0.05] p=1.000       -0.008 [-0.03,+0.02] p=1.000       +0.054 [-0.00,+0.11] p=0.996       +0.005 [-0.02,+0.03] p=1.000
+Claim-type presence (share of sessions with >= 1 claim of the type) and contrast wording
+Condition                 obs    pat    con   con normal-wording w/o E5  judge YES
+RAG-on (Round 3)         1.00   1.00   1.00              0/389                   -
+no-RAG (Round 3)         1.00   1.00   1.00              0/389                   -
+C1 no-RAG, E0-only       1.00   1.00   1.00            387/389               0.891
+C2 no-RAG, omit          1.00   0.00   0.00              0/0                     -
+C3 random evidence       1.00   1.00   1.00              0/389                   -
+C4 E1-E4 only            1.00   1.00   0.81            263/314               0.715
+C5 E5 only               1.00   0.87   1.00              0/389                   -
+C7 rule retrieval        1.00   1.00   1.00              0/389                   -
+C8 RAG, omit             1.00   1.00   1.00              0/389                   -
+BGL RAG-on E5 windows: 328/389 contain FATAL/FAILURE lines (84.3%); 0 contain an alert line
+Signature agreement
+Condition               unique  = RAG-on  in vocab
+RAG-on (Round 3)           234     1.000     0.686
+no-RAG (Round 3)           143     0.481     0.674
+C1 no-RAG, E0-only         140     0.496     0.692
+C2 no-RAG, omit            133     0.499     0.722
+C3 random evidence         114     0.499     0.792
+C4 E1-E4 only              143     0.571     0.733
+C5 E5 only                 135     0.483     0.738
+C7 rule retrieval          148     0.589     0.735
+C8 RAG, omit               162     0.622     0.758
+Parse errors (sessions without claims, excluded from Faith.): none
+======================================================================================================================
+
+RQ2 fair baselines - HDFS (n = 247 sample sessions; judge GPT-4.1, paper prompt)
+======================================================================================================================
+Condition                     Faith.  Support Claims/s    Obs    Pat    Con     GB E1-4 cite  E5 cite Phantom  $/sess
+----------------------------------------------------------------------------------------------------------------------
+RAG-on (Round 3)        0.762 +/-0.22    0.762     3.00   0.85   0.76   0.67  0.667     0.333    0.333       0       -
+no-RAG (Round 3)        0.551 +/-0.17    0.551     3.00   0.74   0.91   0.00  0.000     0.000    0.333     247  0.0117
+C1 no-RAG, E0-only      0.849 +/-0.21    0.849     3.00   0.72   0.91   0.91  0.000     0.000    0.000       0  0.0124
+C2 no-RAG, omit         0.850 +/-0.36    0.850     1.00   0.85      -      -  0.000     0.000    0.000       0  0.0090
+C3 random evidence      0.735 +/-0.25    0.735     3.00   0.74   0.77   0.70  0.667     0.333    0.333       0  0.0203
+C4 E1-E4 only           0.789 +/-0.25    0.789     3.00   0.80   0.74   0.82  0.427     0.427    0.000       0  0.0199
+C5 E5 only              0.693 +/-0.29    0.700     2.47   0.82   0.87   0.50  0.424     0.000    0.407       0  0.0138
+C6 no STRUCTURAL        0.799 +/-0.21    0.799     3.00   0.87   0.81   0.72  0.667     0.333    0.333       0  0.0232
+C7 rule retrieval       0.723 +/-0.25    0.723     3.00   0.79   0.73   0.66  0.667     0.333    0.333       0  0.0213
+C8 RAG, omit            0.704 +/-0.27    0.704     3.00   0.82   0.70   0.59  0.667     0.335    0.333       0  0.0227
+----------------------------------------------------------------------------------------------------------------------
+Paired per-session faithfulness difference (condition - reference), bootstrap 95% CI, Wilcoxon signed-rank, Holm-corrected
+Condition                               vs RAG-on (Round 3)                  vs no-RAG (Round 3)
+C1 no-RAG, E0-only          +0.086 [+0.047,+0.124] p=<0.001      +0.298 [+0.270,+0.327] p=<0.001
+C2 no-RAG, omit              +0.088 [+0.031,+0.142] p=0.003      +0.300 [+0.254,+0.344] p=<0.001
+C3 random evidence           -0.027 [-0.069,+0.015] p=0.482      +0.185 [+0.148,+0.223] p=<0.001
+C4 E1-E4 only                +0.024 [-0.016,+0.064] p=0.407      +0.237 [+0.202,+0.272] p=<0.001
+C5 E5 only                   -0.070 [-0.113,-0.027] p=0.123      +0.142 [+0.100,+0.184] p=<0.001
+C6 no STRUCTURAL             +0.036 [+0.000,+0.072] p=0.407      +0.248 [+0.212,+0.283] p=<0.001
+C7 rule retrieval            -0.039 [-0.080,+0.003] p=0.407      +0.173 [+0.136,+0.208] p=<0.001
+C8 RAG, omit                 -0.058 [-0.096,-0.020] p=0.133      +0.154 [+0.117,+0.192] p=<0.001
+Sensitivity, vs RAG-on on sessions with reproduced full-run E1-E5 (196/247; uncorrected p):
+  C3 random evidence   n=196  -0.015 [-0.061,+0.029] p=0.987
+  C4 E1-E4 only        n=196  +0.041 [-0.003,+0.083] p=0.051
+  C5 E5 only           n=196  -0.072 [-0.119,-0.026] p=0.035
+  C7 rule retrieval    n=196  -0.005 [-0.049,+0.039] p=0.997
+  C8 RAG, omit         n=196  -0.037 [-0.078,+0.003] p=0.379
+Claim-type support, paired difference vs RAG-on (condition - RAG-on), bootstrap 95% CI, Wilcoxon p Holm-corrected over 30 tests (no-RAG (Round 3) row: uncorrected)
+Condition                                     observation                      pattern_match                           contrast              obs+pat (no contrast)
+no-RAG (Round 3)            -0.117 [-0.18,-0.05] p=<0.001      +0.154 [+0.09,+0.21] p=<0.001      -0.672 [-0.73,-0.61] p=<0.001       +0.018 [-0.03,+0.06] p=0.428
+C1 no-RAG, E0-only           -0.138 [-0.21,-0.07] p=0.004      +0.154 [+0.10,+0.21] p=<0.001      +0.243 [+0.17,+0.31] p=<0.001       +0.008 [-0.04,+0.05] p=1.000
+C2 no-RAG, omit              -0.004 [-0.06,+0.06] p=1.000                                  -                                  -       +0.043 [-0.01,+0.10] p=1.000
+C3 random evidence           -0.117 [-0.18,-0.05] p=0.012       +0.008 [-0.06,+0.07] p=1.000       +0.028 [-0.06,+0.11] p=1.000       -0.055 [-0.10,-0.01] p=0.529
+C4 E1-E4 only                -0.053 [-0.11,+0.00] p=1.000       -0.024 [-0.09,+0.04] p=1.000       +0.156 [+0.08,+0.23] p=0.003       -0.038 [-0.08,+0.00] p=1.000
+C5 E5 only                   -0.028 [-0.08,+0.03] p=1.000       +0.073 [-0.01,+0.16] p=1.000      -0.174 [-0.26,-0.10] p=<0.001       +0.020 [-0.03,+0.07] p=1.000
+C6 no STRUCTURAL             +0.012 [-0.05,+0.08] p=1.000       +0.053 [-0.00,+0.11] p=1.000       +0.045 [-0.02,+0.11] p=1.000       +0.032 [-0.01,+0.07] p=1.000
+C7 rule retrieval            -0.069 [-0.13,-0.01] p=0.679       -0.032 [-0.10,+0.03] p=1.000       -0.016 [-0.10,+0.07] p=1.000       -0.051 [-0.10,-0.00] p=0.688
+C8 RAG, omit                 -0.032 [-0.09,+0.03] p=1.000       -0.061 [-0.13,+0.01] p=1.000       -0.081 [-0.16,-0.00] p=0.778       -0.047 [-0.09,-0.00] p=0.928
+Claim-type presence (share of sessions with >= 1 claim of the type) and contrast wording
+Condition                 obs    pat    con   con normal-wording w/o E5  judge YES
+RAG-on (Round 3)         1.00   1.00   1.00              0/247                   -
+no-RAG (Round 3)         1.00   1.00   1.00              0/247                   -
+C1 no-RAG, E0-only       1.00   1.00   1.00            247/247               0.915
+C2 no-RAG, omit          1.00   0.00   0.00              0/0                     -
+C3 random evidence       1.00   1.00   1.00              0/247                   -
+C4 E1-E4 only            1.00   1.00   0.99            183/244               0.863
+C5 E5 only               1.00   0.45   1.00              0/247                   -
+C6 no STRUCTURAL         1.00   1.00   1.00              0/247                   -
+C7 rule retrieval        1.00   1.00   1.00              0/247                   -
+C8 RAG, omit             1.00   1.00   1.00              0/247                   -
+HDFS claims mentioning the STRUCTURAL summary or a tag: judge support (n)
+  RAG-on (Round 3)     pat mention 0.71 (n=178) / none 0.88 (n=69) | con mention 0.64 (n=160) / none 0.72 (n=87)
+  no-RAG (Round 3)     pat mention 0.87 (n=150) / none 0.99 (n=97) | con mention 0.00 (n=79) / none 0.00 (n=168)
+  C1 no-RAG, E0-only   pat mention 0.83 (n=112) / none 0.99 (n=135) | con mention 0.71 (n=63) / none 0.98 (n=184)
+  C2 no-RAG, omit      pat mention - (n=0) / none - (n=0) | con mention - (n=0) / none - (n=0)
+  C3 random evidence   pat mention 0.72 (n=183) / none 0.91 (n=64) | con mention 0.55 (n=157) / none 0.96 (n=90)
+  C4 E1-E4 only        pat mention 0.70 (n=200) / none 0.90 (n=48) | con mention 0.70 (n=131) / none 0.96 (n=113)
+  C5 E5 only           pat mention 0.79 (n=62) / none 0.98 (n=48) | con mention 0.41 (n=158) / none 0.65 (n=89)
+  C6 no STRUCTURAL     pat mention - (n=0) / none 0.81 (n=247) | con mention 0.00 (n=1) / none 0.72 (n=246)
+  C7 rule retrieval    pat mention 0.69 (n=186) / none 0.85 (n=61) | con mention 0.62 (n=177) / none 0.74 (n=70)
+  C8 RAG, omit         pat mention 0.66 (n=193) / none 0.85 (n=54) | con mention 0.53 (n=171) / none 0.72 (n=76)
+Signature agreement
+Condition               unique  = RAG-on  in vocab
+RAG-on (Round 3)            94     1.000     0.834
+no-RAG (Round 3)            34     0.409     0.911
+C1 no-RAG, E0-only          38     0.401     0.879
+C2 no-RAG, omit             37     0.413     0.899
+C3 random evidence          57     0.409     0.850
+C4 E1-E4 only               52     0.417     0.883
+C5 E5 only                  50     0.429     0.862
+C6 no STRUCTURAL            63     0.158     0.425
+C7 rule retrieval           50     0.502     0.923
+C8 RAG, omit                54     0.526     0.907
+Parse errors (sessions without claims, excluded from Faith.): {'c4_anomaly_only': 1}
+======================================================================================================================
+
+Notes:
+  Faith. = semantic faithfulness: per session supported/claims, mean +/- std over sessions (notebook 11).
+  Support = claim-level supported/claims. Obs/Pat/Con = claim-level support by claim type.
+  GB = grounding breadth as computed in notebook 11 (paper Table 14): per-session fraction of claims whose
+  evidence_ids cite any prompt ID other than E0 (E5 included). E1-4 / E5 cite = claim-level citation rates.
+  'in vocab' = signature occurs among the full-run signatures of the non-sample sessions.
+  Phantom = claims citing an evidence ID that was not in the prompt (judged NO).
+  Reference rows: Round 3 RAG-on run and no-RAG rerun, judged like all conditions; $/sess = cost at the
+  ledger's conservative prices (GPT-5.1 $2/$10 per 1M tokens), not shown for references.

@@ -47,6 +47,8 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "pipelines"))
 
 from rq2_fair_summary import records  # noqa: E402
+
+RQ2_READY = True
 from split_artifacts import add_split_args, artifacts, require, run_dir_for  # noqa: E402
 from src.data_loader import BGLDataLoader, HDFSDataLoader  # noqa: E402
 from src.evidence_store import EvidenceStore  # noqa: E402
@@ -324,10 +326,9 @@ def run_dataset(ds):
                            "checks_fired": dict(fired.most_common())}
         print(f"[{ds}] {code} {name:26s} n={n:5d} detected {det / n if n else 0:6.1%} flagged {flag / n if n else 0:6.1%}")
 
-    if SPLIT_PROTOCOL == "legacy":
+    if RQ2_READY:
         nat = natural_errors(ds, verifier, docs, sid_to_lines)
     else:
-        # The RQ2 sample and its judge decisions exist only for the legacy split until task T6.
         print(f"[WARN] {ds}: natural-error analysis skipped (no RQ2 judge decisions for split {SPLIT_PROTOCOL!r})")
         nat = None
     return {"sessions": len(cases), "clean_vpr": n_pass / len(cases),
@@ -387,6 +388,10 @@ def main():
         art = artifacts(ds, SPLIT_PROTOCOL, run_dir_for(args, ds))
         FULL_RUN[ds], STORE[ds] = require(art, "full_run", ds), art["evidence_store"]
         tags.append(art["tag"])
+    global RQ2_READY
+    import rq2_fair_summary
+    # Natural errors need the RQ2 sample and its RAG-on judge decisions (Round 3: task T6)
+    RQ2_READY = rq2_fair_summary.use_split(SPLIT_PROTOCOL, {ds: run_dir_for(args, ds) for ds in ("BGL", "HDFS")})
     res = {ds: run_dataset(ds) for ds in ("BGL", "HDFS")}
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")

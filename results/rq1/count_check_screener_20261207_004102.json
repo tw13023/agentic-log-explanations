@@ -13,7 +13,28 @@
    "sessions_flagged": 108,
    "sessions_flagged_rate": 0.018461538461538463
   },
-  "judge_agreement": null,
+  "judge_agreement": {
+   "mismatch": {
+    "YES": 5,
+    "NO": 15,
+    "judge_NO_rate": 0.75
+   },
+   "under_cited": {
+    "YES": 1,
+    "NO": 1,
+    "judge_NO_rate": 0.5
+   },
+   "ok": {
+    "YES": 319,
+    "NO": 136,
+    "judge_NO_rate": 0.2989010989010989
+   },
+   "not_checked": {
+    "YES": 509,
+    "NO": 181,
+    "judge_NO_rate": 0.26231884057971017
+   }
+  },
   "human_notes": null,
   "injected_M1": {
    "applicable": 5850,
@@ -889,7 +910,28 @@
    "sessions_flagged": 135,
    "sessions_flagged_rate": 0.0536779324055666
   },
-  "judge_agreement": null,
+  "judge_agreement": {
+   "mismatch": {
+    "YES": 5,
+    "NO": 8,
+    "judge_NO_rate": 0.6153846153846154
+   },
+   "under_cited": {
+    "YES": 7,
+    "NO": 3,
+    "judge_NO_rate": 0.3
+   },
+   "ok": {
+    "YES": 323,
+    "NO": 85,
+    "judge_NO_rate": 0.20833333333333334
+   },
+   "not_checked": {
+    "YES": 230,
+    "NO": 80,
+    "judge_NO_rate": 0.25806451612903225
+   }
+  },
   "human_notes": null,
   "injected_M1": {
    "applicable": 2461,

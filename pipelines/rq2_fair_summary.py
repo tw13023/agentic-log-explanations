@@ -31,7 +31,14 @@ Wilcoxon signed-rank test, Holm-corrected over the conditions of a dataset). For
 (c3/c4/c5/c7) the comparison with ref_rag_on is repeated on the sessions whose reproduced BM25 hits equal the
 full-run E1-E5 (sensitivity check; HDFS 208/245, BGL 387/388).
 
-No LLM calls. Usage:  python pipelines/rq2_fair_summary.py
+No LLM calls. Usage:
+  python pipelines/rq2_fair_summary.py                              # legacy (Round 2), checks the paper values
+  python pipelines/rq2_fair_summary.py --split-protocol screener \
+      --run-dir-bgl results/round3_runs/BGL_screener_alllinlog_full \
+      --run-dir-hdfs results_HDFS/round3_runs/HDFS_screener_alllinlog_full
+With the screener protocol everything is read from results/rq2_fair_screener/: the sample (rq2_sample.json), the
+Round 3 no-RAG reference (<DATASET>/ref_norag.jsonl) and the GPT-4.1 decisions of both references
+(judge_ref_rag_on.json, judge_ref_norag_orig.json), all produced by rq2_fair_baselines.py; outputs go there too.
 Outputs (results/rq2_fair/): summary_fair_baselines.txt, summary_fair_baselines.json, per_session_faithfulness.csv
 """
 
@@ -88,9 +95,17 @@ def load_jsonl(p):
     return out
 
 
+SPLIT = {"protocol": "legacy", "sample": None}
+
+
 def records(ds, cond):
     """[(session_id, explanation, evidence_id_mapping, row)] for a condition, plus its judge decisions keyed sid|i."""
-    if cond in REFS:
+    if cond in REFS and SPLIT["protocol"] != "legacy":
+        ids = set(SPLIT["sample"][ds])
+        rows = load_jsonl(NORAG[ds]) if cond == "ref_norag_orig" else \
+            [r for r in load_jsonl(FULL_RUN[ds]) if r["session_id"] in ids]
+        judge = json.load(open(FAIR_DIR / ds / f"judge_{cond}.json", encoding="utf-8"))
+    elif cond in REFS:
         sample = load_jsonl(NORAG[ds])
         if cond == "ref_norag_orig":
             rows, prefix = sample, f"{ds}_no_rag"
@@ -271,7 +286,42 @@ def fmt_p(p):
     return "<0.001" if p < 0.001 else f"{p:.3f}"
 
 
+def configure_split():
+    import argparse
+    import sys
+    sys.path.insert(0, str(REPO_ROOT / "pipelines"))
+    from split_artifacts import add_split_args, run_dir_for
+    ap = argparse.ArgumentParser(description="RQ2 fair-baseline summary tables")
+    add_split_args(ap)
+    args = ap.parse_args()
+    use_split(args.split_protocol, {ds: run_dir_for(args, ds) for ds in ("BGL", "HDFS")})
+
+
+def use_split(protocol, run_dirs):
+    """Point records() at the RQ2 outputs of a split protocol. Returns True if the reference judge decisions exist
+    (also used by rq1_count_check.py and rq1_verifier_stress_test.py)."""
+    import sys
+    global FAIR_DIR, OUT_DIR
+    sys.path.insert(0, str(REPO_ROOT / "pipelines"))
+    from split_artifacts import artifacts, require
+    SPLIT["protocol"] = protocol
+    if protocol == "legacy":
+        return True
+    FAIR_DIR = OUT_DIR = REPO_ROOT / "results" / f"rq2_fair_{protocol}"
+    if not (FAIR_DIR / "rq2_sample.json").exists():
+        return False
+    SPLIT["sample"] = json.load(open(FAIR_DIR / "rq2_sample.json", encoding="utf-8"))
+    for ds in ("BGL", "HDFS"):
+        if run_dirs.get(ds):
+            FULL_RUN[ds] = require(artifacts(ds, protocol, run_dirs[ds]), "full_run", ds)
+        NORAG[ds] = FAIR_DIR / ds / "ref_norag.jsonl"
+    LABEL["ref_rag_on"], LABEL["ref_norag_orig"] = f"RAG-on (Round 3)", f"no-RAG (Round 3)"
+    return all((FAIR_DIR / ds / "judge_ref_rag_on.json").exists() for ds in ("BGL", "HDFS"))
+
+
 def main():
+    configure_split()
+    legacy = SPLIT["protocol"] == "legacy"
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(SEED)
     paper_t14 = json.load(open(PAPER_T14, encoding="utf-8"))
@@ -289,15 +339,17 @@ def main():
 
         # Sanity check: the reference conditions reproduce the paper's Table 14 faithfulness
         checks = {}
-        for c, key in (("ref_rag_on", "rag_on"), ("ref_norag_orig", "no_rag")):
+        for c, key in ((("ref_rag_on", "rag_on"), ("ref_norag_orig", "no_rag")) if legacy else ()):
             want, got = paper_t14[ds][key]["mean"], summ[c]["faithfulness_mean"]
             checks[c] = {"paper": want, "recomputed": got, "ok": abs(want - got) < 5e-4}
             print(f"[{'OK' if checks[c]['ok'] else 'WARN'}] {ds} {c}: faithfulness {got:.4f} (paper {want:.4f})")
-        ph2 = json.load(open(PAPER_PHASE2[ds], encoding="utf-8"))["phase2"]
-        gb_want, gb_got = ph2["rag_on_grounding_breadth"], summ["ref_rag_on"]["grounding_breadth"]
-        checks["grounding_breadth_rag_on"] = {"paper": gb_want, "recomputed": gb_got, "ok": abs(gb_want - gb_got) < 5e-4}
-        print(f"[{'OK' if checks['grounding_breadth_rag_on']['ok'] else 'WARN'}] {ds} ref_rag_on: grounding breadth "
-              f"{gb_got:.4f} (paper {gb_want:.4f})")
+        if legacy:
+            ph2 = json.load(open(PAPER_PHASE2[ds], encoding="utf-8"))["phase2"]
+            gb_want, gb_got = ph2["rag_on_grounding_breadth"], summ["ref_rag_on"]["grounding_breadth"]
+            checks["grounding_breadth_rag_on"] = {"paper": gb_want, "recomputed": gb_got,
+                                                  "ok": abs(gb_want - gb_got) < 5e-4}
+            print(f"[{'OK' if checks['grounding_breadth_rag_on']['ok'] else 'WARN'}] {ds} ref_rag_on: grounding "
+                  f"breadth {gb_got:.4f} (paper {gb_want:.4f})")
 
         matched, n_rep = matched_sessions(ds)
         new = [c for c in conds if c not in REFS]
@@ -340,8 +392,8 @@ def main():
                          f"{fmt(s['e1_e4_citation_rate']):>9} {fmt(s['e5_citation_rate']):>8} {s['phantom_citations']:>7} "
                          f"{fmt(s['cost_usd_per_session'], 4):>7}")
         lines += ["-" * 118, "Paired per-session faithfulness difference (condition - reference), bootstrap 95% CI, "
-                  "Wilcoxon signed-rank, Holm-corrected", f"{'Condition':<22} {'vs RAG-on (paper)':>36} "
-                  f"{'vs no-RAG (paper)':>36}"]
+                  "Wilcoxon signed-rank, Holm-corrected", f"{'Condition':<22} {'vs ' + LABEL['ref_rag_on']:>36} "
+                  f"{'vs ' + LABEL['ref_norag_orig']:>36}"]
         for c in new:
             cells = []
             for ref in REFS:
@@ -355,7 +407,7 @@ def main():
                 lines.append(f"  {LABEL[c]:<20} n={r['n_paired']:<4} {r['delta']:+.3f} "
                              f"[{r['ci95'][0]:+.3f},{r['ci95'][1]:+.3f}] p={fmt_p(r['p_wilcoxon'])}")
         lines += [f"Claim-type support, paired difference vs RAG-on (condition - RAG-on), bootstrap 95% CI, "
-                  f"Wilcoxon p Holm-corrected over {len(fam)} tests (no-RAG (paper) row: uncorrected)", f"{'Condition':<22} " + " ".join(f"{t:>34}" for t in CLAIM_TYPES + ["obs+pat (no contrast)"])]
+                  f"Wilcoxon p Holm-corrected over {len(fam)} tests ({LABEL['ref_norag_orig']} row: uncorrected)", f"{'Condition':<22} " + " ".join(f"{t:>34}" for t in CLAIM_TYPES + ["obs+pat (no contrast)"])]
         for c, res in by_type.items():
             cells = [("-" if r is None else f"{r['delta']:+.3f} [{r['ci95'][0]:+.2f},{r['ci95'][1]:+.2f}] "
                       f"p={fmt_p(r.get('p_holm', r['p_wilcoxon']))}") for r in res.values()]
@@ -393,7 +445,8 @@ def main():
               "  evidence_ids cite any prompt ID other than E0 (E5 included). E1-4 / E5 cite = claim-level citation rates.",
               "  'in vocab' = signature occurs among the full-run signatures of the non-sample sessions.",
               "  Phantom = claims citing an evidence ID that was not in the prompt (judged NO).",
-              "  Reference rows use the paper's judge decisions (notebook 11 caches); $/sess = Reasoner cost at the",
+              ("  Reference rows use the paper's judge decisions (notebook 11 caches); $/sess = Reasoner cost at the"
+               if legacy else "  Reference rows: Round 3 RAG-on run and no-RAG rerun, judged like all conditions; $/sess = cost at the"),
               "  ledger's conservative prices (GPT-5.1 $2/$10 per 1M tokens), not shown for references."]
     text = "\n".join(lines)
     print("\n" + text)
@@ -402,8 +455,13 @@ def main():
     with open(OUT_DIR / "summary_fair_baselines.json", "w", encoding="utf-8") as f:
         json.dump(result, f, indent=2)
     pd.concat(all_rows).to_csv(OUT_DIR / "per_session_faithfulness.csv", index=False, encoding="utf-8")
+    if not legacy:
+        result["_sources"] = {"split_protocol": SPLIT["protocol"], "runs": {k: str(v) for k, v in FULL_RUN.items()},
+                              "sample": {k: len(v) for k, v in SPLIT["sample"].items() if k != "_meta"}}
+        with open(OUT_DIR / "summary_fair_baselines.json", "w", encoding="utf-8") as f:
+            json.dump(result, f, indent=2)
     print("[OK] Saved summary_fair_baselines.txt, summary_fair_baselines.json, per_session_faithfulness.csv "
-          "to results/rq2_fair/")
+          f"to {OUT_DIR.relative_to(REPO_ROOT)}/")
 
 
 if __name__ == "__main__":

@@ -4,7 +4,12 @@ outcomes: ok | under_cited (true for whole evidence, not cited lines) | mismatch
 == BGL: 5850 sessions, 17550 claims; claims with a checkable count 7589 (43.2%)
    mention outcomes: mismatch 124, ok 8139, under_cited 9, unresolved 102
    sessions flagged (>= 1 mismatch): 108 (1.8%)
-   judge agreement and rater notes: skipped (not available for this split yet)
+   GPT-4.1 judge on RQ2-sample RAG-on claims (claim status -> judge YES/NO, share NO):
+     mismatch     YES    5  NO   15  NO-rate 75.0%
+     under_cited  YES    1  NO    1  NO-rate 50.0%
+     ok           YES  319  NO  136  NO-rate 29.9%
+     not_checked  YES  509  NO  181  NO-rate 26.2%
+   human rating notes: skipped (no ratings for this split yet)
    injected M1 numeric alteration: detected 4908/5850 (83.9%); among claims with a checkable count 4908/5268 (93.2%)
    flagged sample (manual precision check):
       1. BGL_01513960 claim 0 E0: stated 7 'Power deactivated' cited 8 doc 8 | spans ['E0-L1', 'E0-L2', 'E0-L3 to E0-L10']
@@ -61,7 +66,12 @@ outcomes: ok | under_cited (true for whole evidence, not cited lines) | mismatch
 == HDFS: 2515 sessions, 7545 claims; claims with a checkable count 4446 (58.9%)
    mention outcomes: mismatch 150, ok 8078, under_cited 141, unresolved 18
    sessions flagged (>= 1 mismatch): 135 (5.4%)
-   judge agreement and rater notes: skipped (not available for this split yet)
+   GPT-4.1 judge on RQ2-sample RAG-on claims (claim status -> judge YES/NO, share NO):
+     mismatch     YES    5  NO    8  NO-rate 61.5%
+     under_cited  YES    7  NO    3  NO-rate 30.0%
+     ok           YES  323  NO   85  NO-rate 20.8%
+     not_checked  YES  230  NO   80  NO-rate 25.8%
+   human rating notes: skipped (no ratings for this split yet)
    injected M1 numeric alteration: detected 1789/2461 (72.7%); among claims with a checkable count 1789/2153 (83.1%)
    flagged sample (manual precision check):
       1. HDFS_blk_5954064896007816418 claim 0 E0: stated 5 'NameSystem.addStoredBlock' cited 4 doc 4 | spans ['E0-L11', 'E0-L12', 'E0-L13', 'E0-L14', 'E0-L15 to E0-L17', 'E0-L18 to E0-L20']

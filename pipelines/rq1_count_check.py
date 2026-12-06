@@ -52,7 +52,7 @@ def rate(a, b):
     return a / b if b else None
 
 
-def judge_and_notes(ds, cases, per_claim, sess_flag):
+def judge_and_notes(ds, cases, per_claim, sess_flag, with_notes=True):
     """Count-check status vs the GPT-4.1 judge (RQ2 sample, RAG-on) and vs rater notes reporting count errors."""
     recs, judge = records(ds, "ref_rag_on")
     tab = Counter()
@@ -67,8 +67,8 @@ def judge_and_notes(ds, cases, per_claim, sess_flag):
                      "judge_NO_rate": rate(tab[(s, "NO")], tab[(s, "YES")] + tab[(s, "NO")])}
                  for s in ("mismatch", "under_cited", "ok", "not_checked")}
 
-    human = {}
-    for rater, p in RATINGS.items():
+    human = {} if with_notes else None
+    for rater, p in (RATINGS.items() if with_notes else ()):
         rs = json.load(open(p, encoding="utf-8"))["ratings"]
         rated = {sid: r for sid, r in rs.items() if r.get("dataset") == ds and sid in cases}
         noted = {sid for sid, r in rated.items() if COUNT_NOTE_RE.search(r.get("notes", "") or "")}
@@ -103,13 +103,15 @@ def run_dataset(ds, verifier):
             "mention_outcomes": dict(outcomes), "sessions_flagged": len(sess_flag),
             "sessions_flagged_rate": len(sess_flag) / len(cases)}
 
-    # 2. judge agreement (RQ2 sample, RAG-on) and 3. human notes: legacy only until tasks T6 and T9
+    # 2. judge agreement (RQ2 sample, RAG-on; Round 3: task T6) and 3. rater notes (Round 3: new ratings, not yet)
     judge_tab, human = None, None
-    if stress.SPLIT_PROTOCOL == "legacy":
-        judge_tab, human = judge_and_notes(ds, cases, per_claim, sess_flag)
+    legacy = stress.SPLIT_PROTOCOL == "legacy"
+    if stress.RQ2_READY:
+        judge_tab, human = judge_and_notes(ds, cases, per_claim, sess_flag, with_notes=legacy)
     else:
-        print(f"[WARN] {ds}: judge agreement and rater notes skipped (no RQ2 judge decisions or ratings for "
-              f"split {stress.SPLIT_PROTOCOL!r} yet)")
+        print(f"[WARN] {ds}: judge agreement skipped (no RQ2 judge decisions for split {stress.SPLIT_PROTOCOL!r})")
+    if not legacy:
+        print(f"[WARN] {ds}: rater notes skipped (no ratings for split {stress.SPLIT_PROTOCOL!r} yet)")
 
     # 4. injected numeric alteration (M1)
     inj = Counter()
@@ -153,8 +155,11 @@ def report(res):
             for s, v in r["judge_agreement"].items():
                 nr = f"{v['judge_NO_rate']:.1%}" if v["judge_NO_rate"] is not None else "-"
                 out.append(f"     {s:12s} YES {v['YES']:4d}  NO {v['NO']:4d}  NO-rate {nr}")
-            out.append("   human rating notes reporting a count error:")
-            for rater, v in r["human_notes"].items():
+            if r["human_notes"] is None:
+                out.append("   human rating notes: skipped (no ratings for this split yet)")
+            else:
+                out.append("   human rating notes reporting a count error:")
+            for rater, v in (r["human_notes"] or {}).items():
                 out.append(f"     {rater:7s} rated {v['rated']:3d}; notes with count error {v['notes_report_count_error']:2d}, "
                            f"of which flagged {v['of_which_flagged']:2d}; flagged rated sessions {v['flagged_among_rated']:2d}, "
                            f"of which noted {v['flagged_with_count_note']:2d}")
@@ -177,6 +182,9 @@ def main():
     add_split_args(ap)
     args = ap.parse_args()
     stress.SPLIT_PROTOCOL = args.split_protocol
+    import rq2_fair_summary
+    stress.RQ2_READY = rq2_fair_summary.use_split(args.split_protocol,
+                                                  {ds: run_dir_for(args, ds) for ds in ("BGL", "HDFS")})
     tags = []
     for ds in ("BGL", "HDFS"):
         art = artifacts(ds, args.split_protocol, run_dir_for(args, ds))

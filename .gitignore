@@ -66,3 +66,4 @@ results/round3_runs/*/explanations.jsonl
 results/round3_runs/*/screener_outputs.jsonl
 results_HDFS/round3_runs/*/explanations.jsonl
 results_HDFS/round3_runs/*/screener_outputs.jsonl
+results/rq2_fair_screener/*.lock

@@ -1,0 +1,108 @@
+21:59:30 [BGL] sample: 389 sessions
+Loading BGL logs from: /home/dave/agentic-log-explanations/logs/BGL.log
+Reading BGL logs: 0it [00:00, ?it/s]Reading BGL logs: 427978it [00:00, 4279477.99it/s]Reading BGL logs: 902619it [00:00, 4554010.72it/s]Reading BGL logs: 1382904it [00:00, 4667548.12it/s]Reading BGL logs: 1892651it [00:00, 4837177.66it/s]Reading BGL logs: 2403051it [00:00, 4933352.01it/s]Reading BGL logs: 2898563it [00:00, 4940714.50it/s]Reading BGL logs: 3392635it [00:00, 4704438.16it/s]Reading BGL logs: 3865197it [00:00, 4594327.00it/s]Reading BGL logs: 4327868it [00:00, 4604021.14it/s]Reading BGL logs: 4747963it [00:01, 4520251.11it/s]
+Loaded 4747963 log lines
+Creating sessions:   0%|          | 0/474796 [00:00<?, ?it/s]Creating sessions:   1%|          | 2827/474796 [00:00<00:38, 12323.75it/s]Creating sessions:   8%|▊         | 39252/474796 [00:00<00:02, 147299.26it/s]Creating sessions:  13%|█▎        | 61156/474796 [00:00<00:03, 125769.90it/s]Creating sessions:  20%|██        | 96401/474796 [00:00<00:02, 186780.22it/s]Creating sessions:  25%|██▌       | 120465/474796 [00:00<00:02, 147696.19it/s]Creating sessions:  33%|███▎      | 157027/474796 [00:00<00:01, 196746.08it/s]Creating sessions:  41%|████      | 193883/474796 [00:01<00:01, 238547.66it/s]Creating sessions:  47%|████▋     | 222797/474796 [00:01<00:01, 180195.82it/s]Creating sessions:  54%|█████▍    | 256722/474796 [00:01<00:01, 213404.35it/s]Creating sessions:  61%|██████    | 289793/474796 [00:01<00:00, 240348.49it/s]Creating sessions:  67%|██████▋   | 318423/474796 [00:01<00:00, 171944.22it/s]Creating sessions:  74%|███████▍  | 351297/474796 [00:01<00:00, 202407.43it/s]Creating sessions:  81%|████████▏ | 386093/474796 [00:02<00:00, 234028.70it/s]Creating sessions:  87%|████████▋ | 414718/474796 [00:02<00:00, 166279.81it/s]Creating sessions:  94%|█████████▍| 445502/474796 [00:02<00:00, 192592.50it/s]Creating sessions: 100%|█████████▉| 474773/474796 [00:02<00:00, 213599.05it/s]Creating sessions: 100%|██████████| 474796/474796 [00:02<00:00, 189031.00it/s]
+Evidence store loaded from /home/dave/agentic-log-explanations/results/evidence_store_BGL_screener.json (332357 documents)
+Building BM25 index...
+BM25 index built with 332357 documents
+21:59:44 [BGL] reproduced-hits cache: 5 cached, 384 to compute
+21:59:55 [BGL] reproduced 25/384
+22:00:02 [BGL] reproduced 50/384
+22:00:09 [BGL] reproduced 75/384
+22:00:15 [BGL] reproduced 100/384
+22:00:22 [BGL] reproduced 125/384
+22:00:30 [BGL] reproduced 150/384
+22:00:37 [BGL] reproduced 175/384
+22:00:44 [BGL] reproduced 200/384
+22:00:50 [BGL] reproduced 225/384
+22:00:59 [BGL] reproduced 250/384
+22:01:06 [BGL] reproduced 275/384
+22:01:13 [BGL] reproduced 300/384
+22:01:20 [BGL] reproduced 325/384
+22:01:27 [BGL] reproduced 350/384
+22:01:36 [BGL] reproduced 375/384
+22:01:38 [BGL] reproduced 384/384
+22:01:38 [BGL] reproduced full-run E1-E5 for 388/389 sessions
+22:01:38 [WARN] 1 sessions retrieve different evidence than the full run
+22:01:38 [BGL/ref_norag] 384 to run (5 already done)
+22:02:07 [BGL/ref_norag] 50/384 done | cost so far $0.45 | tokens 134,184 | 29s
+22:02:33 [BGL/ref_norag] 100/384 done | cost so far $0.93 | tokens 275,859 | 55s
+22:02:57 [BGL/ref_norag] 150/384 done | cost so far $1.40 | tokens 415,978 | 79s
+22:03:26 [BGL/ref_norag] 200/384 done | cost so far $1.89 | tokens 558,912 | 108s
+22:03:55 [BGL/ref_norag] 250/384 done | cost so far $2.40 | tokens 702,935 | 137s
+22:04:23 [BGL/ref_norag] 300/384 done | cost so far $2.91 | tokens 846,052 | 165s
+22:04:51 [BGL/ref_norag] 350/384 done | cost so far $3.41 | tokens 989,889 | 193s
+22:05:10 [BGL/ref_norag] 384/384 done | cost so far $3.77 | tokens 1,088,585 | 212s
+22:05:10 [OK] BGL/ref_norag: 384 new results, 0 errors, $3.77, 1,088,585 tokens | ledger total $5.45 / $150
+22:05:10 [BGL/c1_norag_e0only] 384 to run (5 already done)
+22:05:38 [BGL/c1_norag_e0only] 50/384 done | cost so far $0.48 | tokens 142,926 | 29s
+22:06:14 [BGL/c1_norag_e0only] 100/384 done | cost so far $0.99 | tokens 293,628 | 65s
+22:06:43 [BGL/c1_norag_e0only] 150/384 done | cost so far $1.50 | tokens 444,160 | 93s
+22:07:14 [BGL/c1_norag_e0only] 200/384 done | cost so far $2.04 | tokens 597,109 | 124s
+22:07:48 [BGL/c1_norag_e0only] 250/384 done | cost so far $2.58 | tokens 750,723 | 158s
+22:08:22 [BGL/c1_norag_e0only] 300/384 done | cost so far $3.13 | tokens 903,967 | 192s
+22:08:54 [BGL/c1_norag_e0only] 350/384 done | cost so far $3.68 | tokens 1,058,900 | 224s
+22:09:17 [BGL/c1_norag_e0only] 384/384 done | cost so far $4.06 | tokens 1,163,570 | 247s
+22:09:17 [OK] BGL/c1_norag_e0only: 384 new results, 0 errors, $4.06, 1,163,570 tokens | ledger total $9.51 / $150
+22:09:17 [BGL/c2_norag_omit] 384 to run (5 already done)
+22:09:34 [BGL/c2_norag_omit] 50/384 done | cost so far $0.36 | tokens 129,931 | 17s
+22:09:52 [BGL/c2_norag_omit] 100/384 done | cost so far $0.74 | tokens 265,867 | 35s
+22:10:09 [BGL/c2_norag_omit] 150/384 done | cost so far $1.10 | tokens 401,072 | 52s
+22:10:26 [BGL/c2_norag_omit] 200/384 done | cost so far $1.49 | tokens 537,618 | 69s
+22:10:45 [BGL/c2_norag_omit] 250/384 done | cost so far $1.87 | tokens 674,684 | 88s
+22:11:03 [BGL/c2_norag_omit] 300/384 done | cost so far $2.26 | tokens 810,727 | 106s
+22:11:20 [BGL/c2_norag_omit] 350/384 done | cost so far $2.65 | tokens 948,019 | 124s
+22:11:32 [BGL/c2_norag_omit] 384/384 done | cost so far $2.91 | tokens 1,040,757 | 135s
+22:11:32 [OK] BGL/c2_norag_omit: 384 new results, 0 errors, $2.91, 1,040,757 tokens | ledger total $12.42 / $150
+22:11:32 [BGL/c3_random] 384 to run (5 already done)
+22:12:01 [BGL/c3_random] 50/384 done | cost so far $0.84 | tokens 316,391 | 29s
+22:12:28 [BGL/c3_random] 100/384 done | cost so far $1.72 | tokens 645,493 | 56s
+22:12:55 [BGL/c3_random] 150/384 done | cost so far $2.58 | tokens 969,898 | 83s
+22:13:22 [BGL/c3_random] 200/384 done | cost so far $3.46 | tokens 1,298,038 | 110s
+22:13:52 [BGL/c3_random] 250/384 done | cost so far $4.36 | tokens 1,623,241 | 140s
+22:14:23 [BGL/c3_random] 300/384 done | cost so far $5.24 | tokens 1,947,510 | 171s
+22:14:56 [BGL/c3_random] 350/384 done | cost so far $6.14 | tokens 2,277,287 | 204s
+22:15:19 [BGL/c3_random] 384/384 done | cost so far $6.76 | tokens 2,497,988 | 226s
+22:15:19 [OK] BGL/c3_random: 384 new results, 0 errors, $6.76, 2,497,988 tokens | ledger total $19.17 / $150
+22:15:19 [BGL/c4_anomaly_only] 384 to run (5 already done)
+22:15:49 [BGL/c4_anomaly_only] 50/384 done | cost so far $0.74 | tokens 263,912 | 31s
+22:16:21 [BGL/c4_anomaly_only] 100/384 done | cost so far $1.58 | tokens 564,363 | 62s
+22:16:57 [BGL/c4_anomaly_only] 150/384 done | cost so far $2.41 | tokens 866,221 | 98s
+22:17:33 [BGL/c4_anomaly_only] 200/384 done | cost so far $3.28 | tokens 1,172,516 | 135s
+22:18:15 [BGL/c4_anomaly_only] 250/384 done | cost so far $4.16 | tokens 1,475,795 | 176s
+22:18:53 [BGL/c4_anomaly_only] 300/384 done | cost so far $5.03 | tokens 1,773,818 | 215s
+22:19:29 [BGL/c4_anomaly_only] 350/384 done | cost so far $5.92 | tokens 2,081,032 | 250s
+22:19:52 [BGL/c4_anomaly_only] 384/384 done | cost so far $6.53 | tokens 2,288,386 | 274s
+22:19:52 [OK] BGL/c4_anomaly_only: 384 new results, 0 errors, $6.53, 2,288,386 tokens | ledger total $25.70 / $150
+22:19:52 [BGL/c5_normal_only] 384 to run (5 already done)
+22:20:18 [BGL/c5_normal_only] 50/384 done | cost so far $0.52 | tokens 170,734 | 26s
+22:20:41 [BGL/c5_normal_only] 100/384 done | cost so far $1.09 | tokens 354,847 | 49s
+22:21:09 [BGL/c5_normal_only] 150/384 done | cost so far $1.67 | tokens 542,065 | 77s
+22:21:36 [BGL/c5_normal_only] 200/384 done | cost so far $2.25 | tokens 730,526 | 104s
+22:22:09 [BGL/c5_normal_only] 250/384 done | cost so far $2.86 | tokens 920,073 | 137s
+22:22:41 [BGL/c5_normal_only] 300/384 done | cost so far $3.46 | tokens 1,108,235 | 169s
+22:23:13 [BGL/c5_normal_only] 350/384 done | cost so far $4.06 | tokens 1,299,408 | 201s
+22:23:36 [BGL/c5_normal_only] 384/384 done | cost so far $4.48 | tokens 1,429,147 | 224s
+22:23:36 [OK] BGL/c5_normal_only: 384 new results, 0 errors, $4.48, 1,429,147 tokens | ledger total $30.18 / $150
+22:23:36 [BGL/c7_rule_retrieval] 384 to run (5 already done)
+22:25:49 [BGL/c7_rule_retrieval] 50/384 done | cost so far $0.79 | tokens 289,309 | 133s
+22:26:28 [BGL/c7_rule_retrieval] 100/384 done | cost so far $1.69 | tokens 619,816 | 172s
+22:27:04 [BGL/c7_rule_retrieval] 150/384 done | cost so far $2.57 | tokens 952,942 | 208s
+22:27:38 [BGL/c7_rule_retrieval] 200/384 done | cost so far $3.48 | tokens 1,289,985 | 241s
+22:28:15 [BGL/c7_rule_retrieval] 250/384 done | cost so far $4.42 | tokens 1,621,821 | 279s
+22:28:54 [BGL/c7_rule_retrieval] 300/384 done | cost so far $5.32 | tokens 1,944,604 | 317s
+22:29:32 [BGL/c7_rule_retrieval] 350/384 done | cost so far $6.25 | tokens 2,278,869 | 356s
+22:30:09 [BGL/c7_rule_retrieval] 384/384 done | cost so far $6.89 | tokens 2,505,867 | 393s
+22:30:09 [OK] BGL/c7_rule_retrieval: 384 new results, 0 errors, $6.89, 2,505,867 tokens | ledger total $37.06 / $150
+22:30:09 [BGL/c8_rag_omit] 384 to run (5 already done)
+22:30:44 [BGL/c8_rag_omit] 50/384 done | cost so far $0.81 | tokens 298,180 | 35s
+22:31:25 [BGL/c8_rag_omit] 100/384 done | cost so far $1.73 | tokens 637,774 | 76s
+22:32:04 [BGL/c8_rag_omit] 150/384 done | cost so far $2.64 | tokens 981,100 | 115s
+22:32:50 [BGL/c8_rag_omit] 200/384 done | cost so far $3.58 | tokens 1,328,602 | 161s
+22:33:32 [BGL/c8_rag_omit] 250/384 done | cost so far $4.53 | tokens 1,672,288 | 203s
+22:34:11 [BGL/c8_rag_omit] 300/384 done | cost so far $5.47 | tokens 2,010,265 | 242s
+22:34:54 [BGL/c8_rag_omit] 350/384 done | cost so far $6.43 | tokens 2,360,270 | 284s
+22:35:21 [BGL/c8_rag_omit] 384/384 done | cost so far $7.07 | tokens 2,594,291 | 311s
+22:35:21 [OK] BGL/c8_rag_omit: 384 new results, 0 errors, $7.07, 2,594,291 tokens | ledger total $44.14 / $150
+maxrss_kb 10395160 elapsed 36:05.22

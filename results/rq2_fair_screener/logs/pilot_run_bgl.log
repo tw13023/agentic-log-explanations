@@ -1,0 +1,36 @@
+21:49:58 [BGL] sample: 389 sessions
+Loading BGL logs from: /home/dave/agentic-log-explanations/logs/BGL.log
+Reading BGL logs: 0it [00:00, ?it/s]Reading BGL logs: 360152it [00:00, 3600630.64it/s]Reading BGL logs: 738983it [00:00, 3710714.10it/s]Reading BGL logs: 1133124it [00:00, 3813496.98it/s]Reading BGL logs: 1544175it [00:00, 3930671.81it/s]Reading BGL logs: 1970700it [00:00, 4051082.71it/s]Reading BGL logs: 2396548it [00:00, 4121559.51it/s]Reading BGL logs: 2812694it [00:00, 4134564.46it/s]Reading BGL logs: 3226154it [00:00, 3888779.03it/s]Reading BGL logs: 3617807it [00:00, 3653092.79it/s]Reading BGL logs: 4007427it [00:01, 3722603.76it/s]Reading BGL logs: 4383012it [00:01, 3619246.29it/s]Reading BGL logs: 4747433it [00:01, 3233602.87it/s]Reading BGL logs: 4747963it [00:01, 3664298.59it/s]
+Loaded 4747963 log lines
+Creating sessions:   0%|          | 0/474796 [00:00<?, ?it/s]Creating sessions:   1%|          | 2827/474796 [00:00<00:36, 12964.89it/s]Creating sessions:   8%|▊         | 38344/474796 [00:00<00:02, 148417.72it/s]Creating sessions:  13%|█▎        | 59770/474796 [00:00<00:03, 125970.38it/s]Creating sessions:  20%|██        | 95458/474796 [00:00<00:02, 189247.07it/s]Creating sessions:  25%|██▌       | 119530/474796 [00:00<00:02, 151683.02it/s]Creating sessions:  32%|███▏      | 153977/474796 [00:00<00:01, 196080.14it/s]Creating sessions:  40%|████      | 191174/474796 [00:01<00:01, 239610.51it/s]Creating sessions:  46%|████▋     | 219789/474796 [00:01<00:01, 182140.27it/s]Creating sessions:  54%|█████▍    | 256297/474796 [00:01<00:00, 221031.58it/s]Creating sessions:  62%|██████▏   | 292361/474796 [00:01<00:01, 174246.67it/s]Creating sessions:  68%|██████▊   | 324461/474796 [00:01<00:00, 201561.08it/s]Creating sessions:  76%|███████▌  | 358639/474796 [00:01<00:00, 231012.88it/s]Creating sessions:  83%|████████▎ | 394492/474796 [00:01<00:00, 260443.20it/s]Creating sessions:  90%|████████▉ | 425000/474796 [00:02<00:00, 182977.46it/s]Creating sessions:  96%|█████████▌| 456093/474796 [00:02<00:00, 207634.96it/s]Creating sessions: 100%|██████████| 474796/474796 [00:02<00:00, 194725.57it/s]
+Evidence store loaded from /home/dave/agentic-log-explanations/results/evidence_store_BGL_screener.json (332357 documents)
+Building BM25 index...
+BM25 index built with 332357 documents
+21:50:14 [BGL] reproduced-hits cache: 0 cached, 5 to compute
+21:50:16 [BGL] reproduced 5/5
+21:50:16 [BGL] reproduced full-run E1-E5 for 5/5 sessions
+21:50:16 [BGL/ref_norag] 5 to run (0 already done)
+21:50:22 [BGL/ref_norag] 5/5 done | cost so far $0.05 | tokens 13,427 | 6s
+21:50:22 [OK] BGL/ref_norag: 5 new results, 0 errors, $0.05, 13,427 tokens | ledger total $0.05 / $150
+21:50:22 [BGL/c1_norag_e0only] 5 to run (0 already done)
+21:50:27 [BGL/c1_norag_e0only] 5/5 done | cost so far $0.05 | tokens 14,231 | 5s
+21:50:27 [OK] BGL/c1_norag_e0only: 5 new results, 0 errors, $0.05, 14,231 tokens | ledger total $0.09 / $150
+21:50:27 [BGL/c2_norag_omit] 5 to run (0 already done)
+21:50:30 [BGL/c2_norag_omit] 5/5 done | cost so far $0.04 | tokens 13,001 | 3s
+21:50:30 [OK] BGL/c2_norag_omit: 5 new results, 0 errors, $0.04, 13,001 tokens | ledger total $0.13 / $150
+21:50:30 [BGL/c3_random] 5 to run (0 already done)
+21:50:35 [BGL/c3_random] 5/5 done | cost so far $0.08 | tokens 31,645 | 4s
+21:50:35 [OK] BGL/c3_random: 5 new results, 0 errors, $0.08, 31,645 tokens | ledger total $0.21 / $150
+21:50:35 [BGL/c4_anomaly_only] 5 to run (0 already done)
+21:50:39 [BGL/c4_anomaly_only] 5/5 done | cost so far $0.07 | tokens 26,354 | 4s
+21:50:39 [OK] BGL/c4_anomaly_only: 5 new results, 0 errors, $0.07, 26,354 tokens | ledger total $0.29 / $150
+21:50:39 [BGL/c5_normal_only] 5 to run (0 already done)
+21:50:43 [BGL/c5_normal_only] 5/5 done | cost so far $0.05 | tokens 17,094 | 4s
+21:50:43 [OK] BGL/c5_normal_only: 5 new results, 0 errors, $0.05, 17,094 tokens | ledger total $0.34 / $150
+21:50:43 [BGL/c7_rule_retrieval] 5 to run (0 already done)
+21:51:28 [BGL/c7_rule_retrieval] 5/5 done | cost so far $0.08 | tokens 28,753 | 45s
+21:51:28 [OK] BGL/c7_rule_retrieval: 5 new results, 0 errors, $0.08, 28,753 tokens | ledger total $0.42 / $150
+21:51:28 [BGL/c8_rag_omit] 5 to run (0 already done)
+21:51:33 [BGL/c8_rag_omit] 5/5 done | cost so far $0.08 | tokens 29,767 | 5s
+21:51:33 [OK] BGL/c8_rag_omit: 5 new results, 0 errors, $0.08, 29,767 tokens | ledger total $0.50 / $150
+maxrss_kb 9111724 elapsed 1:38.88

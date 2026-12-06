@@ -12,6 +12,9 @@ Runs the Reasoner (GPT-5.1, same settings as the full run) on the RQ2 stratified
   c6_no_structural     HDFS only: STRUCTURAL summary removed from E0, evidence and BM25 index [R1.2]
   c7_rule_retrieval    rule-based retrieval: Jaccard overlap of normalized line sets instead of BM25 [R1.2]
   c8_rag_omit          original E1-E5; pattern_match / contrast may be omitted (RAG counterpart of c2)    [R1.3]
+  ref_norag            the paper's original no-RAG condition (notebook 11): production prompt without evidence,
+                       no override, placeholder Screener output (prob [0, 1], margin 1.0); screener protocol only,
+                       written to <out>/<DATASET>/ref_norag.jsonl (Round 3 reference for Table 16)
 
 The original RAG-on (full run) and no-RAG results on the same sessions are the reference conditions.
 E1-E5 of the full run are first reproduced with the production BM25 retriever (sanity check); c3/c4/c5/c7
@@ -67,6 +70,7 @@ OUT_ROOT = REPO_ROOT / "results" / "rq2_fair"
 # Set from the command line in main(): split protocol and (screener protocol) the RQ2 sample file.
 SPLIT_PROTOCOL = "legacy"
 SAMPLE_FILE = None
+RUN_ONLY_REF = ["ref_norag"]
 ALL_CONDITIONS = ["c1_norag_e0only", "c2_norag_omit", "c3_random", "c4_anomaly_only", "c5_normal_only",
                   "c6_no_structural", "c7_rule_retrieval", "c8_rag_omit"]
 REASONER = dict(provider="openai", model="gpt-5.1", temperature=0.1)
@@ -317,10 +321,12 @@ class Context:
 def build(ctx, cond, sid, rng, orig_hits):
     session = ctx.sessions[sid]
     so = ctx.screener(sid)
+    if cond == "ref_norag":  # notebook 11 ran the original no-RAG condition with a placeholder Screener output
+        so = ScreenerOutput(session_id=sid, pred=1, logits=[0.0, 1.0], prob=[0.0, 1.0], margin=1.0)
     pb = PromptBuilder(dataset=ctx.ds, normalizer=ctx.normalizer_used)
     system_prompt, user_prompt = pb.build_prompt(session=session, screener_output=so, evidence_hits=[])
     scores = [h.score for h in orig_hits] + [0.0] * 5
-    if cond in ("c1_norag_e0only", "c2_norag_omit"):
+    if cond in ("c1_norag_e0only", "c2_norag_omit", "ref_norag"):
         slots = []
     elif cond == "c3_random":
         picks = rng.sample(ctx.anom_ids, 4) + rng.sample(ctx.norm_ids, 1)
@@ -538,7 +544,7 @@ def condition_records(ds, cond, out_dir):
     if cond == "ref_norag_orig":
         return [norm(r) for r in load_jsonl(NORAG[ds])]
     if cond == "ref_rag_on":
-        ids = {r["session_id"] for r in load_jsonl(NORAG[ds])}
+        ids = set(sample_ids(ds))
         return [norm(r) for r in load_jsonl(FULL_RUN[ds]) if r["session_id"] in ids]
     src = out_dir / f"{cond}.jsonl"
     return [norm(r) for r in load_jsonl(src)] if src.exists() else []
@@ -650,9 +656,12 @@ def main():
     add_split_args(ap, per_dataset_run_dirs=False)
     args = ap.parse_args()
     configure_split(args)
-    unknown = set(args.conditions) - set(ALL_CONDITIONS) - (set(REF_CONDITIONS) if args.mode == "judge" else set())
+    allowed = set(ALL_CONDITIONS) | (set(REF_CONDITIONS) if args.mode == "judge" else set(RUN_ONLY_REF))
+    unknown = set(args.conditions) - allowed
     if unknown:
         sys.exit(f"[FAIL] unknown conditions: {unknown}")
+    if args.mode == "run" and "ref_norag" in args.conditions and SPLIT_PROTOCOL == "legacy":
+        sys.exit("[FAIL] ref_norag is generated only for the screener protocol (legacy uses the frozen file)")
     failed = run(args) if args.mode == "run" else judge(args)
     if failed:
         print(f"[WARN] {failed} items failed; re-run the same command to fill them in")

@@ -183,7 +183,22 @@
     "checks_fired": {}
    }
   },
-  "natural_errors": null,
+  "natural_errors": {
+   "YES": {
+    "claims": 834,
+    "doc_kw_flag": 0.0,
+    "span_kw_flag": 0.0,
+    "any_flag": 0.0
+   },
+   "NO": {
+    "claims": 333,
+    "doc_kw_flag": 0.0,
+    "span_kw_flag": 0.0,
+    "any_flag": 0.0
+   },
+   "sessions_with_rejected_claim": 281,
+   "of_which_pass_verifier": 281
+  },
   "examples": {
    "S1": {
     "session_id": "BGL_03052890",
@@ -2011,7 +2026,22 @@
     "checks_fired": {}
    }
   },
-  "natural_errors": null,
+  "natural_errors": {
+   "YES": {
+    "claims": 565,
+    "doc_kw_flag": 0.0,
+    "span_kw_flag": 0.0017699115044247787,
+    "any_flag": 0.0017699115044247787
+   },
+   "NO": {
+    "claims": 176,
+    "doc_kw_flag": 0.0,
+    "span_kw_flag": 0.0,
+    "any_flag": 0.0
+   },
+   "sessions_with_rejected_claim": 147,
+   "of_which_pass_verifier": 147
+  },
   "examples": {
    "S1": {
     "session_id": "HDFS_blk_3958128381175913794",

@@ -1,0 +1,31 @@
+Loading BGL logs from: /home/dave/agentic-log-explanations/logs/BGL.log
+Reading BGL logs: 0it [00:00, ?it/s]Reading BGL logs: 281618it [00:00, 2816001.41it/s]Reading BGL logs: 563219it [00:00, 2720654.44it/s]Reading BGL logs: 841075it [00:00, 2746572.66it/s]Reading BGL logs: 1115902it [00:00, 2614918.13it/s]Reading BGL logs: 1435497it [00:00, 2816212.84it/s]Reading BGL logs: 1810019it [00:00, 3123895.96it/s]Reading BGL logs: 2198188it [00:00, 3367270.76it/s]Reading BGL logs: 2536507it [00:00, 3275714.77it/s]Reading BGL logs: 2865596it [00:00, 3179397.84it/s]Reading BGL logs: 3184954it [00:01, 2532707.09it/s]Reading BGL logs: 3458503it [00:01, 2392872.35it/s]Reading BGL logs: 3711910it [00:01, 2292800.63it/s]Reading BGL logs: 4004978it [00:01, 2453601.05it/s]Reading BGL logs: 4332439it [00:01, 2670980.39it/s]Reading BGL logs: 4609430it [00:01, 2543147.94it/s]Reading BGL logs: 4747963it [00:01, 2697385.44it/s]
+Loaded 4747963 log lines
+Creating sessions:   0%|          | 0/474796 [00:00<?, ?it/s]Creating sessions:   1%|          | 5376/474796 [00:00<00:08, 53758.13it/s]Creating sessions:   5%|▌         | 24309/474796 [00:00<00:03, 113046.30it/s]Creating sessions:   9%|▊         | 41216/474796 [00:00<00:03, 136335.97it/s]Creating sessions:  12%|█▏        | 55364/474796 [00:00<00:03, 125270.82it/s]Creating sessions:  19%|█▉        | 89451/474796 [00:00<00:01, 195420.47it/s]Creating sessions:  23%|██▎       | 109781/474796 [00:00<00:02, 168573.06it/s]Creating sessions:  31%|███       | 145490/474796 [00:00<00:01, 172471.71it/s]Creating sessions:  39%|███▊      | 183732/474796 [00:01<00:01, 222205.32it/s]Creating sessions:  44%|████▍     | 208066/474796 [00:01<00:01, 187161.37it/s]Creating sessions:  52%|█████▏    | 246522/474796 [00:01<00:00, 232374.09it/s]Creating sessions:  60%|█████▉    | 284271/474796 [00:01<00:00, 268148.92it/s]Creating sessions:  66%|██████▌   | 314055/474796 [00:01<00:00, 206619.70it/s]Creating sessions:  74%|███████▎  | 349628/474796 [00:01<00:00, 239115.09it/s]Creating sessions:  81%|████████  | 384357/474796 [00:01<00:00, 192136.00it/s]Creating sessions:  89%|████████▊ | 420330/474796 [00:02<00:00, 225233.78it/s]Creating sessions:  95%|█████████▌| 451364/474796 [00:02<00:00, 243955.40it/s]Creating sessions: 100%|██████████| 474796/474796 [00:02<00:00, 209505.41it/s]
+21:56:50 [BGL/ref_rag_on] judge: 15 claims to judge (0 cached)
+21:56:51 [BGL/ref_rag_on] judge 15/15 | $0.04
+21:56:51 [OK] BGL/ref_rag_on judge done, $0.04 | ledger total $1.30
+21:56:51 [BGL/ref_norag_orig] judge: 15 claims to judge (0 cached)
+21:56:53 [BGL/ref_norag_orig] judge 15/15 | $0.02
+21:56:53 [OK] BGL/ref_norag_orig judge done, $0.02 | ledger total $1.31
+21:56:53 [BGL/c1_norag_e0only] judge: 15 claims to judge (0 cached)
+21:56:54 [BGL/c1_norag_e0only] judge 15/15 | $0.02
+21:56:54 [OK] BGL/c1_norag_e0only judge done, $0.02 | ledger total $1.34
+21:56:54 [BGL/c2_norag_omit] judge: 5 claims to judge (0 cached)
+21:56:54 [BGL/c2_norag_omit] judge 5/5 | $0.01
+21:56:54 [OK] BGL/c2_norag_omit judge done, $0.01 | ledger total $1.34
+21:56:54 [BGL/c3_random] judge: 15 claims to judge (0 cached)
+21:56:56 [BGL/c3_random] judge 15/15 | $0.03
+21:56:56 [OK] BGL/c3_random judge done, $0.03 | ledger total $1.38
+21:56:56 [BGL/c4_anomaly_only] judge: 15 claims to judge (0 cached)
+21:56:57 [BGL/c4_anomaly_only] judge 15/15 | $0.05
+21:56:57 [OK] BGL/c4_anomaly_only judge done, $0.05 | ledger total $1.43
+21:56:57 [BGL/c5_normal_only] judge: 13 claims to judge (0 cached)
+21:57:01 [BGL/c5_normal_only] judge 13/13 | $0.02
+21:57:01 [OK] BGL/c5_normal_only judge done, $0.02 | ledger total $1.45
+21:57:01 [BGL/c7_rule_retrieval] judge: 15 claims to judge (0 cached)
+21:57:02 [BGL/c7_rule_retrieval] judge 15/15 | $0.03
+21:57:02 [OK] BGL/c7_rule_retrieval judge done, $0.03 | ledger total $1.48
+21:57:02 [BGL/c8_rag_omit] judge: 15 claims to judge (0 cached)
+21:57:04 [BGL/c8_rag_omit] judge 15/15 | $0.05
+21:57:04 [OK] BGL/c8_rag_omit judge done, $0.05 | ledger total $1.53

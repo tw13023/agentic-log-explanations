@@ -85,4 +85,17 @@ step cost_legacy pipelines/cost_overhead.py || exit 1
 check cost_legacy_same cmp results/cost/cost_overhead_20261029_185740.txt "$(newest 'results/cost/cost_overhead_2*.txt')" || exit 1
 step cost_screener pipelines/cost_overhead.py "${SPLIT[@]}" || exit 1
 
+# 6. After T6 (RQ2 judge decisions on the unified split): Section 4.4.1 judge agreement, Table 12 natural errors,
+#    and Tables 16-18 / C6 comparison. Legacy outputs must equal the Round 2 files first.
+step cc2_legacy pipelines/rq1_count_check.py || exit 1
+check cc2_legacy_same cmp results/rq1/count_check_20261029_160657.txt "$(newest 'results/rq1/count_check_2*.txt')" || exit 1
+step cc2_screener pipelines/rq1_count_check.py "${SPLIT[@]}" || exit 1
+step st2_legacy pipelines/rq1_verifier_stress_test.py || exit 1
+check st2_legacy_same cmp results/rq1/verifier_stress_20261029_160745.txt "$(newest 'results/rq1/verifier_stress_2*.txt')" || exit 1
+step st2_screener pipelines/rq1_verifier_stress_test.py "${SPLIT[@]}" || exit 1
+step rq2sum_legacy pipelines/rq2_fair_summary.py || exit 1
+check rq2sum_legacy_same git diff --exit-code --stat -- results/rq2_fair/summary_fair_baselines.txt \
+  results/rq2_fair/summary_fair_baselines.json || exit 1
+step rq2sum_screener pipelines/rq2_fair_summary.py "${SPLIT[@]}" || exit 1
+
 echo "[DONE] $(date '+%F %T')" | tee -a "$LOG/runner.log"
