@@ -67,3 +67,8 @@ results/round3_runs/*/screener_outputs.jsonl
 results_HDFS/round3_runs/*/explanations.jsonl
 results_HDFS/round3_runs/*/screener_outputs.jsonl
 results/rq2_fair_screener/*.lock
+
+# Judge-validation human studies: answer keys, samples, judge decisions and labels stay local while raters are
+# blind (public repository). Commit summaries only after the study is complete.
+results/r2_judge_validation/
+results/r3_judge_validation/
