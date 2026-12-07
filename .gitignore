@@ -72,3 +72,7 @@ results/rq2_fair_screener/*.lock
 # blind (public repository). Commit summaries only after the study is complete.
 results/r2_judge_validation/
 results/r3_judge_validation/
+
+# Round 3 Table 13 ratings and files that quote rater notes: local only (author decision 2026-12-07)
+results/rq1/human_eval_r3/
+results/rq1/inter_rater_disagreements_screener.csv

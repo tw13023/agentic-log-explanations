@@ -16,7 +16,11 @@ Reads the frozen ratings in inputs/rq1/ (author + two independent raters, same
 No LLM calls; runs in seconds.
 
 Usage:
-    python pipelines/rq1_inter_rater.py
+    python pipelines/rq1_inter_rater.py             # Round 2 (frozen inputs/rq1, author + raterB + raterC)
+    python pipelines/rq1_inter_rater.py --round3    # Round 3 (results/rq1/human_eval_r3, raterA + raterB + raterC)
+
+Round 3 (task T9, decision 15): three raters who were not involved in this work, so every rater is independent;
+the "independent raters only" rows then equal the all-rater rows. Outputs get the suffix _screener.
 """
 
 import csv
@@ -119,6 +123,17 @@ def bootstrap_ci(x, rng, n_boot=N_BOOT):
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
+SUFFIX = ""
+
+
+def configure_round3():
+    global INPUT_DIR, RATER_FILES, INDEPENDENT, SUFFIX
+    INPUT_DIR = REPO_ROOT / "results" / "rq1" / "human_eval_r3"
+    RATER_FILES = {r: f"human_eval_ratings_{r}.json" for r in ("raterA", "raterB", "raterC")}
+    INDEPENDENT = list(RATER_FILES)
+    SUFFIX = "_screener"
+
+
 def load():
     ratings = {}
     for name, fname in RATER_FILES.items():
@@ -126,13 +141,17 @@ def load():
             d = json.load(f)
         assert d.get("rubric_version") == "v1", f"{fname}: rubric version"
         ratings[name] = d["ratings"]
-    ids = sorted(ratings["author"])
+    first = next(iter(ratings))
+    ids = sorted(ratings[first])
     for name, r in ratings.items():
-        assert sorted(r) == ids, f"{name}: session ids differ from the author's 100 sessions"
+        assert sorted(r) == ids, f"{name}: session ids differ from {first}'s 100 sessions"
     return ratings, ids
 
 
 def main():
+    import sys
+    if "--round3" in sys.argv[1:]:
+        configure_round3()
     ratings, ids = load()
     rng = np.random.default_rng(SEED)
     raters = list(RATER_FILES)
@@ -179,9 +198,9 @@ def main():
                                       **{f"notes_{r}": ratings[r][s].get("notes", "") for r in raters}})
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    with open(OUT_DIR / "inter_rater_summary.json", "w", encoding="utf-8") as f:
+    with open(OUT_DIR / f"inter_rater_summary{SUFFIX}.json", "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
-    with open(OUT_DIR / "inter_rater_disagreements.csv", "w", encoding="utf-8", newline="") as f:
+    with open(OUT_DIR / f"inter_rater_disagreements{SUFFIX}.csv", "w", encoding="utf-8", newline="") as f:
         if disagreements:
             w = csv.DictWriter(f, fieldnames=list(disagreements[0]))
             w.writeheader()
@@ -191,7 +210,7 @@ def main():
     lines = []
     p = lines.append
     p("=" * 100)
-    p("RQ1 HUMAN EVALUATION - THREE RATERS (author + raterB + raterC), n = 50 sessions per dataset")
+    p(f"RQ1 HUMAN EVALUATION - THREE RATERS ({' + '.join(RATER_FILES)}), n = 50 sessions per dataset")
     p("=" * 100)
     p("\nProposed Table 10: pooled mean over the three raters [95% bootstrap CI]; Actionable = share of Y")
     p(f"{'Dimension':<20} | {'BGL':^24} | {'HDFS':^24} | {'alpha (3 raters)':>16} | {'AC2/AC1':>8}")
@@ -220,7 +239,7 @@ def main():
     p("\nAgreement (Overall, n = 100)")
     p(f"{'Dimension':<20} | {'raters':<12} | {'exact':>6} | {'within1':>7} | {'alpha':>6} | {'AC2/AC1':>7}")
     for dim in DIMS + ["actionable"]:
-        for key, label in (("all_3_raters", "all 3"), ("independent_only", "B + C only")):
+        for key, label in (("all_3_raters", "all 3"), ("independent_only", " + ".join(r[-1] for r in INDEPENDENT) + " only")):
             ag = summary["agreement"]["Overall"][dim][key]
             alpha = ag.get("krippendorff_alpha_ordinal", ag.get("krippendorff_alpha_nominal"))
             ac = ag.get("gwet_ac2_linear", ag.get("gwet_ac1"))
@@ -233,12 +252,12 @@ def main():
         p(f"  {DIM_LABELS[dim]:<20} " + "  ".join(f"{k}: {v:.3f}" for k, v in summary["pairwise_kappa"][dim].items()))
 
     p(f"\nDisagreements (range >= 2 points): {len(disagreements)} session-dimension pairs "
-      f"-> {OUT_DIR.relative_to(REPO_ROOT) / 'inter_rater_disagreements.csv'}")
+      f"-> {OUT_DIR.relative_to(REPO_ROOT) / f'inter_rater_disagreements{SUFFIX}.csv'}")
     report = "\n".join(lines)
     print(report)
-    with open(OUT_DIR / "inter_rater_summary.txt", "w", encoding="utf-8") as f:
+    with open(OUT_DIR / f"inter_rater_summary{SUFFIX}.txt", "w", encoding="utf-8") as f:
         f.write(report + "\n")
-    print(f"\n[OK] saved {OUT_DIR.relative_to(REPO_ROOT)}/inter_rater_summary.{{json,txt}}")
+    print(f"\n[OK] saved {OUT_DIR.relative_to(REPO_ROOT)}/inter_rater_summary{SUFFIX}.{{json,txt}}")
 
 
 if __name__ == "__main__":
