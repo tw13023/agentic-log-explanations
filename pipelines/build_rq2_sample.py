@@ -15,6 +15,7 @@ Usage:
       --run-dir-bgl results/round3_runs/BGL_screener_alllinlog_full \
       --run-dir-hdfs results_HDFS/round3_runs/HDFS_screener_alllinlog_full
 Output (screener): results/rq2_fair_screener/rq2_sample.json  {"BGL": [ids], "HDFS": [ids], "_meta": {...}}
+R3.2 runs: --out results/r32_judge/<split>_<screener>/rq2_sample.json (an existing different sample is never overwritten)
 """
 
 import argparse
@@ -54,6 +55,8 @@ def main():
     ap = argparse.ArgumentParser(description="RQ2 signature-stratified sample")
     add_split_args(ap)
     ap.add_argument("--check-legacy", action="store_true")
+    ap.add_argument("--out", default=None, help="sample file (default results/rq2_fair_<protocol>/rq2_sample.json); "
+                    "R3.2 runs use results/r32_judge/<split>_<screener>/rq2_sample.json")
     args = ap.parse_args()
 
     if args.check_legacy:
@@ -81,7 +84,8 @@ def main():
         out["_meta"]["runs"][ds] = str(art["full_run"])
         top = Counter(recs[s]["normalized_signature"] for s in ids).most_common(3)
         print(f"[OK] {ds}: {len(ids)} sessions over {n_sig} signatures (of {len(records)} explained); top {top}")
-    path = ROOT / "results" / f"rq2_fair_{args.split_protocol}" / "rq2_sample.json"
+    path = (Path(args.out).resolve() if args.out
+            else ROOT / "results" / f"rq2_fair_{args.split_protocol}" / "rq2_sample.json")
     if path.exists():
         old = json.load(open(path, encoding="utf-8"))
         if any(old.get(ds) != out[ds] for ds in ("BGL", "HDFS")):

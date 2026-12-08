@@ -12,6 +12,12 @@ For each dataset this script
 
 No model, GPU, or LLM is needed. Usage:
     python pipelines/build_split_manifest.py [--datasets BGL HDFS] [--skip-evidence-store]
+    python pipelines/build_split_manifest.py --protocol chrono [--datasets BGL HDFS] [--skip-evidence-store]
+
+--protocol chrono (R3.2, task T7) checks split_protocol="chrono" instead: its test sessions (ids, order, labels) equal
+the test sets of the chronological AllLinLog run (results/screener_chrono/<DS>/test_probs_*.json) and of the
+chronological TF-IDF + LR run (results/baselines/tfidf_lr_preds_<DS>_chrono_*.json); the splits are disjoint and in
+time order; the evidence store is train-only. Writes results/splits/{DATASET}_chrono_split_{manifest.csv.gz,summary.json}.
 """
 
 import argparse
@@ -212,12 +218,61 @@ def verify(dataset, skip_evidence_store):
     return report["all_checks_ok"]
 
 
+def verify_chrono(dataset, skip_evidence_store):
+    import glob
+    print(f"\n=== {dataset} (chrono) ===")
+    report = {"dataset": dataset, "split_protocol": "chrono", "created": datetime.now().isoformat(timespec="seconds"),
+              "checks": []}
+    loader = make_loader(dataset, "chrono")
+    parts = {name: loader.get_sessions(name) for name in SPLITS}
+    ids = {name: {s.session_id for s in parts[name]} for name in SPLITS}
+    conv = (lambda i: f"BGL_{int(i) * 10:08d}") if dataset == "BGL" else (lambda b: f"HDFS_{b}")
+    refs = {"alllinlog": sorted(glob.glob(str(REPO_ROOT / f"results/screener_chrono/{dataset}/test_probs_*.json")))[-1],
+            "tfidf_lr": sorted(glob.glob(str(REPO_ROOT / f"results/baselines/tfidf_lr_preds_{dataset}_chrono_*.json")))[-1]}
+    test_ids = [s.session_id for s in parts["test"]]
+    test_labels = [s.label for s in parts["test"]]
+    for name, path in refs.items():
+        d = json.load(open(path, encoding="utf-8"))
+        check([conv(i) for i in d["ids"]] == test_ids and list(d["labels"]) == test_labels,
+              f"test set == {name} chronological run ({Path(path).name}): ids in order and labels", report)
+    check(all(not (ids[a] & ids[b]) for a, b in (("train", "val"), ("train", "test"), ("val", "test"))),
+          "train, val and test are pairwise disjoint", report)
+    key = (lambda s: s.metadata["start_idx"]) if dataset == "BGL" else (lambda s: s.metadata["first_ts"])
+    check(max(map(key, parts["train"])) <= min(map(key, parts["val"])) and
+          max(map(key, parts["val"])) <= min(map(key, parts["test"])), "train precedes val precedes test in time", report)
+    if not skip_evidence_store:
+        store = build_evidence_store(loader, dataset)
+        doc_sessions = {d.session_id for d in store.documents}
+        check(doc_sessions <= ids["train"], f"evidence store: {len(doc_sessions):,} source sessions, all train", report)
+        del store
+    report["splits"] = {name: {"total": len(ids[name]), "normal": sum(s.label == 0 for s in parts[name]),
+                               "anomalous": sum(s.label == 1 for s in parts[name]), "sha256_sorted_ids": ids_sha256(ids[name])}
+                        for name in SPLITS}
+    report["references"] = {k: Path(v).relative_to(REPO_ROOT).as_posix() for k, v in refs.items()}
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    manifest = OUT_DIR / f"{dataset}_chrono_split_manifest.csv.gz"
+    with gzip.open(manifest, "wt", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["session_id", "split", "label"])
+        for sid, sp, lab in sorted((s.session_id, s.split, s.label) for name in SPLITS for s in parts[name]):
+            writer.writerow([sid, sp, lab])
+    report["manifest"] = manifest.relative_to(REPO_ROOT).as_posix()
+    report["manifest_sha256"] = hashlib.sha256(manifest.read_bytes()).hexdigest()
+    report["all_checks_ok"] = all(c["ok"] for c in report["checks"])
+    summary = OUT_DIR / f"{dataset}_chrono_split_summary.json"
+    summary.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    print(f"  [OK] wrote {report['manifest']} and {summary.relative_to(REPO_ROOT).as_posix()}")
+    return report["all_checks_ok"]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--protocol", choices=["screener", "chrono"], default="screener")
     parser.add_argument("--datasets", nargs="+", default=["BGL", "HDFS"], choices=["BGL", "HDFS"])
     parser.add_argument("--skip-evidence-store", action="store_true", help="skip the (slow) evidence-store check")
     args = parser.parse_args()
-    ok = [verify(ds, args.skip_evidence_store) for ds in args.datasets]
+    fn = verify_chrono if args.protocol == "chrono" else verify
+    ok = [fn(ds, args.skip_evidence_store) for ds in args.datasets]
     print("\n[OK] all checks passed" if all(ok) else "\n[FAIL] at least one check failed")
     sys.exit(0 if all(ok) else 1)
 

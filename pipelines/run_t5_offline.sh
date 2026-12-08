@@ -98,4 +98,9 @@ check rq2sum_legacy_same git diff --exit-code --stat -- results/rq2_fair/summary
   results/rq2_fair/summary_fair_baselines.json || exit 1
 step rq2sum_screener pipelines/rq2_fair_summary.py "${SPLIT[@]}" || exit 1
 
+# 7. After the Round 3 Table 13 ratings (T9 part A): Section 4.4.1 rater-note comparison
+step cc3_legacy pipelines/rq1_count_check.py || exit 1
+check cc3_legacy_same cmp results/rq1/count_check_20261029_160657.txt "$(newest 'results/rq1/count_check_2*.txt')" || exit 1
+step cc3_screener pipelines/rq1_count_check.py "${SPLIT[@]}" || exit 1
+
 echo "[DONE] $(date '+%F %T')" | tee -a "$LOG/runner.log"

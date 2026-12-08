@@ -52,6 +52,12 @@ def rate(a, b):
     return a / b if b else None
 
 
+# Round 3 (screener split): raterA/B/C ratings; notes in Chinese are matched with a manual list (see the JSON file)
+R3_DIR = ROOT / "results" / "rq1" / "human_eval_r3"
+R3_RATINGS = {r: R3_DIR / f"human_eval_ratings_{r}.json" for r in ("raterA", "raterB", "raterC")}
+MANUAL_COUNT_NOTES = {}
+
+
 def judge_and_notes(ds, cases, per_claim, sess_flag, with_notes=True):
     """Count-check status vs the GPT-4.1 judge (RQ2 sample, RAG-on) and vs rater notes reporting count errors."""
     recs, judge = records(ds, "ref_rag_on")
@@ -71,7 +77,8 @@ def judge_and_notes(ds, cases, per_claim, sess_flag, with_notes=True):
     for rater, p in (RATINGS.items() if with_notes else ()):
         rs = json.load(open(p, encoding="utf-8"))["ratings"]
         rated = {sid: r for sid, r in rs.items() if r.get("dataset") == ds and sid in cases}
-        noted = {sid for sid, r in rated.items() if COUNT_NOTE_RE.search(r.get("notes", "") or "")}
+        noted = {sid for sid, r in rated.items() if COUNT_NOTE_RE.search(r.get("notes", "") or "")
+                 or sid in MANUAL_COUNT_NOTES.get(rater, ())}
         human[rater] = {"rated": len(rated), "notes_report_count_error": len(noted),
                         "of_which_flagged": len(noted & sess_flag),
                         "flagged_among_rated": len(set(rated) & sess_flag),
@@ -106,11 +113,12 @@ def run_dataset(ds, verifier):
     # 2. judge agreement (RQ2 sample, RAG-on; Round 3: task T6) and 3. rater notes (Round 3: new ratings, not yet)
     judge_tab, human = None, None
     legacy = stress.SPLIT_PROTOCOL == "legacy"
+    ratings_ready = legacy or all(p.exists() for p in R3_RATINGS.values())
     if stress.RQ2_READY:
-        judge_tab, human = judge_and_notes(ds, cases, per_claim, sess_flag, with_notes=legacy)
+        judge_tab, human = judge_and_notes(ds, cases, per_claim, sess_flag, with_notes=ratings_ready)
     else:
         print(f"[WARN] {ds}: judge agreement skipped (no RQ2 judge decisions for split {stress.SPLIT_PROTOCOL!r})")
-    if not legacy:
+    if not ratings_ready:
         print(f"[WARN] {ds}: rater notes skipped (no ratings for split {stress.SPLIT_PROTOCOL!r} yet)")
 
     # 4. injected numeric alteration (M1)
@@ -182,6 +190,11 @@ def main():
     add_split_args(ap)
     args = ap.parse_args()
     stress.SPLIT_PROTOCOL = args.split_protocol
+    if args.split_protocol != "legacy" and all(p.exists() for p in R3_RATINGS.values()):
+        RATINGS.clear()
+        RATINGS.update(R3_RATINGS)
+        m = json.load(open(R3_DIR / "count_error_notes_manual.json", encoding="utf-8"))
+        MANUAL_COUNT_NOTES.update({r: set(m[r]) for r in R3_RATINGS})
     import rq2_fair_summary
     stress.RQ2_READY = rq2_fair_summary.use_split(args.split_protocol,
                                                   {ds: run_dir_for(args, ds) for ds in ("BGL", "HDFS")})

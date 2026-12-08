@@ -36,6 +36,7 @@ last line is ignored). Judge decisions are cached atomically every 25 claims. A 
 import argparse
 import ast
 import fcntl
+import hashlib
 import json
 import random
 import re
@@ -70,6 +71,7 @@ OUT_ROOT = REPO_ROOT / "results" / "rq2_fair"
 # Set from the command line in main(): split protocol and (screener protocol) the RQ2 sample file.
 SPLIT_PROTOCOL = "legacy"
 SAMPLE_FILE = None
+MOCK_JUDGE = False  # --mock-judge: deterministic YES/NO without an API call (resume tests only)
 RUN_ONLY_REF = ["ref_norag"]
 ALL_CONDITIONS = ["c1_norag_e0only", "c2_norag_omit", "c3_random", "c4_anomaly_only", "c5_normal_only",
                   "c6_no_structural", "c7_rule_retrieval", "c8_rag_omit"]
@@ -556,6 +558,7 @@ def judge(args):
     ledger = Ledger(args.max_cost)
     failed_total = 0
     out_dir = OUT_ROOT / ds
+    out_dir.mkdir(parents=True, exist_ok=True)  # judge-only roots (R3.2) have no run step
     run_log = out_dir / "run_log.txt"
     if ledger.exceeded():
         log(f"[FAIL] budget ${ledger.max_cost:.0f} reached (ledger ${ledger.total:.2f}) - nothing to do.", run_log)
@@ -591,6 +594,9 @@ def judge(args):
             key, claim, ev = t
             if ev is None:
                 return key, "NO_STRUCTURAL", 0.0
+            if MOCK_JUDGE:
+                time.sleep(0.02)
+                return key, ("YES" if int(hashlib.sha256(key.encode()).hexdigest(), 16) % 2 else "NO"), 0.0
             if ledger.exceeded():
                 return key, None, 0.0
             llm = get_client(**JUDGE)
@@ -628,8 +634,14 @@ def judge(args):
 
 def configure_split(args):
     """Point the module paths at the artifacts of the chosen split protocol."""
-    global SPLIT_PROTOCOL, SAMPLE_FILE, OUT_ROOT
+    global SPLIT_PROTOCOL, SAMPLE_FILE, OUT_ROOT, MOCK_JUDGE
     SPLIT_PROTOCOL = args.split_protocol
+    MOCK_JUDGE = args.mock_judge
+    if args.mock_judge and (args.mode != "judge" or not args.out_root
+                            or Path(args.out_root).resolve().name.startswith("rq2_fair")):
+        sys.exit("[FAIL] --mock-judge needs judge mode and a scratch --out-root (never a rq2_fair* directory)")
+    if args.out_root and SPLIT_PROTOCOL == "legacy":
+        sys.exit("[FAIL] --out-root is not available for the legacy protocol")
     if SPLIT_PROTOCOL == "legacy":
         return
     if not args.sample_file:
@@ -638,7 +650,8 @@ def configure_split(args):
     art = artifacts(args.dataset, SPLIT_PROTOCOL, args.run_dir)
     FULL_RUN[args.dataset] = require(art, "full_run", args.dataset)
     STORE[args.dataset] = art["evidence_store"]
-    OUT_ROOT = REPO_ROOT / "results" / f"rq2_fair_{SPLIT_PROTOCOL}"
+    OUT_ROOT = (Path(args.out_root).resolve() if args.out_root
+                else REPO_ROOT / "results" / f"rq2_fair_{SPLIT_PROTOCOL}")
     # Round 3 reference no-RAG outputs live next to the other conditions
     NORAG[args.dataset] = OUT_ROOT / args.dataset / "ref_norag.jsonl"
 
@@ -653,6 +666,10 @@ def main():
     ap.add_argument("--max-cost", type=float, default=100.0, help="USD cap over ALL runs (cost_ledger.json)")
     ap.add_argument("--sample-file", default=None,
                     help='JSON {"BGL": [session ids], "HDFS": [...]}: the RQ2 sample (required for screener)')
+    ap.add_argument("--out-root", default=None,
+                    help="output root with its own cost ledger (default results/rq2_fair_<protocol>); "
+                         "R3.2 judge runs use results/r32_judge/<split>_<screener>")
+    ap.add_argument("--mock-judge", action="store_true", help="no API call; deterministic answers (resume tests)")
     add_split_args(ap, per_dataset_run_dirs=False)
     args = ap.parse_args()
     configure_split(args)

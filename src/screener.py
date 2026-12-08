@@ -319,13 +319,15 @@ class Screener:
         
         print(f"Loading Screener for {dataset} on {device}")
         
-        # Get config
+        # Get config (a copy: the class-level CONFIGS must not change between loads)
         config = cls.CONFIGS.get(dataset.upper())
         if config is None:
             raise ValueError(f"Unknown dataset: {dataset}. Supported: {list(cls.CONFIGS.keys())}")
-        
-        if max_seq_len:
-            config["max_seq_len"] = max_seq_len
+        config = dict(config)
+        state = torch.load(model_path, map_location=device, weights_only=True)
+        # The position-embedding size is fixed by the checkpoint (the chronological BGL Screener uses 4096 instead
+        # of 2549); the random-split checkpoints equal CONFIGS, so their behaviour is unchanged.
+        config["max_seq_len"] = max_seq_len or state["embedding_layer.position_embedding.weight"].shape[0]
         
         # Load tokenizer
         print("Loading cl100k_base (GPT-4) tokenizer...")
@@ -347,9 +349,7 @@ class Screener:
         
         # Load weights
         print(f"Loading model weights from: {model_path}")
-        model.load_state_dict(
-            torch.load(model_path, map_location=device, weights_only=True)
-        )
+        model.load_state_dict(state)
         model.eval()
         
         total_params = sum(p.numel() for p in model.parameters())

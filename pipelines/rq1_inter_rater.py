@@ -16,7 +16,17 @@ Reads the frozen ratings in inputs/rq1/ (author + two independent raters, same
 No LLM calls; runs in seconds.
 
 Usage:
-    python pipelines/rq1_inter_rater.py
+    python pipelines/rq1_inter_rater.py             # Round 2 (frozen inputs/rq1, author + raterB + raterC)
+    python pipelines/rq1_inter_rater.py --round3    # Round 3 (results/rq1/human_eval_r3, raterA + raterB + raterC)
+    python pipelines/rq1_inter_rater.py --r32       # R3.2 (results/rq1/human_eval_r32, chrono TF-IDF + LR system)
+
+Round 3 (task T9, decision 15): three raters who were not involved in this work, so every rater is independent;
+the "independent raters only" rows then equal the all-rater rows. Outputs get the suffix _screener.
+
+R3.2 (decision 16): the same three raters rated 50 + 50 sessions of the chronological-split TF-IDF + LR complete
+system, sampled in proportion to the run's Screener false-positive share (BGL 48 TP + 2 FP, HDFS 47 + 3). Same
+statistics, plus the true-positive subset and the Table 13 (_screener) pooled means side by side (descriptive only;
+split and Screener are confounded). Outputs get the suffix _r32_chrono_tfidf.
 """
 
 import csv
@@ -119,6 +129,36 @@ def bootstrap_ci(x, rng, n_boot=N_BOOT):
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
+SUFFIX = ""
+
+
+def configure_round3():
+    global INPUT_DIR, RATER_FILES, INDEPENDENT, SUFFIX
+    INPUT_DIR = REPO_ROOT / "results" / "rq1" / "human_eval_r3"
+    RATER_FILES = {r: f"human_eval_ratings_{r}.json" for r in ("raterA", "raterB", "raterC")}
+    INDEPENDENT = list(RATER_FILES)
+    SUFFIX = "_screener"
+
+
+R32_RUNS = {"BGL": REPO_ROOT / "results/round3_runs/BGL_chrono_tfidf_lr_full",
+            "HDFS": REPO_ROOT / "results_HDFS/round3_runs/HDFS_chrono_tfidf_lr_full"}
+LABELS = None  # session_id -> ground-truth label (1 = true positive), R3.2 mode only
+
+
+def configure_r32():
+    global INPUT_DIR, RATER_FILES, INDEPENDENT, SUFFIX, LABELS
+    configure_round3()
+    INPUT_DIR = REPO_ROOT / "results" / "rq1" / "human_eval_r32"
+    SUFFIX = "_r32_chrono_tfidf"
+    LABELS = {}
+    for rd in R32_RUNS.values():
+        with open(rd / "explanations.jsonl", encoding="utf-8") as f:
+            for line in f:
+                if line.strip():
+                    x = json.loads(line)
+                    LABELS[x["session_id"]] = x["label"]
+
+
 def load():
     ratings = {}
     for name, fname in RATER_FILES.items():
@@ -126,19 +166,31 @@ def load():
             d = json.load(f)
         assert d.get("rubric_version") == "v1", f"{fname}: rubric version"
         ratings[name] = d["ratings"]
-    ids = sorted(ratings["author"])
+    first = next(iter(ratings))
+    ids = sorted(ratings[first])
     for name, r in ratings.items():
-        assert sorted(r) == ids, f"{name}: session ids differ from the author's 100 sessions"
+        assert sorted(r) == ids, f"{name}: session ids differ from {first}'s 100 sessions"
     return ratings, ids
 
 
 def main():
+    import sys
+    if "--round3" in sys.argv[1:]:
+        configure_round3()
+    elif "--r32" in sys.argv[1:]:
+        configure_r32()
     ratings, ids = load()
     rng = np.random.default_rng(SEED)
     raters = list(RATER_FILES)
     datasets = {"BGL": [s for s in ids if s.startswith("BGL")],
                 "HDFS": [s for s in ids if s.startswith("HDFS")],
                 "Overall": ids}
+    if LABELS is not None:
+        missing = [s for s in ids if s not in LABELS]
+        assert not missing, f"no run label for {missing[:3]}"
+        for ds in ("BGL", "HDFS", "Overall"):
+            datasets[f"{ds} TP"] = [s for s in datasets[ds] if LABELS[s] == 1]
+            datasets[f"{ds} FP"] = [s for s in datasets[ds] if LABELS[s] == 0]
 
     def matrix(sids, dim, who):
         if dim == "actionable":
@@ -149,6 +201,8 @@ def main():
                "bootstrap": {"n": N_BOOT, "seed": SEED}, "scores": {}, "agreement": {}, "pairwise_kappa": {}}
 
     for ds, sids in datasets.items():
+        if len(sids) < 10:  # FP strata (2-3 sessions): per-session listing only, no CIs or agreement
+            continue
         summary["scores"][ds] = {}
         summary["agreement"][ds] = {}
         for dim in DIMS + ["actionable"]:
@@ -179,9 +233,9 @@ def main():
                                       **{f"notes_{r}": ratings[r][s].get("notes", "") for r in raters}})
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    with open(OUT_DIR / "inter_rater_summary.json", "w", encoding="utf-8") as f:
+    with open(OUT_DIR / f"inter_rater_summary{SUFFIX}.json", "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
-    with open(OUT_DIR / "inter_rater_disagreements.csv", "w", encoding="utf-8", newline="") as f:
+    with open(OUT_DIR / f"inter_rater_disagreements{SUFFIX}.csv", "w", encoding="utf-8", newline="") as f:
         if disagreements:
             w = csv.DictWriter(f, fieldnames=list(disagreements[0]))
             w.writeheader()
@@ -191,7 +245,7 @@ def main():
     lines = []
     p = lines.append
     p("=" * 100)
-    p("RQ1 HUMAN EVALUATION - THREE RATERS (author + raterB + raterC), n = 50 sessions per dataset")
+    p(f"RQ1 HUMAN EVALUATION - THREE RATERS ({' + '.join(RATER_FILES)}), n = 50 sessions per dataset")
     p("=" * 100)
     p("\nProposed Table 10: pooled mean over the three raters [95% bootstrap CI]; Actionable = share of Y")
     p(f"{'Dimension':<20} | {'BGL':^24} | {'HDFS':^24} | {'alpha (3 raters)':>16} | {'AC2/AC1':>8}")
@@ -207,6 +261,31 @@ def main():
         ac = ag.get("gwet_ac2_linear", ag.get("gwet_ac1"))
         p(f"{DIM_LABELS[dim]:<20} | {cells[0]:^24} | {cells[1]:^24} | {alpha:>16.3f} | {ac:>8.3f}")
 
+    if LABELS is not None:
+        t13_path = OUT_DIR / "inter_rater_summary_screener.json"
+        t13 = json.loads(t13_path.read_text(encoding="utf-8")) if t13_path.exists() else None
+        p("\nR3.2: pooled mean, all sampled sessions vs true positives only; Table 13 (random split, AllLinLog) "
+          "for reference")
+        p(f"{'Dimension':<20} | {'set':<5} | {'BGL':^24} | {'HDFS':^24}")
+        for dim in DIMS + ["actionable"]:
+            fmt = ((lambda m, lo, hi: f"{m*100:.1f}% [{lo*100:.1f}, {hi*100:.1f}]") if dim == "actionable"
+                   else (lambda m, lo, hi: f"{m:.2f} [{lo:.2f}, {hi:.2f}]"))
+            rows = [("all", ""), ("TP", " TP")]
+            for label, sfx in rows:
+                cells = [fmt(*summary["scores"][ds + sfx][dim]["pooled_3_raters"]) for ds in ("BGL", "HDFS")]
+                p(f"{DIM_LABELS[dim]:<20} | {label:<5} | {cells[0]:^24} | {cells[1]:^24}")
+            if t13 is not None:
+                cells = [fmt(*t13["scores"][ds][dim]["pooled_3_raters"]) for ds in ("BGL", "HDFS")]
+                p(f"{'':<20} | {'T13':<5} | {cells[0]:^24} | {cells[1]:^24}")
+        n_tp = {ds: len(datasets[ds + " TP"]) for ds in ("BGL", "HDFS")}
+        p(f"  sessions: BGL {n_tp['BGL']} TP + {len(datasets['BGL FP'])} FP, HDFS {n_tp['HDFS']} TP + "
+          f"{len(datasets['HDFS FP'])} FP" + ("" if t13 else "; [WARN] Table 13 summary not found"))
+        p("\nScreener false positives in the sample (mean over the three raters; too few to analyse separately)")
+        for s in datasets["Overall FP"]:
+            vals = {dim: np.mean([ratings[r][s][dim] for r in raters]) for dim in DIMS}
+            ys = sum(ratings[r][s]["actionable"] == "Y" for r in raters)
+            p(f"  {s:<34} " + "  ".join(f"{dim[:4]} {v:.2f}" for dim, v in vals.items()) + f"  actionable Y {ys}/3")
+
     p("\nMean per rater (Overall, n = 100) [95% CI]")
     p(f"{'Dimension':<20} | " + " | ".join(f"{r:^22}" for r in raters))
     for dim in DIMS + ["actionable"]:
@@ -220,7 +299,7 @@ def main():
     p("\nAgreement (Overall, n = 100)")
     p(f"{'Dimension':<20} | {'raters':<12} | {'exact':>6} | {'within1':>7} | {'alpha':>6} | {'AC2/AC1':>7}")
     for dim in DIMS + ["actionable"]:
-        for key, label in (("all_3_raters", "all 3"), ("independent_only", "B + C only")):
+        for key, label in (("all_3_raters", "all 3"), ("independent_only", " + ".join(r[-1] for r in INDEPENDENT) + " only")):
             ag = summary["agreement"]["Overall"][dim][key]
             alpha = ag.get("krippendorff_alpha_ordinal", ag.get("krippendorff_alpha_nominal"))
             ac = ag.get("gwet_ac2_linear", ag.get("gwet_ac1"))
@@ -233,12 +312,12 @@ def main():
         p(f"  {DIM_LABELS[dim]:<20} " + "  ".join(f"{k}: {v:.3f}" for k, v in summary["pairwise_kappa"][dim].items()))
 
     p(f"\nDisagreements (range >= 2 points): {len(disagreements)} session-dimension pairs "
-      f"-> {OUT_DIR.relative_to(REPO_ROOT) / 'inter_rater_disagreements.csv'}")
+      f"-> {OUT_DIR.relative_to(REPO_ROOT) / f'inter_rater_disagreements{SUFFIX}.csv'}")
     report = "\n".join(lines)
     print(report)
-    with open(OUT_DIR / "inter_rater_summary.txt", "w", encoding="utf-8") as f:
+    with open(OUT_DIR / f"inter_rater_summary{SUFFIX}.txt", "w", encoding="utf-8") as f:
         f.write(report + "\n")
-    print(f"\n[OK] saved {OUT_DIR.relative_to(REPO_ROOT)}/inter_rater_summary.{{json,txt}}")
+    print(f"\n[OK] saved {OUT_DIR.relative_to(REPO_ROOT)}/inter_rater_summary{SUFFIX}.{{json,txt}}")
 
 
 if __name__ == "__main__":
