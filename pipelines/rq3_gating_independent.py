@@ -143,6 +143,8 @@ def main():
     import argparse
     ap = argparse.ArgumentParser(description="RQ3 gating against independent categories, with statistics")
     add_split_args(ap)
+    ap.add_argument("--out-tag", default=None,
+                    help="output file suffix (default: the split protocol); T8 runs use e.g. chrono_tfidf_lr")
     args = ap.parse_args()
     legacy = args.split_protocol == "legacy"
     for ds in ("BGL", "HDFS"):
@@ -220,7 +222,7 @@ def main():
                                     f"anomalies (Novelty/Combined not available: no BM25 index for this split)", res, strategies=("Uncertainty",)))
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    suffix = "" if legacy else f"_{args.split_protocol}"
+    suffix = "" if legacy else f"_{args.out_tag or args.split_protocol}"
     with open(OUT_DIR / f"gating_independent_summary{suffix}.json", "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2, default=float)
     text = "\n".join(report)

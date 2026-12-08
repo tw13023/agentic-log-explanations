@@ -16,7 +16,7 @@ Usage:
   python pipelines/rq3_gating_simulation.py --split-protocol screener \
       --run-dir-bgl results/round3_runs/BGL_screener_alllinlog_full \
       --run-dir-hdfs results_HDFS/round3_runs/HDFS_screener_alllinlog_full
-Outputs: results/rq3/rq3_gating_simulation_results_<protocol>.json
+Outputs: results/rq3/rq3_gating_simulation_results_<protocol or --out-tag>.json
 """
 
 import argparse
@@ -162,6 +162,8 @@ def compare_frozen(out):
 def main():
     ap = argparse.ArgumentParser(description="RQ3 gating simulation (notebook 12 as a script)")
     add_split_args(ap)
+    ap.add_argument("--out-tag", default=None,
+                    help="output file suffix (default: the split protocol); T8 runs use e.g. chrono_tfidf_lr")
     args = ap.parse_args()
     dfs, sources = {}, {}
     for ds in ("BGL", "HDFS"):
@@ -194,7 +196,7 @@ def main():
         print(f"[{'OK' if ok else 'FAIL'}] legacy reproduces {FROZEN.relative_to(ROOT)}: max |diff| = {worst:.3g}")
         return
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    path = OUT_DIR / f"rq3_gating_simulation_results_{args.split_protocol}.json"
+    path = OUT_DIR / f"rq3_gating_simulation_results_{args.out_tag or args.split_protocol}.json"
     with open(path, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=2, default=str)
     print(f"[OK] {path.relative_to(ROOT)}")

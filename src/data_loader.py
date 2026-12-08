@@ -10,6 +10,10 @@ Split protocols
   random_state=42. The Reasoner, the evidence store and gating then use exactly the Screener's train/val/test sets.
 - "legacy": the per-class random.shuffle split (and, for HDFS, the looser line grouping) that produced the
   Round 1 and Round 2 Reasoner results. Use it only to reproduce those frozen results.
+- "chrono": the chronological 70/15/15 split of the chronological Screener notebooks and
+  pipelines/baseline_tfidf_lr.py chrono_split (Reviewer 3, R3.2). Sessions are built as for "screener"; BGL keeps
+  log order, HDFS blocks are ordered by their first timestamp (stable sort over first appearance in the log);
+  train = first int(n*0.7), val = next int(n*0.15), test = the rest. No shuffling, no stratification.
 """
 
 from dataclasses import dataclass, field
@@ -20,8 +24,8 @@ import random
 import re
 from tqdm import tqdm
 
-SPLIT_PROTOCOLS = ("screener", "legacy")
-SplitProtocol = Literal["screener", "legacy"]
+SPLIT_PROTOCOLS = ("screener", "legacy", "chrono")
+SplitProtocol = Literal["screener", "legacy", "chrono"]
 _T = TypeVar("_T")
 
 
@@ -66,6 +70,13 @@ def _legacy_split(sessions: List["Session"], train_ratio: float, val_ratio: floa
     return parts
 
 
+def chrono_split(sessions: List["Session"], train_ratio: float, val_ratio: float):
+    """Chronological split; `sessions` must already be in time order."""
+    n = len(sessions)
+    n_train, n_val = int(n * train_ratio), int(n * val_ratio)
+    return sessions[:n_train], sessions[n_train:n_train + n_val], sessions[n_train + n_val:]
+
+
 def _assign_splits(
     sessions: List["Session"],
     protocol: str,
@@ -78,6 +89,10 @@ def _assign_splits(
         parts = screener_split(sessions, [s.label for s in sessions], train_ratio, val_ratio, test_ratio, seed)
     elif protocol == "legacy":
         parts = _legacy_split(sessions, train_ratio, val_ratio, seed)
+    elif protocol == "chrono":
+        if sessions and sessions[0].metadata.get("dataset") == "HDFS":
+            sessions = sorted(sessions, key=lambda s: s.metadata["first_ts"])  # stable: ties keep log order
+        parts = chrono_split(sessions, train_ratio, val_ratio)
     else:
         raise ValueError(f"Unknown split_protocol {protocol!r}; expected one of {SPLIT_PROTOCOLS}")
     out = {}
@@ -289,8 +304,9 @@ class HDFSDataLoader:
         labels_df = pd.read_csv(self.label_file)
         block_labels = dict(zip(labels_df["BlockId"], labels_df["Label"]))
         
-        if self.split_protocol == "screener":
-            block_logs = self._group_lines_screener()
+        first_ts: Dict[str, float] = {}
+        if self.split_protocol in ("screener", "chrono"):
+            block_logs = self._group_lines_screener(first_ts)
         else:
             block_logs = self._group_lines_legacy()
         
@@ -309,7 +325,8 @@ class HDFSDataLoader:
                 split="train",
                 label=label,
                 lines=lines,
-                metadata={"block_id": block_id, "dataset": "HDFS"}
+                metadata={"block_id": block_id, "dataset": "HDFS",
+                          **({"first_ts": first_ts[block_id]} if self.split_protocol == "chrono" else {})}
             )
             all_sessions.append(session)
         
@@ -320,7 +337,7 @@ class HDFSDataLoader:
         
         return self
 
-    def _group_lines_screener(self) -> Dict[str, List[str]]:
+    def _group_lines_screener(self, first_ts: Optional[Dict[str, float]] = None) -> Dict[str, List[str]]:
         """Group lines exactly as the Screener notebook: parseable timestamp, one block id, sorted by time."""
         block_events: Dict[str, List[Tuple[float, str]]] = {}
         block_pattern = re.compile(r"(blk_-?\d+)")
@@ -342,6 +359,8 @@ class HDFSDataLoader:
         for block_id, events in block_events.items():
             events.sort(key=lambda x: x[0])
             out[block_id] = [line for _, line in events]
+            if first_ts is not None:
+                first_ts[block_id] = events[0][0]
         return out
 
     def _group_lines_legacy(self) -> Dict[str, List[str]]:

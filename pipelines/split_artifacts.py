@@ -1,7 +1,7 @@
 """Artifact paths per split protocol, shared by the RQ scripts.
 
 "legacy" points at the frozen Round 1/2 artifacts (canonical full runs, legacy evidence stores, cards, BM25 caches).
-"screener" points at a Round 3 run directory written by `pipelines/explain_all.py` and at the unified-split evidence
+"screener" and "chrono" (R3.2) point at a Round 3 run directory written by `pipelines/explain_all.py` and at the unified-split evidence
 store and signature cards. Scripts default to "legacy" so that the published numbers stay reproducible.
 """
 
@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Dict, Optional
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-PROTOCOLS = ("legacy", "screener")
+PROTOCOLS = ("legacy", "screener", "chrono")
 RESULTS_DIR = {"BGL": REPO_ROOT / "results", "HDFS": REPO_ROOT / "results_HDFS"}
 
 _LEGACY_FULL_RUN = {

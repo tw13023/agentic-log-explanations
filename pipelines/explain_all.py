@@ -39,6 +39,41 @@ from src.gating import GatingMode, GatingConfig, gate
 from src.config_loader import load_config, get_llm_kwargs
 
 
+CHRONO_MODEL = {"BGL": "./results/screener_chrono/BGL/best_model/best_model_20261027_213745.pth",
+                "HDFS": "./results/screener_chrono/HDFS/best_model_HDFS/best_model_HDFS20261028_083313.pth"}
+TFIDF_PREDS = {"screener": "random", "chrono": "chrono"}  # tfidf_lr_preds_<DS>_<split>_*.json per protocol
+
+
+class PrecomputedScreener:
+    """TF-IDF + LR Screener (R3.2): per-session anomaly probabilities stored by pipelines/baseline_tfidf_lr.py.
+
+    pred = p > 0.5, prob = [1 - p, p], margin = |2p - 1| (= |p_anom - p_norm|, as for AllLinLog), logits = the log
+    probabilities. Sessions outside the stored test set raise an error."""
+
+    def __init__(self, dataset: str, split_protocol: str):
+        import glob
+        split = TFIDF_PREDS[split_protocol]
+        root = Path(__file__).resolve().parent.parent
+        files = sorted(glob.glob(str(root / "results" / "baselines" / f"tfidf_lr_preds_{dataset}_{split}_*.json")))
+        if not files:
+            raise FileNotFoundError(f"[FAIL] no stored TF-IDF + LR predictions for {dataset} ({split})")
+        self.source = files[-1]
+        d = json.load(open(self.source, encoding="utf-8"))
+        conv = (lambda i: f"BGL_{int(i) * 10:08d}") if dataset == "BGL" else (lambda b: f"HDFS_{b}")
+        self.prob = {conv(i): float(p) for i, p in zip(d["ids"], d["prob_anomaly"])}
+        print(f"  TF-IDF + LR Screener: {len(self.prob):,} stored probabilities from {Path(self.source).name}")
+
+    def screen_sessions(self, sessions) -> List[ScreenerOutput]:
+        out = []
+        for s in sessions:
+            if s.session_id not in self.prob:
+                raise KeyError(f"[FAIL] {s.session_id} has no stored TF-IDF + LR probability")
+            p = min(max(self.prob[s.session_id], 1e-12), 1 - 1e-12)
+            out.append(ScreenerOutput(s.session_id, int(p > 0.5), [float(np.log(1 - p)), float(np.log(p))],
+                                      [1 - p, p], abs(2 * p - 1)))
+        return out
+
+
 @dataclass
 class PipelineConfig:
     """Configuration for the Explain-All pipeline."""
@@ -72,8 +107,12 @@ class PipelineConfig:
     gating_mode: str = "explain_all"  # "explain_all" or "top_k"
     gating_budget: float = 1.0         # fraction of anomalies to explain
     
-    # "screener" = the Screener's own train/val/test split; "legacy" only reproduces Round 1/2 results
+    # "screener" = the Screener's own train/val/test split; "legacy" only reproduces Round 1/2 results;
+    # "chrono" = the chronological split (R3.2)
     split_protocol: str = "screener"
+    # "alllinlog" (the Linformer Screener) or "tfidf_lr" (R3.2 baseline: stored per-session probabilities of
+    # pipelines/baseline_tfidf_lr.py, threshold 0.5, margin |2p - 1|; no retraining)
+    screener: str = "alllinlog"
 
     # 0.0 = the canonical full run (notebook 06); only WARNING outcomes depend on it, VPR does not
     verifier_min_keyword_match_ratio: float = 0.0
@@ -131,6 +170,8 @@ class PipelineConfig:
             retriever_method=rag.get("retriever", "bm25"),
         )
         kwargs.update(overrides)
+        if kwargs.get("split_protocol") == "chrono" and "model_path" not in overrides:
+            kwargs["model_path"] = CHRONO_MODEL[dataset_up]  # the Screener trained on the chronological split
         return cls(**kwargs)
 
     def to_dict(self) -> Dict:
@@ -149,6 +190,7 @@ class PipelineConfig:
             "llm_max_tokens": self.llm_max_tokens,
             "patterns_dir": self.patterns_dir,
             "split_protocol": self.split_protocol,
+            "screener": self.screener,
             "verifier_min_keyword_match_ratio": self.verifier_min_keyword_match_ratio,
             "mock_llm": self.mock_llm,
             "max_sessions": self.max_sessions,
@@ -323,10 +365,13 @@ class ExplainAllPipeline:
         
         # 2. Screener
         print(f"\n[2/6] Loading Screener model...")
-        self.screener = Screener.from_pretrained(
-            dataset=self.config.dataset,
-            model_path=self.config.model_path
-        )
+        if self.config.screener == "tfidf_lr":
+            self.screener = PrecomputedScreener(self.config.dataset, self.config.split_protocol)
+        else:
+            self.screener = Screener.from_pretrained(
+                dataset=self.config.dataset,
+                model_path=self.config.model_path
+            )
         
         # 3. Evidence Store (train split only; a cached store is reused only if it was built from this train split)
         print(f"\n[3/6] Building Evidence Store...")
@@ -713,8 +758,10 @@ Pattern Characteristics:
     _IDENTITY_KEYS = (
         "dataset", "split_protocol", "model_path", "llm_provider", "llm_model", "llm_temperature",
         "llm_max_tokens", "top_k", "top_k_anomaly", "top_k_normal", "use_mixed_retrieval", "retriever_method",
-        "patterns_dir", "gating_mode", "gating_budget", "verifier_min_keyword_match_ratio", "mock_llm",
+        "patterns_dir", "gating_mode", "gating_budget", "verifier_min_keyword_match_ratio", "mock_llm", "screener",
     )
+    # Defaults for identity keys added later, so that earlier run directories still resume
+    _IDENTITY_DEFAULTS = {"screener": "alllinlog"}
 
     def run_resumable(
         self,
@@ -816,7 +863,8 @@ Pattern Characteristics:
             commit = ""
         if path.exists():
             saved = json.loads(path.read_text(encoding="utf-8"))
-            diff = {k: (saved["identity"].get(k), v) for k, v in identity.items() if saved["identity"].get(k) != v}
+            diff = {k: (saved["identity"].get(k, self._IDENTITY_DEFAULTS.get(k)), v) for k, v in identity.items()
+                    if saved["identity"].get(k, self._IDENTITY_DEFAULTS.get(k)) != v}
             if diff:
                 raise RuntimeError(f"[FAIL] {run_dir} was created with different settings: {diff}")
             if saved.get("git_commit") != commit:
@@ -997,7 +1045,9 @@ if __name__ == "__main__":
         description="Run the Explain-All pipeline (concurrent and resumable). Rerun the same command to resume."
     )
     parser.add_argument("--dataset", type=str, default="BGL", choices=["BGL", "HDFS"])
-    parser.add_argument("--split-protocol", default="screener", choices=["screener", "legacy"])
+    parser.add_argument("--split-protocol", default="screener", choices=["screener", "legacy", "chrono"])
+    parser.add_argument("--screener", default="alllinlog", choices=["alllinlog", "tfidf_lr"],
+                        help="alllinlog (Linformer; chrono split loads the chronological checkpoint) or tfidf_lr")
     parser.add_argument("--max-anomalies", type=int, default=None,
                         help="Explain only the first N gated anomalies of the test split (pilot runs)")
     parser.add_argument("--workers", type=int, default=8, help="Concurrent LLM calls")
@@ -1011,10 +1061,11 @@ if __name__ == "__main__":
 
     config = PipelineConfig.from_config(
         args.dataset, config_path=args.config, split_protocol=args.split_protocol, mock_llm=args.mock_llm,
+        screener=args.screener,
     )
     run_dir = args.run_dir or str(
         Path(config.output_dir) / "round3_runs" / (
-            f"{args.dataset}_{args.split_protocol}_alllinlog_{'mock_' if args.mock_llm else ''}"
+            f"{args.dataset}_{args.split_protocol}_{args.screener}_{'mock_' if args.mock_llm else ''}"
             f"{datetime.now().strftime('%Y%m%d_%H%M%S')}"
         )
     )
